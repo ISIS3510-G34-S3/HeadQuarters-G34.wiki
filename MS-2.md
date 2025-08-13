@@ -60,6 +60,8 @@ These are the structures, summary, complete interviews, and situations that each
 
 **Selected Problem:** Sports Group Finder
 
+**Interviews:** [First one with Jairo Chaparro](https://youtu.be/ro-N6hGLbMM), [Second one with Juancho Rodriguez](https://youtu.be/b0mqu0j1FGQ)
+
 **Structure:**
 1.  “Hello, [Interviewee's Name]. My name is Ignacio Chaparro, and I'm currently researching how people organize their sports activities. The purpose of this conversation is simply to learn from your experience, not to sell you anything. I'd love to hear your honest thoughts about it.” – **Purpose:** Build rapport, state purpose, set expectations. **Phase:** Preparation / Rapport Building. **Type:** Statement.
 

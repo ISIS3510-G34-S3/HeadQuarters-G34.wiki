@@ -96,11 +96,11 @@ These are the structures, summary, complete interviews, and situations that each
 ## Juan Diego Osorio
 
 **Structure:**
-# Interview Structure: Clothes Reuse App Validation – Bogotá
+**Interview Structure: Clothes Reuse App Validation – Bogotá**
 
 ---
 
-# 0. Interview Introduction (Script)
+** 0. Interview Introduction (Script)**
 
 *Purpose: Build trust, explain the objective, set expectations, and obtain consent.*
 
@@ -113,7 +113,7 @@ Let’s start!
 
 ---
 
-# 1. Introduction & Context
+** 1. Introduction & Context**
 *Goal: Build rapport and understand the interviewee’s background in relation to clothes usage.*
 
 | # | Question | Purpose | Type of Question |
@@ -124,7 +124,7 @@ Let’s start!
 
 ---
 
-# 2. Problem Exploration
+** 2. Problem Exploration**
 *Goal: Validate if the problem is real and relevant to the person.*
 
 | # | Question | Purpose | Type of Question |
@@ -135,7 +135,7 @@ Let’s start!
 
 ---
 
-# 3. Solution Exploration
+** 3. Solution Exploration**
 *Goal: Test the potential value and feasibility of the proposed app idea.*
 
 | # | Question | Purpose | Type of Question |
@@ -147,7 +147,7 @@ Let’s start!
 
 ---
 
-# 4. Community & Motivation
+** 4. Community & Motivation**
 *Goal: Explore motivations and community-building potential.*
 
 | # | Question | Purpose | Type of Question |
@@ -157,7 +157,7 @@ Let’s start!
 
 ---
 
-# 5. Closing
+** 5. Closing**
 *Goal: Capture final insights and new ideas.*
 
 | # | Question | Purpose | Type of Question |

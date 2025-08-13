@@ -94,27 +94,26 @@ These are the structures, summary, complete interviews, and situations that each
 16. “This has been super helpful. Is there anything else you'd like to share about your experience finding people to play sports with?” – **Purpose:** To provide a final, open opportunity for the user to share any additional insights or thoughts. **Phase:** Closing. **Type:** Open Question.
 
 ## Juan Diego Osorio
-**Selected Problem:** Los Andes Parking App
 
 **Structure:**
 # Interview Structure: Clothes Reuse App Validation – Bogotá
 
 ---
 
-## 0. Interview Introduction (Script)
+# 0. Interview Introduction (Script)
 
 *Purpose: Build trust, explain the objective, set expectations, and obtain consent.*
 
-> **Hi, my name is Juan Diego Osorio and I’m working with my team on understanding how people in Bogotá handle clothes they no longer use.**  
-> We’re exploring ideas for making it easier to give clothes a second life, reduce waste, and connect with charities or others who can reuse them.  
-> This interview will take around **15–20 minutes**, and we’ll ask about your experiences, opinions, and suggestions.  
-> There are no right or wrong answers — we just want your honest perspective.  
-> **Do you agree to participate and let me record this interview?**
-> Let’s start!
+**Hi, my name is Juan Diego Osorio and I’m working with my team on understanding how people in Bogotá handle clothes they no longer use.**  
+We’re exploring ideas for making it easier to give clothes a second life, reduce waste, and connect with charities or others who can reuse them.  
+This interview will take around **15–20 minutes**, and we’ll ask about your experiences, opinions, and suggestions.  
+There are no right or wrong answers — we just want your honest perspective.  
+**Do you agree to participate and let me record this interview?**
+Let’s start!
 
 ---
 
-## 1. Introduction & Context
+# 1. Introduction & Context
 *Goal: Build rapport and understand the interviewee’s background in relation to clothes usage.*
 
 | # | Question | Purpose | Type of Question |
@@ -125,7 +124,7 @@ These are the structures, summary, complete interviews, and situations that each
 
 ---
 
-## 2. Problem Exploration
+# 2. Problem Exploration
 *Goal: Validate if the problem is real and relevant to the person.*
 
 | # | Question | Purpose | Type of Question |
@@ -136,7 +135,7 @@ These are the structures, summary, complete interviews, and situations that each
 
 ---
 
-## 3. Solution Exploration
+# 3. Solution Exploration
 *Goal: Test the potential value and feasibility of the proposed app idea.*
 
 | # | Question | Purpose | Type of Question |
@@ -148,7 +147,7 @@ These are the structures, summary, complete interviews, and situations that each
 
 ---
 
-## 4. Community & Motivation
+# 4. Community & Motivation
 *Goal: Explore motivations and community-building potential.*
 
 | # | Question | Purpose | Type of Question |
@@ -158,7 +157,7 @@ These are the structures, summary, complete interviews, and situations that each
 
 ---
 
-## 5. Closing
+# 5. Closing
 *Goal: Capture final insights and new ideas.*
 
 | # | Question | Purpose | Type of Question |

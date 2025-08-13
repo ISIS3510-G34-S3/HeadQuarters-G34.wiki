@@ -61,7 +61,7 @@ These are the structures, summary, complete interviews, and situations that each
 **Selected Problem:** Sports Group Finder
 
 **Structure:**
-1.  “Hello, [Interviewee's Name]. My name is [Your Name], and I'm currently researching how people organize their sports activities. The purpose of this conversation is simply to learn from your experience, not to sell you anything. I'd love to hear your honest thoughts about it.” – **Purpose:** Build rapport, state purpose, set expectations. **Phase:** Preparation / Rapport Building. **Type:** Statement.
+1.  “Hello, [Interviewee's Name]. My name is Ignacio Chaparro, and I'm currently researching how people organize their sports activities. The purpose of this conversation is simply to learn from your experience, not to sell you anything. I'd love to hear your honest thoughts about it.” – **Purpose:** Build rapport, state purpose, set expectations. **Phase:** Preparation / Rapport Building. **Type:** Statement.
 
 2.  “To make sure I can focus on our conversation, would it be okay if I record the audio of this interview? It will be used only for my analysis.” – **Purpose:** Obtain permission to record for accurate data collection. **Phase:** Preparation / Ethics. **Type:** Closed Question.
 

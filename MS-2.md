@@ -52,10 +52,50 @@ These are the structures, summary, complete interviews, and situations that each
 
 16. “Is there anything else you’d like to add about your experience with the parking lot?” – **Purpose:** Provide an open opportunity for additional insights. **Phase:** General Curiosity. **Type:** Open Question.
 
-
 **Summary:**
 
 **Full Interview:** https://youtu.be/FOAqHmVDtZI
+
+## Ignacio Chaparro
+
+**Selected Problem:** Sports Group Finder
+
+**Structure:**
+1.  “Hello, [Interviewee's Name]. My name is [Your Name], and I'm currently researching how people organize their sports activities. The purpose of this conversation is simply to learn from your experience, not to sell you anything. I'd love to hear your honest thoughts about it.” – **Purpose:** Build rapport, state purpose, set expectations. **Phase:** Preparation / Rapport Building. **Type:** Statement.
+
+2.  “To make sure I can focus on our conversation, would it be okay if I record the audio of this interview? It will be used only for my analysis.” – **Purpose:** Obtain permission to record for accurate data collection. **Phase:** Preparation / Ethics. **Type:** Closed Question.
+
+3.  “To start, could you tell me a little bit about yourself? For instance, what are you working on right now, what are your main hobbies?” – **Purpose:** To build more rapport and understand the interviewee's broader life context which can influence their sports habits. **Phase:** Preparation / Rapport Building. **Type:** Open Question.
+
+4.  “Thanks for sharing. Now, focusing on sports, could you tell me about the physical activities you enjoy doing?” – **Purpose:** To transition the conversation and understand the interviewee's context, preferences, and general relationship with sports. **Phase:** General Curiosity. **Type:** Open Question.
+
+5.  “How often do you get to practice [mention a sport they enjoy]?” – **Purpose:** To understand the frequency and consistency of their sports habits. **Phase:** General Curiosity. **Type:** Open Question.
+
+6.  “Tell me about the last time you organized or participated in a game of [mention a team sport like soccer, basketball, etc.]. How did that come together?” – **Purpose:** To uncover the current process, tools used, and the effort involved in organizing a game. **Phase:** General Curiosity. **Type:** Open Question.
+
+7.  “What's the hardest part about getting a group together to play?” – **Purpose:** To directly probe for pain points and frustrations in the organization process. **Phase:** General Curiosity. **Type:** Open Question.
+
+8.  “So, you mentioned that finding a last-minute player when someone cancels is a real challenge, is that right?” – **Purpose:** Confirm and clarify a specific pain point the user has mentioned to ensure understanding. **Phase:** General Curiosity. **Type:** Checking Question.
+
+9.  “Can you walk me through a specific time when a game was cancelled because you couldn't find enough people? What did you do instead?” – **Purpose:** To understand the consequences and emotional impact of the problem by seeking a specific story. **Phase:** Focused Curiosity. **Type:** Probing Question.
+
+10. “What tools or methods are you currently using to find people to play with?” – **Purpose:** To identify existing solutions and workarounds (e.g., specific WhatsApp groups, calling friends, social media). **Phase:** Focused Curiosity. **Type:** Probing Question.
+
+11. “You said you use a WhatsApp group. What works well with that method, and what doesn't?” – **Purpose:** To understand the pros and cons of their current solution, revealing opportunities for improvement. **Phase:** Focused Curiosity. **Type:** Probing Question.
+
+12. “If you had a magic wand to solve the biggest frustration of organizing sports, what would it do for you?” – **Purpose:** To understand the user's ideal solution in their own words, without leading them towards your idea. **Phase:** Confrontational Curiosity. **Type:** Probing Question.
+
+13. “How important would it be for you to solve this problem? For example, would you be willing to try a new app or service for it?” – **Purpose:** To gauge the user's motivation to adopt a new solution, validating the problem's significance. **Phase:** Confrontational Curiosity. **Type:** Probing Question.
+
+14. “So, if I understand correctly, having a reliable way to find a missing player would make you able to play more consistently and with less stress. Is that accurate?” – **Purpose:** To confirm the perceived benefit of a potential solution, summarizing the value proposition. **Phase:** Confrontational Curiosity. **Type:** Checking Question.
+
+15. “Wouldn't it be easier if you had a dedicated place to see who is available to play near you, instead of relying on the same group of friends?” – **Purpose:** To encourage reflection on benefits when a respondent is not giving detailed answers. **Phase:** Confrontational Curiosity. **Type:** Leading Question – last resort.
+
+16. “This has been super helpful. Is there anything else you'd like to share about your experience finding people to play sports with?” – **Purpose:** To provide a final, open opportunity for the user to share any additional insights or thoughts. **Phase:** Closing. **Type:** Open Question.
+
+**Summary:**
+
+**Full Interview:**
 
 **Situations:**
 1. Placeholder

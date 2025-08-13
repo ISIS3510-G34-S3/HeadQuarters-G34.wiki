@@ -95,7 +95,7 @@ These are the structures, summary, complete interviews, and situations that each
 
 **Summary:**
 
-**Full Interview:**
+**Full Interviews:** [First one with Jairo Chaparro](https://youtu.be/ro-N6hGLbMM), [Second one with Juancho Rodriguez](https://youtu.be/b0mqu0j1FGQ)
 
 **Situations:**
 1. Placeholder

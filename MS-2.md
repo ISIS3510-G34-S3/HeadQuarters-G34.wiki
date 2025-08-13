@@ -93,6 +93,79 @@ These are the structures, summary, complete interviews, and situations that each
 
 16. “This has been super helpful. Is there anything else you'd like to share about your experience finding people to play sports with?” – **Purpose:** To provide a final, open opportunity for the user to share any additional insights or thoughts. **Phase:** Closing. **Type:** Open Question.
 
+## Juan Diego Osorio
+**Selected Problem:** Los Andes Parking App
+
+**Structure:**
+# Interview Structure: Clothes Reuse App Validation – Bogotá
+
+---
+
+## 0. Interview Introduction (Script)
+
+*Purpose: Build trust, explain the objective, set expectations, and obtain consent.*
+
+> **Hi, my name is Juan Diego Osorio and I’m working with my team on understanding how people in Bogotá handle clothes they no longer use.**  
+> We’re exploring ideas for making it easier to give clothes a second life, reduce waste, and connect with charities or others who can reuse them.  
+> This interview will take around **15–20 minutes**, and we’ll ask about your experiences, opinions, and suggestions.  
+> There are no right or wrong answers — we just want your honest perspective.  
+> **Do you agree to participate and let me record this interview?**
+> Let’s start!
+
+---
+
+## 1. Introduction & Context
+*Goal: Build rapport and understand the interviewee’s background in relation to clothes usage.*
+
+| # | Question | Purpose | Type of Question |
+|---|----------|---------|------------------|
+| 1 | Could you tell me a bit about yourself and your daily routine? | Get to know the interviewee’s lifestyle and context. | **Open** |
+| 2 | How often do you buy new clothes, and where do you usually get them from? | Understand shopping habits and consumption patterns. | **Open / Probing** |
+| 3 | What do you usually do with clothes you no longer use? | Identify current disposal practices and gaps in reuse behavior. | **Open** |
+
+---
+
+## 2. Problem Exploration
+*Goal: Validate if the problem is real and relevant to the person.*
+
+| # | Question | Purpose | Type of Question |
+|---|----------|---------|------------------|
+| 4 | Have you ever donated or tried to give away clothes? If so, how was your experience? | Understand existing behaviors and satisfaction with current solutions. | **Open / Probing** |
+| 5 | What challenges do you face when trying to donate or give away clothes? | Identify pain points in the donation/reuse process. | **Open** |
+| 6 | Do you think discarded clothes in good condition could be better used? Why or why not? | Validate awareness of the environmental and social impact. | **Checking / Open** |
+
+---
+
+## 3. Solution Exploration
+*Goal: Test the potential value and feasibility of the proposed app idea.*
+
+| # | Question | Purpose | Type of Question |
+|---|----------|---------|------------------|
+| 7 | If there were an app that connected you with charities or people who could reuse your clothes, would you use it? Why? | Measure interest and willingness to adopt. | **Checking / Open** |
+| 8 | What features would make you more likely to use this kind of app? | Gather preferences for app functionality. | **Open / Probing** |
+| 9 | How would you feel about posting photos and short stories about the clothes before donating? | Validate the “community & storytelling” concept. | **Open / Leading** |
+| 10 | Would earning small rewards or badges motivate you to donate more often? | Test the gamification hypothesis. | **Closed / Checking** |
+
+---
+
+## 4. Community & Motivation
+*Goal: Explore motivations and community-building potential.*
+
+| # | Question | Purpose | Type of Question |
+|---|----------|---------|------------------|
+| 11 | Do you follow any online communities or social media groups related to reuse, sustainability, or fashion? | Identify current engagement channels. | **Closed → Probing** |
+| 12 | Would you be interested in connecting with others who donate or upcycle clothes? | Validate the social/community aspect. | **Closed / Checking** |
+
+---
+
+## 5. Closing
+*Goal: Capture final insights and new ideas.*
+
+| # | Question | Purpose | Type of Question |
+|---|----------|---------|------------------|
+| 13 | If you could change one thing about how clothes are donated or reused in Bogotá, what would it be? | Capture improvement ideas from the user. | **Open** |
+| 14 | Is there anything we haven’t covered that you think is important about this topic? | Give space for extra insights. | **Open / Statement** |
+
 **Summary:**
 
 **Full Interviews:** [First one with Jairo Chaparro](https://youtu.be/ro-N6hGLbMM), [Second one with Juancho Rodriguez](https://youtu.be/b0mqu0j1FGQ)

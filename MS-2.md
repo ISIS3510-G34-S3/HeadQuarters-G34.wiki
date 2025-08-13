@@ -55,7 +55,7 @@ These are the structures, summary, complete interviews, and situations that each
 
 **Summary:**
 
-**Full Interview:**
+**Full Interview:** https://youtu.be/FOAqHmVDtZI
 
 **Situations:**
 1. Placeholder

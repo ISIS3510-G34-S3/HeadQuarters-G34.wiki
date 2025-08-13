@@ -98,7 +98,7 @@ These are the structures, summary, complete interviews, and situations that each
 **Structure:**
 **Interview Structure: Clothes Reuse App Validation – Bogotá**
 
-[**Full Interview here](https://drive.google.com/file/d/1xuggNWqMWkuzR458aFWyre5eFYgHNIcZ/view?usp=sharing)
+[**Full Interview here**](https://drive.google.com/file/d/1xuggNWqMWkuzR458aFWyre5eFYgHNIcZ/view?usp=sharing)
 
 ---
 

@@ -208,6 +208,14 @@ Let’s start!
 
 **Structure:** Due to the nature of an interview, or any conversation, the following structure is a strategic series of topics of discussion and questions that will be used as guidelines for the interview. It is my experience that restricting a real interview to the explicit planned questions hinders the confidence-building with the interviewed and the general flow of conversation in general. That said, in order to cover the topics that I consider relevant, I have structured my interview plan around the following four talking points which may include the following questions:
 
+**1. Introductions and Recording Consent:**
+
+**2. Inquiry about travelling experience and preferences:**
+
+**3. Inquiry about disposition and opinion of the proposed dynamic:**
+
+**4. Suggestions and Opportunities:**
+
 
 
 ***

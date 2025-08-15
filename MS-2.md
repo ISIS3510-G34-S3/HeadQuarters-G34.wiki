@@ -201,8 +201,6 @@ Let’s start!
 3. Placeholder
 4. Placeholder
 
-
-
 ## Tomás Bedoya
 **Selected Problem:** Bringing sustainable tourism to Colombian regions
 
@@ -217,7 +215,17 @@ Let’s start!
 
 **4. Suggestions and Opportunities:**
 
+## Andrés Gómez
 
+**Selected Problem:** 
+
+**Structure:**
+
+**Full Interview:** 
+
+**Interview Summary:**
+
+**Situations:**
 
 ***
 

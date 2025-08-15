@@ -1,15 +1,24 @@
 # Problems
 These are the problems we selected as a team.
+
 ## Sports Group Finder
 There are many different sports and activities available for students to practice, from soccer, basketball, and tennis to running, cycling, or even casual weekend hikes. But, is there a place where to find other people interested in playing or training together? The answer is sadly negative. This hinders the possibility of students to meet new people, prevents the creation of spontaneous sport groups and obstructs the growth of a healthy, active community.
 Finally, nowadays the most powerful way in which a student can join a sport activity is by already having friends who play, relying on word of mouth, or waiting to stumble upon a poster or announcement at a physical location.
+
 ## Clothes in Bogota (Reuse)
 The fashion industry is one of the most polluting industries in the world, most of the clothes people use end up in landfills which can be really contaminating. Many times, the disposed items are still in good conditions, and can be used more times. Giving them to the right people or institutions to be reused can help reduce the contamination problem. 
 
 This issue could be solved by connecting people who want to get rid of clothes with charities who can reuse or repurpose them. By knowing the right places and information more people can participate in helping alleviate the problem.
+
 ## Los Andes Parking App
 It's well known that Los Andes University's parking lots are limited, all potential users (specially students), have to make long lines and wait tens of minutes for being able to park inside the only parking lot that this institution has. One of the biggest problems is not knowing when a parking lot is free, if are they full or what's the approximate time in line for getting a place to park. 
 Knowing the actual situation, if the potential users of the parking lot could get real time information about the parking lot state, statistics about it or even make a reservation, lots of problems related with it could be solved.  
+
+## Bringing sustainable tourism to Colombian regions
+Tourism is as booming industry both nation and worldwide. In Colombia, however, most tourists are channeled through a handful of municipalities, concentrating the wealth brought from tourists around particular urban centers. This means many peripheral communities cannot benefit from the profits of both national and international travelers. The Viceministry of Tourism, in partnership with FONTUR, has been searching for new strategies and tourism dynamics in order to increase tourists throughout the country and diversify the economies of struggling sectors, especially in regional communities that want to take part in tourism as an economic activity. Tourism can be a rather extractive endeavor, however, especially when centered around vulnerable communities, so the government wants to ensure that these new models are sustainable; that is to say, non-invasive, without negative social and environmental impacts, according to the terms of the communities, and in the direct benefit of the locals involved. 
+As a group, we would like to propose an app that allows for a new travelling dynamic, much more personal and individual-based, were both travelers and locals benefit equally. We, however, do not want to fall on some kind of foreign-savior narrative, so common in volunteer work, for example. We want all parties to be on equal footing, and we want an equivalently enriching experience for everyone. Our proposition is a matchmaking system in which both parties are looking for an experience, but offer an experience as well, this experience being their day-to-day life. Our platform would invite others to travel not to a place, but to eachother’s lives: to live like eachother, work like eachother, get to know eachother’s world through their lens, and exchange knowledge and savoire-faires useful for both parties.
+This project would be the extension of a research design project done in another course. We find it compelling because this research was done alongside the Viceministry of Tourism, FONTUR, and the local communities in Tolima with tourism dispositions. It tackles a very real initiative that can have a positive impact nationwide and spark a new way of traveling and experiencing a new culture and a different way of life.
+
 
 ***
 

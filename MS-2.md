@@ -63,7 +63,7 @@ These are the structures, summary, complete interviews, and situations that each
 
 16. “Is there anything else you’d like to add about your experience with the parking lot?” – **Purpose:** Provide an open opportunity for additional insights. **Phase:** General Curiosity. **Type:** Open Question.
 
-**Summary:** [Link to Summary]()
+**Summary:** [Link to Summary](https://youtu.be/ANRIPlwve48)
 
 **Full Interview:** Interviewee-Santiago Reyes [Link to Full Interview](https://youtu.be/FOAqHmVDtZI)
 

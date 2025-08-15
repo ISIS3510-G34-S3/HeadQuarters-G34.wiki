@@ -57,10 +57,13 @@ These are the structures, summary, complete interviews, and situations that each
 **Full Interview:** https://youtu.be/FOAqHmVDtZI
 
 **Situations:**
-1. Placeholder
-2. Placeholder
-3. Placeholder
-4. Placeholder
+| Situation | What? | How? | Why? | Who? |
+|-----------|-------|------|------|------|
+| 1 | The user cannot find parking spots in their preferred lots when arriving late | They spend 15–20 minutes driving between different parking lots to check for available spaces | Arrives later in the day; preferred lots are already full; no real-time availability information is provided | University student, arrives early when possible, prefers specific lots for convenience |
+| 2 | Long payment lines form during peak hours | The user must wait in queues that sometimes extend outside the payment area | Limited number of payment stations; high volume of users during class start/end times | University student, often experiences delays when leaving after classes |
+| 3 | In certain parking lots, cars are blocked by other cars or stacked in elevators | The user must wait for attendants to move other vehicles before retrieving theirs | Parking lot uses a system where cars are parked in front of/behind or on top of each other; requires manual intervention | University student, parks in multiple university lots |
+| 4 | Signage about full parking lots is placed too late | The user only learns a lot is full after entering it, forcing them to exit and search elsewhere | Signs indicating “full” are located inside the lot instead of at entrances, causing unnecessary detours and delays | University student, often chooses lots based on visual checks while driving |
+
 
 ## Ignacio Chaparro
 

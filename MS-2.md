@@ -137,7 +137,7 @@ These are the structures, summary, complete interviews, and situations that each
 
 ---
 
-** 0. Interview Introduction (Script)**
+**0. Interview Introduction (Script)**
 
 *Purpose: Build trust, explain the objective, set expectations, and obtain consent.*
 

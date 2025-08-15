@@ -244,12 +244,54 @@ Let’s start!
 
 **4. Suggestions and Opportunities:**
 
-
 ## Andrés Gómez
 
-**Selected Problem:** 
+**Selected Problem:** Clothing Reuse in Bogotá
 
 **Structure:**
+
+**1. Introduction**
+
+**Purpose:** Present myself, ask for permission to record and introduce the topic and purpose of the interview.
+
+Hello, my name is Andrés Gómez and I'm currently working with my team from Los Andes University to learn about people's views on clothing reuse in Bogotá. 
+
+Now, before we start, I need to ask you if it is ok for me to record the interview.
+
+As I said, the subject of the interview is clothing reuse. Specifically, we are trying to learn about people's experiences in order to evaluate possible solutions that help make it easier to donate or sell clothes that they don't longer have any use for, but are still in a good state, allowing people to reduce waste and connect with charities or other individuals who can reuse them.
+  
+This interview will take around 15 minutes. There are no right or wrong answers, we just want your honest perspective.
+
+**2. Opening Questions**
+
+**Purpose:** Build rapport, stablish context and understand the interviewee's background in relation to clothes usage and possible reuse.
+
+| # | Question | Purpose | Type of Question |
+|---|----------|---------|------------------|
+| 1 | Please tell me about yourself, what is your professional background? What hobbies do you have?| Break the ice and get to know the interviewee. | Open |
+| 2 | How often do you buy new clothes and where do you usually get them from? | Understand shopping habits and consumption patterns. | Open |
+| 3 | What do you usually do with clothes you no longer use? | Identify current disposal practices. | Open |
+
+**2. Problem Exploration**
+
+**Purpose:** Validate if the problem is real and relevant to the person. Identify issues the person has experienced when trying to acquire, donate or sell previously owned clothes.
+
+| # | Question | Purpose | Type of Question |
+|---|----------|---------|------------------|
+| 4 | What do you think about the environmental impact of fast fashion and clothing usage in Bogotá? | Identify general opinions of the person in regards to the problem setup. | Open |
+| 5 | Do you think selling, donating or giving away clothes in good condition that could be reused is a good and feasible practice? Why or why not? | Validate if the person agrees with the central practice that relates to the problem. | Open |
+| 6 | Do you currently have any clothing in a good state that you no longer use? If you do, why don't you use it anymore?| Stablish if they are currently experiencing the problem. | Open |
+| 6.1 | (If they answered yes to question 6) Do you currently have plans to deal with said clothing? Why/Why not? | Probing |
+| 7 | Have you ever tried donating or giving away some of your clothes? If so, how was your experience? | Understand experiences with current donating/giving away options that attempt to address the problem. | Open |
+| 7.1A | (If they answered yes to question 7) What concrete challenges, if any, did you face when trying to donate or give away clothes? | Identify issues in the donation/reuse process. | Probing |
+| 7.1B | (If they answered no to question 7) Why haven't you tried donating/giving away clothes? Are there any particular circumstances that kept you from trying?| dentify issues in the motivations for donating/giving away clothes that can be reused. | Probing|
+| 8 | Have you ever tried selling some of your clothes? If so, how was your experience? | Understand experiences with current selling options that attempt to address the problem. | Open |
+| 8.1A | (If they answered yes to question 8) What concrete challenges, if any, did you face when trying to sell clothes? | Identify issues in the selling process. | Probing |
+| 8.1B | (If they answered no to question 8) Why haven't you tried selling clothes? Are there any particular circumstances that kept you from trying?| Identify issues in the motivations for selling clothes that can be reused. | Open |
+| 9 | If you could change one thing about how clothes are donated or reused in Bogotá, what would it be? | Capture improvement ideas from the user. | Open |
+| 10 | As a way to facilitate the reuse of clothes, would you be interested in connecting with others who use, donate, give away or sell clothing that can be reused? | Understand if the person is interested in learning about spaces where clothes can be reused. This is an attempt to validate a hypothesis.| Closed |
+| 11 | Do you think facilitating the exchange of clothing with the purpose of dealing with clothes that can be reused by connectig directly with intersted parties is a good idea? Why or why not? | Understand if the hypothesis that people will be more willing to donate, give away or sell used clothes if there is a simple way to connect with interested parties is supported. | Open |
+| 12 | Is there anything we haven’t covered that you think is important about this topic? | Give space for extra insights. | Open |
 
 **Full Interview:** 
 

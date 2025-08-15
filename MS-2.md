@@ -202,6 +202,13 @@ Let’s start!
 4. Placeholder
 
 
+
+## Tomás Bedoya
+**Selected Problem:** Bringing sustainable tourism to Colombian regions
+**Structure:** Due to the nature of an interview, or any conversation, the following structure is a strategic series of topics of discussion and questions that will be used as guidelines for the interview. It is my experience that restricting a real interview to the explicit planned questions hinders the confidence-building with the interviewed and the general flow of conversation in general. That said, in order to cover the topics that I consider relevant, I have structured my interview plan around the following four talking points which may include the following questions:
+
+
+
 ***
 
 # Journey Maps

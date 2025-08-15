@@ -56,6 +56,12 @@ These are the structures, summary, complete interviews, and situations that each
 
 **Full Interview:** https://youtu.be/FOAqHmVDtZI
 
+**Situations:**
+1. Placeholder
+2. Placeholder
+3. Placeholder
+4. Placeholder
+
 ## Ignacio Chaparro
 
 **Selected Problem:** Sports Group Finder

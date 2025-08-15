@@ -244,7 +244,7 @@ Let’s start!
 
 **4. Suggestions and Opportunities:**
 
-## Andrés Gómez
+## Andrés Felipe Gómez García
 
 **Selected Problem:** Clothing Reuse in Bogotá
 
@@ -274,7 +274,7 @@ This interview will take around 15 minutes. There are no right or wrong answers,
 | 2 | How often do you buy new clothes and where do you usually get them from? | Understand shopping habits and consumption patterns. | Open |
 | 3 | What do you usually do with clothes you no longer use? | Identify current disposal practices. | Open |
 
-**2. Problem Exploration**
+**3. Problem Exploration**
 
 **Purpose:** Validate if the problem is real and relevant to the person. Identify issues the person has experienced when trying to acquire, donate or sell previously owned clothes.
 

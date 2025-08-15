@@ -207,13 +207,22 @@ Let’s start!
 **Structure:** Due to the nature of an interview, or any conversation, the following structure is a strategic series of topics of discussion and questions that will be used as guidelines for the interview. It is my experience that restricting a real interview to the explicit planned questions hinders the confidence-building with the interviewed and the general flow of conversation in general. That said, in order to cover the topics that I consider relevant, I have structured my interview plan around the following four talking points which may include the following questions:
 
 **1. Introductions and Recording Consent:**
-*Hello, my name is Tomás Bedoya. My team and I are looking for feedback on a  
+
+* Hello, my name is Tomás Bedoya C. My team and I are looking for feedback on a project regarding tourism in Colombia. Could I ask you a couple of questions? **Purpose:** Introduce myself, the purpose and topic of the interview, and check for willingness to help. **Type of Question:** Closed.
+
+* What´s your name? What do you do? **Purpose:** Getting to know the interviewee, bonding and trust-building. **Type of Question:** Open.
+
+* Would you let me record our conversation? X2 **Purpose:** Ask for consent to record the interview. Ask it a second time after the recording has started to have the consent recorded **Type of Question:** Closed.
+
 
 **2. Inquiry about travelling experience and preferences:**
+
+* 
 
 **3. Inquiry about disposition and opinion of the proposed dynamic:**
 
 **4. Suggestions and Opportunities:**
+
 
 ## Andrés Gómez
 

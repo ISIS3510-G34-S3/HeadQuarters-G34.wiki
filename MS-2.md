@@ -135,6 +135,8 @@ These are the structures, summary, complete interviews, and situations that each
 
 [**Full Interview here**](https://drive.google.com/file/d/1xuggNWqMWkuzR458aFWyre5eFYgHNIcZ/view?usp=sharing)
 
+[**Summary here**](https://uniandes-my.sharepoint.com/:u:/g/personal/jd_osorioc1_uniandes_edu_co/ETEjIZ7zWyhMj5d6aaochKABh0nSVdVkVx11CHUCor6SwA?e=SMtgVN&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D)
+
 ---
 
 **0. Interview Introduction (Script)**

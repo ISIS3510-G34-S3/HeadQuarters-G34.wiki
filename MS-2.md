@@ -263,8 +263,16 @@ Let’s start!
 
 ***
 
-# Brainstorming, Solutions, and Prototype
+# Brainstorming and Solution/Prototype
 Describe the performed brainstorming process (C2) and the
 solution(s) that came from it. Please, detail the procedure followed in order to derive
 the mentioned solutions.
+
+## Brainstorming
+https://miro.com/welcomeonboard/dVdSOHhjYjRHamExWnRqWm8wM1pkM0FSanR1bVY5WWtNaDdrV1hJU0Rhdy91NDhKaHllL3lNdG14Wml2SWEzVFJWcDV0amV2bmk1ZlQrZ01LQy9kbFpTWFRaaVZFV05CeG9PLzV6WVVqNEYrT3VsYVcyMWJCclhyQ1c2WEFJTURBS2NFMDFkcUNFSnM0d3FEN050ekl3PT0hdjE=?share_link_id=103986649400
+
+The brainstorming process followed the divergence–convergence model outlined in the Design Thinking framework. In the divergence phase, the team generated a wide range of ideas without filtering for feasibility, focusing on quantity over quality to explore multiple ways of connecting travelers and locals for meaningful, sustainable exchanges. This open-minded approach encouraged creative suggestions, from advanced search tools and interactive maps to safety features and community-driven storytelling. During the convergence phase, these ideas were grouped into functional categories and evaluated according to the four selection criteria: Rational Choice, Most Likely to Delight, The Darling, and Long Shot. Through team discussion and prioritization, we distilled the brainstorm into nine core features: filters for experiences, list view for experiences, login, CRUD for posting experiences, interactive map, calendar integration for scheduling, rating and review systems with photo uploading, built-in messaging, and verified profiles and experiences. This process ensured the final solution balanced feasibility, user appeal, and alignment with the project’s vision.
+
+##Solution
+
 

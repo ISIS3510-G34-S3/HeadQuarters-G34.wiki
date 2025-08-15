@@ -59,10 +59,12 @@ These are the structures, summary, complete interviews, and situations that each
 **Situations:**
 | Situation | What? | How? | Why? | Who? |
 |-----------|-------|------|------|------|
-| 1 | The user cannot find parking spots in their preferred lots when arriving late | They spend 15–20 minutes driving between different parking lots to check for available spaces | Arrives later in the day; preferred lots are already full; no real-time availability information is provided | University student, arrives early when possible, prefers specific lots for convenience |
-| 2 | Long payment lines form during peak hours | The user must wait in queues that sometimes extend outside the payment area | Limited number of payment stations; high volume of users during class start/end times | University student, often experiences delays when leaving after classes |
-| 3 | In certain parking lots, cars are blocked by other cars or stacked in elevators | The user must wait for attendants to move other vehicles before retrieving theirs | Parking lot uses a system where cars are parked in front of/behind or on top of each other; requires manual intervention | University student, parks in multiple university lots |
-| 4 | Signage about full parking lots is placed too late | The user only learns a lot is full after entering it, forcing them to exit and search elsewhere | Signs indicating “full” are located inside the lot instead of at entrances, causing unnecessary detours and delays | University student, often chooses lots based on visual checks while driving |
+| 1 | Driving around campus, he scans parking entrances for an empty space. | Loops between his two preferred lots, leaning forward and frowning when he sees a line. | Wants a quick spot in a lot that allows an easy exit. | Early-rising student who avoids chaos by arriving early but feels pressure when late. |
+| 2 | Waiting in a long payment line at the lot. | Checks his phone often, sighs, and glances at the broken machine nearby. | Forced to wait because the card machine is broken and only one cashier is available. | Practical student who carries cash but dislikes wasting time. |
+| 3 | Standing by as attendants move other cars to free his. | Points to his vehicle, checks his watch, and watches the process with mild impatience. | The stacked parking system requires attendants to retrieve his car. | Time-conscious student who tolerates the system but wants faster retrieval. |
+| 4 | Driving into a lot only to find a “FULL” sign inside. | Quickly turns around and merges back into traffic, looking for another option. | Poor sign placement wastes his time and forces another search. | Organized student who values efficiency and clear information. |
+
+
 
 
 ## Ignacio Chaparro

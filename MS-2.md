@@ -84,6 +84,8 @@ These are the structures, summary, complete interviews, and situations that each
 
 **Interviews:** [First one with Jairo Chaparro](https://youtu.be/ro-N6hGLbMM), [Second one with Juancho Rodriguez](https://youtu.be/b0mqu0j1FGQ), [Third one with Felipe Paez](https://youtu.be/SkDjLYXYwvc)
 
+**Summary:** [Link](https://youtu.be/_hjWZmUrn54)
+
 **Structure:**
 1.  “Hello, [Interviewee's Name]. My name is Ignacio Chaparro, and I'm currently researching how people organize their sports activities. The purpose of this conversation is simply to learn from your experience, not to sell you anything. I'd love to hear your honest thoughts about it.” – **Purpose:** Build rapport, state purpose, set expectations. **Phase:** Preparation / Rapport Building. **Type:** Statement.
 
@@ -116,6 +118,15 @@ These are the structures, summary, complete interviews, and situations that each
 15. “Wouldn't it be easier if you had a dedicated place to see who is available to play near you, instead of relying on the same group of friends?” – **Purpose:** To encourage reflection on benefits when a respondent is not giving detailed answers. **Phase:** Confrontational Curiosity. **Type:** Leading Question – last resort.
 
 16. “This has been super helpful. Is there anything else you'd like to share about your experience finding people to play sports with?” – **Purpose:** To provide a final, open opportunity for the user to share any additional insights or thoughts. **Phase:** Closing. **Type:** Open Question.
+
+**Situations:**
+
+| Situation | Who? | What? | How? | Why? |
+|-----------|------|-------|------|------|
+| 1 | A disappointed and frustrated athlete whose plans have just been ruined. | Faces last-minute cancellations from friends. | He scrambles to find replacements by messaging other people, but it's often too late. | The unreliability of his friends means his plans to play are often canceled, leaving him frustrated. |
+| 2 | A serious and focused athlete looking for a skilled partner for a technical sport. | Wants to practice a specialized sport like MMA. | He needs to find a training partner who is at a similar skill level. | Training with a suitable partner is crucial for a productive and safe session, but finding one can be a challenge. |
+| 3 | An adventurous and curious person who feels a bit isolated by their unique interests. | Is interested in trying a new or uncommon sport. | He finds it difficult to find anyone in his current social circles who also plays that sport. | The niche nature of the sport makes it hard to build a community or find people to play with. |
+| 4 | A loyal friend who prioritizes his existing social circle over convenience. | A friend cancels the match, and the team is incomplete. | His first action is to contact other friends he knows to see if they can fill the spot. | He will always prioritize inviting another known friend over seeking out a stranger to play. |
 
 ## Juan Diego Osorio
 

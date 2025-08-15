@@ -191,6 +191,16 @@ Let’s start!
 | 13 | If you could change one thing about how clothes are donated or reused in Bogotá, what would it be? | Capture improvement ideas from the user. | **Open** |
 | 14 | Is there anything we haven’t covered that you think is important about this topic? | Give space for extra insights. | **Open / Statement** |
 
+**Situations**
+
+| Situation | What? | How? | Why? | Who? |
+|-----------|-------|------|------|------|
+| 1 | Clothes are bought mainly on holidays or special occasions. | Purchases happen in malls and from brand stores; clothes are bought brand new. | Shopping is preferred in physical stores and on specific dates like December or birthdays. | Young adult, not a frequent shopper, prefers brand-new clothing. |
+| 2 | Clothes that are no longer used are donated. | The giver feels positive and finds the process easy. | Prefers seeing clothes being useful to others instead of staying unused in a closet. | Person who values reusability and is empathetic toward others’ needs. |
+| 3 | An app for donating clothes would not be installed. | Cautious about downloading apps that are not used regularly. | Clothing donations happen only about twice a year; storage space on the phone is prioritized. | Practical person, concerned with phone storage and usefulness. |
+| 4 | No interest in connecting with other people who donate clothes. | Prefers staying independent and only viewing posts without interaction. | Does not seek social connections for this activity and prefers privacy. | Independent person, values privacy in donation activities. |
+
+
 **Summary:**
 
 **Full Interviews:** [First one with Jairo Chaparro](https://youtu.be/ro-N6hGLbMM), [Second one with Juancho Rodriguez](https://youtu.be/b0mqu0j1FGQ)

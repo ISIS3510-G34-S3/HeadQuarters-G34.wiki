@@ -258,6 +258,9 @@ Before asking further questions, I will explain the hypothesised solution. This 
 
 # Journey Maps
 
+<img width="986" height="657" alt="image" src="https://github.com/user-attachments/assets/12a0fbcc-9a19-44bd-ba35-dc62b0db69f9" />
+
+
 ***
 
 # Brainstorming, Solutions, and Prototype

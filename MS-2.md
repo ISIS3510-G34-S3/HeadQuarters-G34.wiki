@@ -338,9 +338,6 @@ This interview will take around 15 minutes. There are no right or wrong answers,
 ***
 
 # Brainstorming and Solution/Prototype
-Describe the performed brainstorming process (C2) and the
-solution(s) that came from it. Please, detail the procedure followed in order to derive
-the mentioned solutions.
 
 ## Brainstorming
 [Link to Miro Brainstorming](https://miro.com/welcomeonboard/dVdSOHhjYjRHamExWnRqWm8wM1pkM0FSanR1bVY5WWtNaDdrV1hJU0Rhdy91NDhKaHllL3lNdG14Wml2SWEzVFJWcDV0amV2bmk1ZlQrZ01LQy9kbFpTWFRaaVZFV05CeG9PLzV6WVVqNEYrT3VsYVcyMWJCclhyQ1c2WEFJTURBS2NFMDFkcUNFSnM0d3FEN050ekl3PT0hdjE=?share_link_id=103986649400)

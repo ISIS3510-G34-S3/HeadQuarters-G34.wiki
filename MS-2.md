@@ -242,17 +242,68 @@ Before asking further questions, I will explain the hypothesised solution. This 
 * What else would you suggest? **Purpose:** **Type of Question:**
 
 
-## Andrés Gómez
+## Andrés Felipe Gómez García
 
-**Selected Problem:** 
+**Selected Problem:** Clothing Reuse in Bogotá
 
 **Structure:**
 
-**Full Interview:** 
+The following interview structure serves as a guideline to establish a logical sequence of inquiries about the problem. However, in line with the phases of questioning, additional questions may be inserted in an improvised manner during the actual interview to delve deeper into relevant information (focused curiosity) and/or to validate hypotheses that arise from the interviewee’s answers (confrontational curiosity). Nevertheless, the structure already includes questions that encompass all three phases of questioning, as evidenced by the purposes of the questions and their evolution throughout the interview.
+
+**1. Introduction**
+
+**Purpose:** Present myself, ask for permission to record and introduce the topic and purpose of the interview.
+
+Hello, my name is Andrés Gómez and I'm currently working with my team from Los Andes University to learn about people's views on clothing reuse in Bogotá. 
+
+Now, before we start, I need to ask you if it is ok for me to record the interview.
+
+As I said, the subject of the interview is clothing reuse. Specifically, we are trying to learn about people's experiences in order to evaluate possible solutions that help make it easier to donate or sell clothes that they no longer have any use for, but are still in a good state, allowing people to reduce waste and connect with charities or other individuals who can reuse them.
+  
+This interview will take around 15 minutes. There are no right or wrong answers, we just want your honest perspective.
+
+**2. Opening Questions**
+
+**Purpose:** Build rapport, establish context and understand the interviewee's background in relation to clothes usage and possible reuse.
+
+| # | Question | Purpose | Type of Question |
+|---|----------|---------|------------------|
+| 1 | Please tell me about yourself, what is your professional background? What hobbies do you have?| Break the ice and get to know the interviewee. | Open |
+| 2 | How often do you buy new clothes and where do you usually get them from? | Understand shopping habits and consumption patterns. | Open |
+| 3 | What do you usually do with clothes you no longer use? | Identify current disposal practices. | Open |
+
+**3. Problem Exploration**
+
+**Purpose:** Validate if the problem is real and relevant to the person. Identify issues the person has experienced when trying to acquire, donate or sell previously owned clothes.
+
+| # | Question | Purpose | Type of Question |
+|---|----------|---------|------------------|
+| 4 | What do you think about the environmental impact of fast fashion and clothing usage in Bogotá? | Identify general opinions of the person in regard to the problem setup. | Open |
+| 5 | Do you think selling, donating or giving away clothes in good condition that could be reused is a good and feasible practice? Why or why not? | Validate if the person agrees with the central practice that relates to the problem. | Open |
+| 6 | Do you currently have any clothing in a good state that you no longer use? If you do, why don't you use it anymore?| Stablish if they are currently experiencing the problem. | Open |
+| 6.1 | (If they answered yes to question 6) Do you currently have plans to deal with said clothing? Why/Why not? | Probing |
+| 7 | Have you ever tried donating or giving away some of your clothes? If so, how was your experience? | Understand experiences with current donating/giving away options that attempt to address the problem. | Open |
+| 7.1A | (If they answered yes to question 7) What concrete challenges, if any, did you face when you tried to donate or give away clothes? | Identify issues in the donation/reuse process. | Probing |
+| 7.1B | (If they answered no to question 7) Why haven't you tried donating/giving away clothes? Are there any circumstances that kept you from trying?| Identify issues in the motivations for donating/giving away clothes that can be reused. | Probing|
+| 8 | Have you ever tried selling some of your clothes? If so, how was your experience? | Understand experiences with current selling options that attempt to address the problem. | Open |
+| 8.1A | (If they answered yes to question 8) What concrete challenges, if any, did you face when trying to sell clothes? | Identify issues in the selling process. | Probing |
+| 8.1B | (If they answered no to question 8) Why haven't you tried selling clothes? Are there any particular circumstances that kept you from trying?| Identify issues in the motivations for selling clothes that can be reused. | Open |
+| 9 | If you could change one thing about how clothes are donated or reused in Bogotá, what would it be? | Capture improvement ideas from the user. | Open |
+| 10 | As a way to facilitate the reuse of clothes, would you be interested in connecting with others who use, donate, give away or sell clothing that can be reused? | Understand if the person is interested in learning about spaces where clothes can be reused. This is an attempt to validate a hypothesis. | Closed |
+| 11 | Do you think facilitating the exchange of clothing with the purpose of dealing with clothes that can be reused by connecting directly with interested parties is a good idea? Why or why not? | Understand if the hypothesis that people will be more willing to donate, give away or sell used clothes if there is a simple way to connect with interested parties is supported. | Open |
+| 12 | Is there anything we haven’t covered that you think is important about this topic? | Give space for extra insights. | Open |
+
+
+**Full Interview:** [Interview with Lina María Gonzalez](https://youtu.be/HdbA5QVq-rc)
 
 **Interview Summary:**
 
 **Situations:**
+
+| 1 | Before the covid quarantine, the person used to buy clothes from branded stores that follow the fast fashion model. | Once or twice per year the person used to go to physical stores to buy new clothes. | Availability of enough monetary funds to shop at branded stores and lack of knowledge about the environmental implications of the business model of these types of stores. Also, the person prefers to buy new clothes and doesn't find buying used clothes an attractive option. |  Young adult studying at a private university with parental monetary support. |
+| 2 | After the covid quarantine, the person doesn't buy new clothes often. | By avoiding from the same fast fashion brands and buying only specific items when it is absolutely necessary. | The person has learned in much more detail about the environmental implications of fast fashion, as well as the business model of brands using the global south to produce clothes that the global north sells, resulting in increased pollution of the global south. |  Young adult that graduated from university with an economics degree and a psychology degree and has a problem with the environmental implications of fast fashion. |
+| 3 | The person wears the used clothes in the house as opposed to throwing them away. | The person identifies clothes that are slightly damaged or that they don't like anymore and then use them only at their house. | Environmentally conscious person that wishes to avoid waste and pollution. |
+| 4 | The person donates clothes to family or nearby homeless people. | By taking big packages of used clothes and other goods to family members or homeless people directly. | It is convenient due to physical proximity and low frequency of the activity. Also, the person considers there is a lack of convenience when trying to obtain information about more official means of donating used clothes such as charitable organizations. | Working person that is marginally interested in donating clothes as a way of mitigating the environmental impact of their consumption of clothing but prefers to not do it very often as it is inconvenient organizing the donations and, in the case of systematic or official means of donation, to obtain the information. |
 
 ***
 

@@ -211,15 +211,6 @@ Let’s start!
 | 3 | An app for donating clothes would not be installed. | Cautious about downloading apps that are not used regularly. | Clothing donations happen only about twice a year; storage space on the phone is prioritized. | Practical person, concerned with phone storage and usefulness. |
 | 4 | No interest in connecting with other people who donate clothes. | Prefers staying independent and only viewing posts without interaction. | Does not seek social connections for this activity and prefers privacy. | Independent person, values privacy in donation activities. |
 
-
-**Summary:**
-
-**Situations:**
-1. Placeholder
-2. Placeholder
-3. Placeholder
-4. Placeholder
-
 ## Tomás Bedoya
 **Selected Problem:** Bringing sustainable tourism to Colombian regions
 

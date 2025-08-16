@@ -300,6 +300,8 @@ This interview will take around 15 minutes. There are no right or wrong answers,
 
 **Situations:**
 
+| Situation | What? | How? | Why? | Who? |
+|-----------|-------|------|------|------|
 | 1 | Before the covid quarantine, the person used to buy clothes from branded stores that follow the fast fashion model. | Once or twice per year the person used to go to physical stores to buy new clothes. | Availability of enough monetary funds to shop at branded stores and lack of knowledge about the environmental implications of the business model of these types of stores. Also, the person prefers to buy new clothes and doesn't find buying used clothes an attractive option. |  Young adult studying at a private university with parental monetary support. |
 | 2 | After the covid quarantine, the person doesn't buy new clothes often. | By avoiding from the same fast fashion brands and buying only specific items when it is absolutely necessary. | The person has learned in much more detail about the environmental implications of fast fashion, as well as the business model of brands using the global south to produce clothes that the global north sells, resulting in increased pollution of the global south. |  Young adult that graduated from university with an economics degree and a psychology degree and has a problem with the environmental implications of fast fashion. |
 | 3 | The person wears the used clothes in the house as opposed to throwing them away. | The person identifies clothes that are slightly damaged or that they don't like anymore and then use them only at their house. | Environmentally conscious person that wishes to avoid waste and pollution. |

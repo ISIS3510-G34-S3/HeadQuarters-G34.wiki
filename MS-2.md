@@ -63,9 +63,9 @@ These are the structures, summary, complete interviews, and situations that each
 
 16. “Is there anything else you’d like to add about your experience with the parking lot?” – **Purpose:** Provide an open opportunity for additional insights. **Phase:** General Curiosity. **Type:** Open Question.
 
-**Summary:** [Link to Summary](https://youtu.be/ANRIPlwve48)
+**Summary:**
 
-**Full Interview:** Interviewee-Santiago Reyes [Link to Full Interview](https://youtu.be/FOAqHmVDtZI)
+**Full Interview:** https://youtu.be/FOAqHmVDtZI
 
 **Situations:**
 | Situation | What? | How? | Why? | Who? |
@@ -83,8 +83,6 @@ These are the structures, summary, complete interviews, and situations that each
 **Selected Problem:** Sports Group Finder
 
 **Interviews:** [First one with Jairo Chaparro](https://youtu.be/ro-N6hGLbMM), [Second one with Juancho Rodriguez](https://youtu.be/b0mqu0j1FGQ), [Third one with Felipe Paez](https://youtu.be/SkDjLYXYwvc)
-
-**Summary:** [Link](https://youtu.be/_hjWZmUrn54)
 
 **Structure:**
 1.  “Hello, [Interviewee's Name]. My name is Ignacio Chaparro, and I'm currently researching how people organize their sports activities. The purpose of this conversation is simply to learn from your experience, not to sell you anything. I'd love to hear your honest thoughts about it.” – **Purpose:** Build rapport, state purpose, set expectations. **Phase:** Preparation / Rapport Building. **Type:** Statement.
@@ -119,15 +117,6 @@ These are the structures, summary, complete interviews, and situations that each
 
 16. “This has been super helpful. Is there anything else you'd like to share about your experience finding people to play sports with?” – **Purpose:** To provide a final, open opportunity for the user to share any additional insights or thoughts. **Phase:** Closing. **Type:** Open Question.
 
-**Situations:**
-
-| Situation | Who? | What? | How? | Why? |
-|-----------|------|-------|------|------|
-| 1 | A disappointed and frustrated athlete whose plans have just been ruined. | Faces last-minute cancellations from friends. | He scrambles to find replacements by messaging other people, but it's often too late. | The unreliability of his friends means his plans to play are often canceled, leaving him frustrated. |
-| 2 | A serious and focused athlete looking for a skilled partner for a technical sport. | Wants to practice a specialized sport like MMA. | He needs to find a training partner who is at a similar skill level. | Training with a suitable partner is crucial for a productive and safe session, but finding one can be a challenge. |
-| 3 | An adventurous and curious person who feels a bit isolated by their unique interests. | Is interested in trying a new or uncommon sport. | He finds it difficult to find anyone in his current social circles who also plays that sport. | The niche nature of the sport makes it hard to build a community or find people to play with. |
-| 4 | A loyal friend who prioritizes his existing social circle over convenience. | A friend cancels the match, and the team is incomplete. | His first action is to contact other friends he knows to see if they can fill the spot. | He will always prioritize inviting another known friend over seeking out a stranger to play. |
-
 ## Juan Diego Osorio
 
 **Structure:**
@@ -137,7 +126,7 @@ These are the structures, summary, complete interviews, and situations that each
 
 ---
 
-**0. Interview Introduction (Script)**
+** 0. Interview Introduction (Script)**
 
 *Purpose: Build trust, explain the objective, set expectations, and obtain consent.*
 
@@ -150,7 +139,7 @@ Let’s start!
 
 ---
 
-**1. Introduction & Context**
+** 1. Introduction & Context**
 *Goal: Build rapport and understand the interviewee’s background in relation to clothes usage.*
 
 | # | Question | Purpose | Type of Question |
@@ -161,7 +150,7 @@ Let’s start!
 
 ---
 
-**2. Problem Exploration**
+** 2. Problem Exploration**
 *Goal: Validate if the problem is real and relevant to the person.*
 
 | # | Question | Purpose | Type of Question |
@@ -172,7 +161,7 @@ Let’s start!
 
 ---
 
-**3. Solution Exploration**
+** 3. Solution Exploration**
 *Goal: Test the potential value and feasibility of the proposed app idea.*
 
 | # | Question | Purpose | Type of Question |
@@ -184,7 +173,7 @@ Let’s start!
 
 ---
 
-**4. Community & Motivation**
+** 4. Community & Motivation**
 *Goal: Explore motivations and community-building potential.*
 
 | # | Question | Purpose | Type of Question |
@@ -194,7 +183,7 @@ Let’s start!
 
 ---
 
-**5. Closing**
+** 5. Closing**
 *Goal: Capture final insights and new ideas.*
 
 | # | Question | Purpose | Type of Question |
@@ -202,14 +191,15 @@ Let’s start!
 | 13 | If you could change one thing about how clothes are donated or reused in Bogotá, what would it be? | Capture improvement ideas from the user. | **Open** |
 | 14 | Is there anything we haven’t covered that you think is important about this topic? | Give space for extra insights. | **Open / Statement** |
 
-**Situations**
+**Summary:**
 
-| Situation | What? | How? | Why? | Who? |
-|-----------|-------|------|------|------|
-| 1 | Clothes are bought mainly on holidays or special occasions. | Purchases happen in malls and from brand stores; clothes are bought brand new. | Shopping is preferred in physical stores and on specific dates like December or birthdays. | Young adult, not a frequent shopper, prefers brand-new clothing. |
-| 2 | Clothes that are no longer used are donated. | The giver feels positive and finds the process easy. | Prefers seeing clothes being useful to others instead of staying unused in a closet. | Person who values reusability and is empathetic toward others’ needs. |
-| 3 | An app for donating clothes would not be installed. | Cautious about downloading apps that are not used regularly. | Clothing donations happen only about twice a year; storage space on the phone is prioritized. | Practical person, concerned with phone storage and usefulness. |
-| 4 | No interest in connecting with other people who donate clothes. | Prefers staying independent and only viewing posts without interaction. | Does not seek social connections for this activity and prefers privacy. | Independent person, values privacy in donation activities. |
+**Full Interviews:** [First one with Jairo Chaparro](https://youtu.be/ro-N6hGLbMM), [Second one with Juancho Rodriguez](https://youtu.be/b0mqu0j1FGQ)
+
+**Situations:**
+1. Placeholder
+2. Placeholder
+3. Placeholder
+4. Placeholder
 
 ## Tomás Bedoya
 **Selected Problem:** Bringing sustainable tourism to Colombian regions
@@ -227,65 +217,38 @@ Let’s start!
 
 **2. Inquiry about travelling experience and preferences:**
 
-* 
+* Do you like travelling? **Purpose:** Get to know if the interviewee could be in our target audience. **Type of Question:** Closed.
+
+* What kinds of places do you usually travel to? **Purpose:** **Type of Question:**
+
+* What is a trip of yours like? **Purpose:** **Type of Question:**
+
+* What do you look for when you travel? **Purpose:** **Type of Question:**
 
 **3. Inquiry about disposition and opinion of the proposed dynamic:**
 
+Before asking further questions, I will explain the hypothesised solution. This will be a brief, basic explanation about the dynamic of traveling by living in someone elses house and doing their daily routine.
+
+* How interested would you be in travelling in this way? **Purpose:** **Type of Question:**
+
+* Would you be willing to recieve someone in your house for them to travel in this way aswell? **Purpose:** **Type of Question:**
+
+* What would you require to make this dynamic appealing to you? **Purpose:** **Type of Question:**
+
 **4. Suggestions and Opportunities:**
 
-## Andrés Felipe Gómez García
+* Do you know others who would be interested in this turism dynamic aswell? **Purpose:** **Type of Question:**
 
-**Selected Problem:** Clothing Reuse in Bogotá
+* What else would you suggest? **Purpose:** **Type of Question:**
+
+
+## Andrés Gómez
+
+**Selected Problem:** 
 
 **Structure:**
 
-The following interview structure serves as a guideline to establish a logical sequence of inquiries about the problem. However, in line with the phases of questioning, additional questions may be inserted in an improvised manner during the actual interview to delve deeper into relevant information (focused curiosity) and/or to validate hypotheses that arise from the interviewee’s answers (confrontational curiosity). Nevertheless, the structure already includes questions that encompass all three phases of questioning, as evidenced by the purposes of the questions and their evolution throughout the interview.
-
-**1. Introduction**
-
-**Purpose:** Present myself, ask for permission to record and introduce the topic and purpose of the interview.
-
-Hello, my name is Andrés Gómez and I'm currently working with my team from Los Andes University to learn about people's views on clothing reuse in Bogotá. 
-
-Now, before we start, I need to ask you if it is ok for me to record the interview.
-
-As I said, the subject of the interview is clothing reuse. Specifically, we are trying to learn about people's experiences in order to evaluate possible solutions that help make it easier to donate or sell clothes that they no longer have any use for, but are still in a good state, allowing people to reduce waste and connect with charities or other individuals who can reuse them.
-  
-This interview will take around 15 minutes. There are no right or wrong answers, we just want your honest perspective.
-
-**2. Opening Questions**
-
-**Purpose:** Build rapport, establish context and understand the interviewee's background in relation to clothes usage and possible reuse.
-
-| # | Question | Purpose | Type of Question |
-|---|----------|---------|------------------|
-| 1 | Please tell me about yourself, what is your professional background? What hobbies do you have?| Break the ice and get to know the interviewee. | Open |
-| 2 | How often do you buy new clothes and where do you usually get them from? | Understand shopping habits and consumption patterns. | Open |
-| 3 | What do you usually do with clothes you no longer use? | Identify current disposal practices. | Open |
-
-**3. Problem Exploration**
-
-**Purpose:** Validate if the problem is real and relevant to the person. Identify issues the person has experienced when trying to acquire, donate or sell previously owned clothes.
-
-| # | Question | Purpose | Type of Question |
-|---|----------|---------|------------------|
-| 4 | What do you think about the environmental impact of fast fashion and clothing usage in Bogotá? | Identify general opinions of the person in regard to the problem setup. | Open |
-| 5 | Do you think selling, donating or giving away clothes in good condition that could be reused is a good and feasible practice? Why or why not? | Validate if the person agrees with the central practice that relates to the problem. | Open |
-| 6 | Do you currently have any clothing in a good state that you no longer use? If you do, why don't you use it anymore?| Stablish if they are currently experiencing the problem. | Open |
-| 6.1 | (If they answered yes to question 6) Do you currently have plans to deal with said clothing? Why/Why not? | Probing |
-| 7 | Have you ever tried donating or giving away some of your clothes? If so, how was your experience? | Understand experiences with current donating/giving away options that attempt to address the problem. | Open |
-| 7.1A | (If they answered yes to question 7) What concrete challenges, if any, did you face when you tried to donate or give away clothes? | Identify issues in the donation/reuse process. | Probing |
-| 7.1B | (If they answered no to question 7) Why haven't you tried donating/giving away clothes? Are there any circumstances that kept you from trying?| Identify issues in the motivations for donating/giving away clothes that can be reused. | Probing|
-| 8 | Have you ever tried selling some of your clothes? If so, how was your experience? | Understand experiences with current selling options that attempt to address the problem. | Open |
-| 8.1A | (If they answered yes to question 8) What concrete challenges, if any, did you face when trying to sell clothes? | Identify issues in the selling process. | Probing |
-| 8.1B | (If they answered no to question 8) Why haven't you tried selling clothes? Are there any particular circumstances that kept you from trying?| Identify issues in the motivations for selling clothes that can be reused. | Open |
-| 9 | If you could change one thing about how clothes are donated or reused in Bogotá, what would it be? | Capture improvement ideas from the user. | Open |
-| 10 | As a way to facilitate the reuse of clothes, would you be interested in connecting with others who use, donate, give away or sell clothing that can be reused? | Understand if the person is interested in learning about spaces where clothes can be reused. This is an attempt to validate a hypothesis. | Closed |
-| 11 | Do you think facilitating the exchange of clothing with the purpose of dealing with clothes that can be reused by connecting directly with interested parties is a good idea? Why or why not? | Understand if the hypothesis that people will be more willing to donate, give away or sell used clothes if there is a simple way to connect with interested parties is supported. | Open |
-| 12 | Is there anything we haven’t covered that you think is important about this topic? | Give space for extra insights. | Open |
-
-
-**Full Interview:** [Interview with Lina María Gonzalez](https://youtu.be/HdbA5QVq-rc)
+**Full Interview:** 
 
 **Interview Summary:**
 
@@ -297,18 +260,8 @@ This interview will take around 15 minutes. There are no right or wrong answers,
 
 ***
 
-# Brainstorming and Solution/Prototype
+# Brainstorming, Solutions, and Prototype
 Describe the performed brainstorming process (C2) and the
 solution(s) that came from it. Please, detail the procedure followed in order to derive
 the mentioned solutions.
-
-## Brainstorming
-[Link to Miro Brainstorming](https://miro.com/welcomeonboard/dVdSOHhjYjRHamExWnRqWm8wM1pkM0FSanR1bVY5WWtNaDdrV1hJU0Rhdy91NDhKaHllL3lNdG14Wml2SWEzVFJWcDV0amV2bmk1ZlQrZ01LQy9kbFpTWFRaaVZFV05CeG9PLzV6WVVqNEYrT3VsYVcyMWJCclhyQ1c2WEFJTURBS2NFMDFkcUNFSnM0d3FEN050ekl3PT0hdjE=?share_link_id=103986649400)
-
-
-The brainstorming process followed the divergence–convergence model outlined in the Design Thinking framework. In the divergence phase, the team generated a wide range of ideas without filtering for feasibility, focusing on quantity over quality to explore multiple ways of connecting travelers and locals for meaningful, sustainable exchanges. This open-minded approach encouraged creative suggestions, from advanced search tools and interactive maps to safety features and community-driven storytelling. During the convergence phase, these ideas were grouped into functional categories and evaluated according to the four selection criteria: Rational Choice, Most Likely to Delight, The Darling, and Long Shot. Through team discussion and prioritization, we distilled the brainstorm into nine core features: filters for experiences, list view for experiences, login, CRUD for posting experiences, interactive map, calendar integration for scheduling, rating and review systems with photo uploading, built-in messaging, and verified profiles and experiences. This process ensured the final solution balanced feasibility, user appeal, and alignment with the project’s vision.
-
-## Solution
-[Link to video](https://www.canva.com/design/DAGwKvEQOAs/botaPc5kN1QWRiJejDpr8A/edit?utm_content=DAGwKvEQOAs&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton)
-
 

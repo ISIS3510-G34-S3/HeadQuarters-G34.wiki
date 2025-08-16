@@ -231,27 +231,31 @@ Let’s start!
 
 * Do you like travelling? **Purpose:** Get to know if the interviewee could be in our target audience. **Type of Question:** Closed.
 
-* What kinds of places do you usually travel to? **Purpose:** **Type of Question:**
+* What kinds of places do you usually travel to? **Purpose:** Gives me information about the interviewee’s tastes **Type of Question:** Open
 
-* What is a trip of yours like? **Purpose:** **Type of Question:**
+* What is a trip of yours like? **Purpose:** Understand what usually constitutes a normal trip for the interviewee. **Type of Question:** Open
 
-* What do you look for when you travel? **Purpose:** **Type of Question:**
+* How do you usually plan for a trip?  **Purpose:** Understand planning components and services that our solution should offer, or could improve, in the trip-planning process **Type of Question:** Open
+
+* What do you look for when you travel? **Purpose:** Get to know the potential user’s travelling desires and preferences. It helps build around the designed experience.  **Type of Question:** Open
 
 **3. Inquiry about disposition and opinion of the proposed dynamic:**
 
-Before asking further questions, I will explain the hypothesised solution. This will be a brief, basic explanation about the dynamic of traveling by living in someone elses house and doing their daily routine.
+*In Colombia, many peripheral communities would like to incentivize the increase of outside visitors, but tourism can be extractive and invasive. What ideas do you have to increase the tourist flow to this communities in a sustainable way? **Purpose:** Get ideas from the interviewee for solving the problem **Type of Question:** Open
 
-* How interested would you be in travelling in this way? **Purpose:** **Type of Question:**
+Before asking further questions, I will explain the hypothesized solution. This will be a brief, basic explanation about the dynamic of traveling by living in someone else’s house and doing their daily routine.
 
-* Would you be willing to recieve someone in your house for them to travel in this way aswell? **Purpose:** **Type of Question:**
+* Would you be interested in travelling in this way? Why? **Purpose:** Learn the interviewee’s opinion about our idea **Type of Question:** Closed on the yes or no, open on the reason.
 
-* What would you require to make this dynamic appealing to you? **Purpose:** **Type of Question:**
+* What would make this dynamic appealing to you? **Purpose:** See feasibility of proposed solution **Type of Question:** Open
+
+* Would you be willing to receive someone in your house for them to travel in this way as well? **Purpose:** See feasibility of one of the aspects of the proposed solution **Type of Question:** Colsed
 
 **4. Suggestions and Opportunities:**
 
-* Do you know others who would be interested in this turism dynamic aswell? **Purpose:** **Type of Question:**
+* Do you know others who would be interested in this tourism dynamic? Who? **Purpose:** Evaluate the broadness of the proposed solution **Type of Question:** Closed on the yes or no, open on the who.
+* What else would you suggest? **Purpose:** Get an insight from the interviewee about his thoughts on the problem and solution **Type of Question:** Open
 
-* What else would you suggest? **Purpose:** **Type of Question:**
 
 
 ## Andrés Felipe Gómez García

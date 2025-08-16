@@ -258,7 +258,10 @@ Before asking further questions, I will explain the hypothesized solution. This 
 * Do you know others who would be interested in this tourism dynamic? Who? **Purpose:** Evaluate the broadness of the proposed solution **Type of Question:** Closed on the yes or no, open on the who.
 * What else would you suggest? **Purpose:** Get an insight from the interviewee about his thoughts on the problem and solution **Type of Question:** Open
 
-**Full Interview:** [Interview with Santiago Escobar](https://uniandes-my.sharepoint.com/:v:/g/personal/t_bedoya_uniandes_edu_co/ET4p0wOEbCFPp8FjVzrBEJ0BA2XC9j5q2V5IOxy9AQ03aw?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=ZzMOfO)
+**Full Interview:** [Interview with Santiago Escobar](https://uniandes-my.sharepoint.com/:v:/g/personal/t_bedoya_uniandes_edu_co/ET4p0wOEbCFPp8FjVzrBEJ0BA2XC9j5q2V5IOxy9AQ03aw?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=8ZwVCK)
+
+**Summary:** [Summary of the interview with Santiago Escobar](https://uniandes-my.sharepoint.com/:v:/g/personal/t_bedoya_uniandes_edu_co/EZCUZCv7H0hLvKRTNS1FlgsBOmgkxEK3b2wC9WEPJd6Jwg?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=FUS4lI)
+
 
 ## Andrés Felipe Gómez García
 

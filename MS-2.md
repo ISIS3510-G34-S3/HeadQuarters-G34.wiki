@@ -265,10 +265,10 @@ Before asking further questions, I will explain the hypothesized solution. This 
 **Situations**
 | Situation | Who? | What| Why? | How? |
 |-----------|-------|------|------|------|
-| 1 |  | |  |  |
-| 2 |  | |  |  |
-| 3 |  |  |  |  |
-| 4 | |  |  |  |
+| 1 | A young traveler that goes to Honda | He feels that, even tough he did many things, he only got to know the places hi visited shallowly| He packed his itineraries with too much each day| He followed the advice of a travel agency |
+| 2 | A student at the beginning of mid-year vacations| He would like to experience the farm life| He feels experiencing this lifestyle would be a refreshing, formative experience. | He looks for volunteer jobs or applies for an open position, but these are inflexible with his available time. |
+| 3 | A median-age traveler  | He wants to visit a faraway town in Casanare but knows nobody or what to do | He has already gone to the big popular cities and would like to try something different | He finds a cheap hotel but it turns out to be far from ideal or comfortable|
+| 4 | A fisherman in Magdalena| He wants to boast the popularity of his river tours | This would increase his monthly income | He posts his business on the internet |
 
 ## Andrés Felipe Gómez García
 

@@ -235,9 +235,11 @@ Let’s start!
 
 * What is a trip of yours like? **Purpose:** Understand what usually constitutes a normal trip for the interviewee. **Type of Question:** Open
 
+* What do you look for when you travel? **Purpose:** Get to know the potential user’s travelling desires and preferences. It helps build around the designed experience.  **Type of Question:** Open
+
 * How do you usually plan for a trip?  **Purpose:** Understand planning components and services that our solution should offer, or could improve, in the trip-planning process **Type of Question:** Open
 
-* What do you look for when you travel? **Purpose:** Get to know the potential user’s travelling desires and preferences. It helps build around the designed experience.  **Type of Question:** Open
+* What are some problems that you usually find in your planning process?  **Purpose:** Find opportunities of improvement. **Type of Question:** Open
 
 **3. Inquiry about disposition and opinion of the proposed dynamic:**
 

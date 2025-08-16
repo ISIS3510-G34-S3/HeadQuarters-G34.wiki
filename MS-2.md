@@ -310,9 +310,9 @@ This interview will take around 15 minutes. There are no right or wrong answers,
 | 12 | Is there anything we haven’t covered that you think is important about this topic? | Give space for extra insights. | Open |
 
 
-**Full Interview:** [Interview with Lina María Gonzalez](https://youtu.be/HdbA5QVq-rc)
+**Full Interview:** [Interview with Lina María González](https://youtu.be/HdbA5QVq-rc)
 
-**Interview Summary:**
+**Interview Summary:** [Summary of the interview with Lina María González](https://youtu.be/HeHhOec-8Po)
 
 **Situations:**
 

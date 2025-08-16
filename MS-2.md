@@ -326,7 +326,7 @@ This interview will take around 15 minutes. There are no right or wrong answers,
 ***
 
 # Journey Maps
-
+## Tourism in Colombia
 <img width="986" height="657" alt="image" src="https://github.com/user-attachments/assets/12a0fbcc-9a19-44bd-ba35-dc62b0db69f9" />
 
 

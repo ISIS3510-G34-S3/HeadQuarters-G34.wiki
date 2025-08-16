@@ -326,6 +326,11 @@ This interview will take around 15 minutes. There are no right or wrong answers,
 ***
 
 # Journey Maps
+
+## Clothing reuse in Bogotá - Interview by Andrés Gómez to Lina María González
+<img src="https://i.ibb.co/Z6BXTT4b/Blue-Cream-Simple-Customer-Journey-Map.png" alt="Blue-Cream-Simple-Customer-Journey-Map" border="0">
+
+
 ## Tourism in Colombia
 <img width="986" height="657" alt="image" src="https://github.com/user-attachments/assets/12a0fbcc-9a19-44bd-ba35-dc62b0db69f9" />
 

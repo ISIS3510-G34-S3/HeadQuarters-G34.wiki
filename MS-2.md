@@ -346,4 +346,5 @@ This interview will take around 15 minutes. There are no right or wrong answers,
 The brainstorming process followed the divergence–convergence model outlined in the Design Thinking framework. In the divergence phase, the team generated a wide range of ideas without filtering for feasibility, focusing on quantity over quality to explore multiple ways of connecting travelers and locals for meaningful, sustainable exchanges. This open-minded approach encouraged creative suggestions, from advanced search tools and interactive maps to safety features and community-driven storytelling. During the convergence phase, these ideas were grouped into functional categories and evaluated according to the four selection criteria: Rational Choice, Most Likely to Delight, The Darling, and Long Shot. Through team discussion and prioritization, we distilled the brainstorm into nine core features: filters for experiences, list view for experiences, login, CRUD for posting experiences, interactive map, calendar integration for scheduling, rating and review systems with photo uploading, built-in messaging, and verified profiles and experiences. This process ensured the final solution balanced feasibility, user appeal, and alignment with the project’s vision.
 
 ## Solution
-[Link to video]https://youtu.be/ZQu6TXAbdEs
+[Link to video](https://youtu.be/ZQu6TXAbdEs)
+

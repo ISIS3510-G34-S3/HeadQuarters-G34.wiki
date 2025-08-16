@@ -241,7 +241,7 @@ Let’s start!
 
 **3. Inquiry about disposition and opinion of the proposed dynamic:**
 
-*In Colombia, many peripheral communities would like to incentivize the increase of outside visitors, but tourism can be extractive and invasive. What ideas do you have to increase the tourist flow to this communities in a sustainable way? **Purpose:** Get ideas from the interviewee for solving the problem **Type of Question:** Open
+* In Colombia, many peripheral communities would like to incentivize the increase of outside visitors, but tourism can be extractive and invasive. What ideas do you have to increase the tourist flow to this communities in a sustainable way? **Purpose:** Get ideas from the interviewee for solving the problem **Type of Question:** Open
 
 Before asking further questions, I will explain the hypothesized solution. This will be a brief, basic explanation about the dynamic of traveling by living in someone else’s house and doing their daily routine.
 

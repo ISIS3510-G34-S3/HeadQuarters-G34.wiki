@@ -25,7 +25,9 @@ This project would be the extension of a research design project done in another
 ***
 
 # Interviews & Situations
+
 These are the structures, summary, complete interviews, and situations that each team member worked on. 
+
 ## Santiago Arenas
 **Selected Problem:** Los Andes Parking App
 
@@ -63,9 +65,9 @@ These are the structures, summary, complete interviews, and situations that each
 
 16. “Is there anything else you’d like to add about your experience with the parking lot?” – **Purpose:** Provide an open opportunity for additional insights. **Phase:** General Curiosity. **Type:** Open Question.
 
-**Summary:**
+**Summary:** [Link to Summary](https://youtu.be/ANRIPlwve48)
 
-**Full Interview:** https://youtu.be/FOAqHmVDtZI
+**Full Interview:** Interviewee-Santiago Reyes [Link to Full Interview](https://youtu.be/FOAqHmVDtZI)
 
 **Situations:**
 | Situation | What? | How? | Why? | Who? |
@@ -83,6 +85,8 @@ These are the structures, summary, complete interviews, and situations that each
 **Selected Problem:** Sports Group Finder
 
 **Interviews:** [First one with Jairo Chaparro](https://youtu.be/ro-N6hGLbMM), [Second one with Juancho Rodriguez](https://youtu.be/b0mqu0j1FGQ), [Third one with Felipe Paez](https://youtu.be/SkDjLYXYwvc)
+
+**Summary:** [Link](https://youtu.be/_hjWZmUrn54)
 
 **Structure:**
 1.  “Hello, [Interviewee's Name]. My name is Ignacio Chaparro, and I'm currently researching how people organize their sports activities. The purpose of this conversation is simply to learn from your experience, not to sell you anything. I'd love to hear your honest thoughts about it.” – **Purpose:** Build rapport, state purpose, set expectations. **Phase:** Preparation / Rapport Building. **Type:** Statement.
@@ -117,6 +121,15 @@ These are the structures, summary, complete interviews, and situations that each
 
 16. “This has been super helpful. Is there anything else you'd like to share about your experience finding people to play sports with?” – **Purpose:** To provide a final, open opportunity for the user to share any additional insights or thoughts. **Phase:** Closing. **Type:** Open Question.
 
+**Situations:**
+
+| Situation | Who? | What? | How? | Why? |
+|-----------|------|-------|------|------|
+| 1 | A disappointed and frustrated athlete whose plans have just been ruined. | Faces last-minute cancellations from friends. | He scrambles to find replacements by messaging other people, but it's often too late. | The unreliability of his friends means his plans to play are often canceled, leaving him frustrated. |
+| 2 | A serious and focused athlete looking for a skilled partner for a technical sport. | Wants to practice a specialized sport like MMA. | He needs to find a training partner who is at a similar skill level. | Training with a suitable partner is crucial for a productive and safe session, but finding one can be a challenge. |
+| 3 | An adventurous and curious person who feels a bit isolated by their unique interests. | Is interested in trying a new or uncommon sport. | He finds it difficult to find anyone in his current social circles who also plays that sport. | The niche nature of the sport makes it hard to build a community or find people to play with. |
+| 4 | A loyal friend who prioritizes his existing social circle over convenience. | A friend cancels the match, and the team is incomplete. | His first action is to contact other friends he knows to see if they can fill the spot. | He will always prioritize inviting another known friend over seeking out a stranger to play. |
+
 ## Juan Diego Osorio
 
 **Structure:**
@@ -126,7 +139,7 @@ These are the structures, summary, complete interviews, and situations that each
 
 ---
 
-** 0. Interview Introduction (Script)**
+**0. Interview Introduction (Script)**
 
 *Purpose: Build trust, explain the objective, set expectations, and obtain consent.*
 
@@ -139,7 +152,7 @@ Let’s start!
 
 ---
 
-** 1. Introduction & Context**
+**1. Introduction & Context**
 *Goal: Build rapport and understand the interviewee’s background in relation to clothes usage.*
 
 | # | Question | Purpose | Type of Question |
@@ -150,7 +163,7 @@ Let’s start!
 
 ---
 
-** 2. Problem Exploration**
+**2. Problem Exploration**
 *Goal: Validate if the problem is real and relevant to the person.*
 
 | # | Question | Purpose | Type of Question |
@@ -161,7 +174,7 @@ Let’s start!
 
 ---
 
-** 3. Solution Exploration**
+**3. Solution Exploration**
 *Goal: Test the potential value and feasibility of the proposed app idea.*
 
 | # | Question | Purpose | Type of Question |
@@ -173,7 +186,7 @@ Let’s start!
 
 ---
 
-** 4. Community & Motivation**
+**4. Community & Motivation**
 *Goal: Explore motivations and community-building potential.*
 
 | # | Question | Purpose | Type of Question |
@@ -183,13 +196,23 @@ Let’s start!
 
 ---
 
-** 5. Closing**
+**5. Closing**
 *Goal: Capture final insights and new ideas.*
 
 | # | Question | Purpose | Type of Question |
 |---|----------|---------|------------------|
 | 13 | If you could change one thing about how clothes are donated or reused in Bogotá, what would it be? | Capture improvement ideas from the user. | **Open** |
 | 14 | Is there anything we haven’t covered that you think is important about this topic? | Give space for extra insights. | **Open / Statement** |
+
+**Situations**
+
+| Situation | What? | How? | Why? | Who? |
+|-----------|-------|------|------|------|
+| 1 | Clothes are bought mainly on holidays or special occasions. | Purchases happen in malls and from brand stores; clothes are bought brand new. | Shopping is preferred in physical stores and on specific dates like December or birthdays. | Young adult, not a frequent shopper, prefers brand-new clothing. |
+| 2 | Clothes that are no longer used are donated. | The giver feels positive and finds the process easy. | Prefers seeing clothes being useful to others instead of staying unused in a closet. | Person who values reusability and is empathetic toward others’ needs. |
+| 3 | An app for donating clothes would not be installed. | Cautious about downloading apps that are not used regularly. | Clothing donations happen only about twice a year; storage space on the phone is prioritized. | Practical person, concerned with phone storage and usefulness. |
+| 4 | No interest in connecting with other people who donate clothes. | Prefers staying independent and only viewing posts without interaction. | Does not seek social connections for this activity and prefers privacy. | Independent person, values privacy in donation activities. |
+
 
 **Summary:**
 
@@ -316,8 +339,16 @@ This interview will take around 15 minutes. There are no right or wrong answers,
 
 ***
 
-# Brainstorming, Solutions, and Prototype
+# Brainstorming and Solution/Prototype
 Describe the performed brainstorming process (C2) and the
 solution(s) that came from it. Please, detail the procedure followed in order to derive
 the mentioned solutions.
 
+## Brainstorming
+[Link to Miro Brainstorming](https://miro.com/welcomeonboard/dVdSOHhjYjRHamExWnRqWm8wM1pkM0FSanR1bVY5WWtNaDdrV1hJU0Rhdy91NDhKaHllL3lNdG14Wml2SWEzVFJWcDV0amV2bmk1ZlQrZ01LQy9kbFpTWFRaaVZFV05CeG9PLzV6WVVqNEYrT3VsYVcyMWJCclhyQ1c2WEFJTURBS2NFMDFkcUNFSnM0d3FEN050ekl3PT0hdjE=?share_link_id=103986649400)
+
+
+The brainstorming process followed the divergence–convergence model outlined in the Design Thinking framework. In the divergence phase, the team generated a wide range of ideas without filtering for feasibility, focusing on quantity over quality to explore multiple ways of connecting travelers and locals for meaningful, sustainable exchanges. This open-minded approach encouraged creative suggestions, from advanced search tools and interactive maps to safety features and community-driven storytelling. During the convergence phase, these ideas were grouped into functional categories and evaluated according to the four selection criteria: Rational Choice, Most Likely to Delight, The Darling, and Long Shot. Through team discussion and prioritization, we distilled the brainstorm into nine core features: filters for experiences, list view for experiences, login, CRUD for posting experiences, interactive map, calendar integration for scheduling, rating and review systems with photo uploading, built-in messaging, and verified profiles and experiences. This process ensured the final solution balanced feasibility, user appeal, and alignment with the project’s vision.
+
+## Solution
+[Link to video](https://www.canva.com/design/DAGwKvEQOAs/botaPc5kN1QWRiJejDpr8A/edit?utm_content=DAGwKvEQOAs&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton)

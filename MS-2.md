@@ -332,7 +332,7 @@ This interview will take around 15 minutes. There are no right or wrong answers,
 
 
 ## Tourism in Colombia
-<img width="986" height="657" alt="image" src="https://github.com/user-attachments/assets/12a0fbcc-9a19-44bd-ba35-dc62b0db69f9" />
+<img width="898" height="613" alt="image" src="https://github.com/user-attachments/assets/6eba941d-79a5-4c38-a082-80fa8060491d" />
 
 
 ***

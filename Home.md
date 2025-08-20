@@ -9,3 +9,10 @@ This is the HOME for all things related to the project for class ISIS-3510. You 
 **Kotlin**
 * Andres Gomez
 * Tomas Bedoya
+
+## Definition of Done
+* Tests pass
+* If UI: empty/loading/error states implemented.
+* Docs updated (README or HeadQuarters).
+( Screenshots/recording added to PR if UI changed.
+* Backwards compatibility considered (API).

@@ -4,11 +4,12 @@ The brainstorming process followed the divergence–convergence model outlined i
 # Problem descriptions and the decision
 Tourism is as booming industry both nation and worldwide. In Colombia, however, most tourists are channeled through a handful of municipalities, concentrating the wealth brought from tourists around particular urban centers. This means many peripheral communities cannot benefit from the profits of both national and international travelers. The Viceministry of Tourism, in partnership with FONTUR, has been searching for new strategies and tourism dynamics in order to increase tourists throughout the country and diversify the economies of struggling sectors, especially in regional communities that want to take part in tourism as an economic activity. Tourism can be a rather extractive endeavor, however, especially when centered around vulnerable communities, so the government wants to ensure that these new models are sustainable; that is to say, non-invasive, without negative social and environmental impacts, according to the terms of the communities, and in the direct benefit of the locals involved.
 
-# XY empathy maps
+
+# Solution description
 As a group, we would like to propose an app that allows for a new travelling dynamic, much more personal and individual-based, were both travelers and locals benefit equally. We, however, do not want to fall on some kind of foreign-savior narrative, so common in volunteer work, for example. We want all parties to be on equal footing, and we want an equivalently enriching experience for everyone. Our proposition is a matchmaking system in which both parties are looking for an experience, but offer an experience as well, this experience being their day-to-day life. Our platform would invite others to travel not to a place, but to eachother’s lives: to live like eachother, work like eachother, get to know eachother’s world through their lens, and exchange knowledge and savoire-faires useful for both parties.
 
 This project would be the extension of a research design project done in another course. We find it compelling because this research was done alongside the Viceministry of Tourism, FONTUR, and the local communities in Tolima with the desire to integrate tourism into their activities. It tackles a very real initiative that can have a positive impact nationwide and spark a new way of traveling and experiencing a place, a culture and a different way of life.
 
-# Solution description
+#XY Empathy Maps
 [Link to empathy maps](https://www.canva.com/design/DAGwkxuY_F8/W7ZuICoeBgH7yLOoJvlGyA/edit?utm_content=DAGwkxuY_F8&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton)
 # YX personas

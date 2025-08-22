@@ -12,4 +12,5 @@ This project would be the extension of a research design project done in another
 
 #XY Empathy Maps
 [Link to empathy maps](https://www.canva.com/design/DAGwkxuY_F8/W7ZuICoeBgH7yLOoJvlGyA/edit?utm_content=DAGwkxuY_F8&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton)
+
 # YX personas

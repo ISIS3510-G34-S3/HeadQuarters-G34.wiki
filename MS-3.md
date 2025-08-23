@@ -16,10 +16,12 @@ This project would be the extension of a research design project done in another
 
 ## Empathy Map 1
 Jesus Hernandez 44 y/old fisherman in Tolima [Link](https://app.mural.co/t/isis3510g340506/m/isis3510g340506/1755905460995/f16bbe0a203117a132f7f519a6b889af72dbef9f?sender=u022d45f8fd9eef2fc6aa6923)
+![](https://i.ibb.co/gLkXSFpg/Empathy-map-1-2025-08-23-03-37-29.png)
 
 ## Empathy Map 2
 Nicolás Rincón 22y/old – Traveler from Bogotá
 [Link](https://app.mural.co/t/isis3510g340506/m/isis3510g340506/1755908536234/e7717665e12b36cf0a416fee2b773bd429798751?sender=u022d45f8fd9eef2fc6aa6923)
+![](https://i.ibb.co/Ld9GT13L/Empathy-map-2-2025-08-23-03-40-43.png)
 
 ## Empathy Map 3
 Isabella Rojas 45y/old - Craftswoman from Tolima

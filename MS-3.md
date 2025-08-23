@@ -1,6 +1,8 @@
 # Brainstorming Process
 The brainstorming process followed the divergence–convergence model outlined in the Design Thinking framework. In the divergence phase, the team generated a wide range of ideas without filtering for feasibility, focusing on quantity over quality to explore multiple ways of connecting travelers and locals for meaningful, sustainable exchanges. This open-minded approach encouraged creative suggestions, from advanced search tools and interactive maps to safety features and community-driven storytelling. During the convergence phase, these ideas were grouped into functional categories and evaluated according to the four selection criteria: Rational Choice, Most Likely to Delight, The Darling, and Long Shot. Through team discussion and prioritization, we distilled the brainstorm into nine core features: filters for experiences, list view for experiences, login, CRUD for posting experiences, interactive map, calendar integration for scheduling, rating and review systems with photo uploading, built-in messaging, and verified profiles and experiences. This process ensured the final solution balanced feasibility, user appeal, and alignment with the project’s vision.
 
+[Link to Brainstorming](https://miro.com/app/board/uXjVJTCXYW0=/?share_link_id=599362904590)
+
 # Problem descriptions and the decision
 Tourism is as booming industry both nation and worldwide. In Colombia, however, most tourists are channeled through a handful of municipalities, concentrating the wealth brought from tourists around particular urban centers. This means many peripheral communities cannot benefit from the profits of both national and international travelers. The Viceministry of Tourism, in partnership with FONTUR, has been searching for new strategies and tourism dynamics in order to increase tourists throughout the country and diversify the economies of struggling sectors, especially in regional communities that want to take part in tourism as an economic activity. Tourism can be a rather extractive endeavor, however, especially when centered around vulnerable communities, so the government wants to ensure that these new models are sustainable; that is to say, non-invasive, without negative social and environmental impacts, according to the terms of the communities, and in the direct benefit of the locals involved.
 
@@ -16,6 +18,7 @@ This project would be the extension of a research design project done in another
 Jesus Hernandez 44 y/old fisherman in Tolima [Link](https://app.mural.co/t/isis3510g340506/m/isis3510g340506/1755905460995/f16bbe0a203117a132f7f519a6b889af72dbef9f?sender=u022d45f8fd9eef2fc6aa6923)
 
 ## Empathy Map 2
+Nicolás Rincón 22y/old – Traveler from Bogotá
 [Link](https://app.mural.co/t/isis3510g340506/m/isis3510g340506/1755908536234/e7717665e12b36cf0a416fee2b773bd429798751?sender=u022d45f8fd9eef2fc6aa6923)
 
 

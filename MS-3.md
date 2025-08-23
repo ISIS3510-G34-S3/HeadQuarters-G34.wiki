@@ -38,7 +38,10 @@ Jorge Bermudez 22y/old - Archeological major at Universidad del Norte, Barranqui
 [Link](https://app.mural.co/t/desarrollo9886/m/desarrollo9886/1755915713770/041efde8d63c2c1cf937c2a9f08651eda7d01638?sender=u1611f253347a9669a6694511)
 ![](https://i.ibb.co/mr1C0wD5/Empathy-map-Tom-2025-08-23-02-48-06.png)
 
-
+## Empathy Map 6
+Julián Arango - 34 year old artesanal oenologist and agro-entrepreneur from Armenia
+[Link](https://app.mural.co/t/desarrollo9886/m/desarrollo9886/1755902592392/c9ee12c276371c00c1fcea47b29eabaffc5a26f6?sender=u1611f253347a9669a6694511)
+![](https://i.ibb.co/VWhHGWM4/Empathy-Map-2025-08-23-04-01-51.png)
 
 # YX Personas
 

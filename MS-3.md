@@ -47,3 +47,6 @@ Julián Arango - 34 year old artesanal oenologist and agro-entrepreneur from Arm
 
 ## Jesús Hernandez
 <img width="1521" height="1636" alt="PersonaJesus drawio" src="https://github.com/user-attachments/assets/4c2a76f1-d08e-4304-a023-34490286b4fb" />
+
+## María Peláez
+![](https://i.ibb.co/21NPQMLd/Persona-Conservationist.png)

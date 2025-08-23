@@ -21,6 +21,9 @@ Jesus Hernandez 44 y/old fisherman in Tolima [Link](https://app.mural.co/t/isis3
 Nicolás Rincón 22y/old – Traveler from Bogotá
 [Link](https://app.mural.co/t/isis3510g340506/m/isis3510g340506/1755908536234/e7717665e12b36cf0a416fee2b773bd429798751?sender=u022d45f8fd9eef2fc6aa6923)
 
+## Empathy Map 3
+Isabella Rojas 45y/old - Craftswoman
+[Link](https://app.mural.co/t/moviles6543/m/moviles6543/1755910620880/b3b4b935c2990f8bb8c57a47553bef045bc08545?sender=u70c34f55624183f65cb09539)
 
 
 

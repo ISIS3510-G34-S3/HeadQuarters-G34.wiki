@@ -29,6 +29,10 @@ Isabella Rojas 45y/old - Craftswoman from Tolima
 Hermes Henao 65y/old - Tea Grower from La Cumbre, Valle del Cauca
 [Link](https://app.mural.co/t/juan2892/m/juan2892/1755908417874/51d49486dbadecca723f22e72538ea418fd28ebd?sender=uaaf5b08afe811144b1c64445)
 
+## Empathy Map 5
+Jorge Bermudez 22y/old - Archeological major at Universidad del Norte, Barranquilla
+<img width="1147" height="663" alt="image" src="https://github.com/user-attachments/assets/724ba31b-002f-4cca-b016-003aeab3e4c6" />
+
 
 
 # YX Personas

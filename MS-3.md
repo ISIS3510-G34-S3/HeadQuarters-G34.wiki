@@ -26,3 +26,6 @@ Nicolás Rincón 22y/old – Traveler from Bogotá
 
 
 # YX Personas
+
+## Jesús Hernandez
+<img width="984" height="655" alt="image" src="https://github.com/user-attachments/assets/debbafd7-38c5-4af8-afc8-5f9df170511a" />

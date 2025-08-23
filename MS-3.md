@@ -32,7 +32,7 @@ Hermes Henao 65y/old - Tea Grower from La Cumbre, Valle del Cauca
 
 ## Empathy Map 5
 Jorge Bermudez 22y/old - Archeological major at Universidad del Norte, Barranquilla
-<img width="1147" height="663" alt="image" src="https://github.com/user-attachments/assets/724ba31b-002f-4cca-b016-003aeab3e4c6" />
+![](https://i.ibb.co/mr1C0wD5/Empathy-map-Tom-2025-08-23-02-48-06.png)
 
 
 

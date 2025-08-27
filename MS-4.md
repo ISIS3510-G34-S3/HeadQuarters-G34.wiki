@@ -5,7 +5,81 @@ As a group, we would like to propose an app that allows for a new travelling dyn
 
 This project would be the extension of a research design project done in another course. We find it compelling because this research was done alongside the Viceministry of Tourism, FONTUR, and the local communities in Tolima with the desire to integrate tourism into their activities. It tackles a very real initiative that can have a positive impact nationwide and spark a new way of traveling and experiencing a place, a culture and a different way of life.
 # Extra Analytic Persona
+
 # PAS
+| Problem | Alternative | Solution |
+|---------|-------------|----------|
+|         |             |          |
+|         |             |          |
+|         |             |          |
+|         |             |          |
+|         |             |          |
+|         |             |          |
+|         |             |          |
+|         |             |          |
+|         |             |          |
+|         |             |          |
+
+
 # Context Canvas
 # Business Questions
+
+### **Type 1 – App telemetry (1 question)**
+
+**Q1. What is the average response time for loading host profiles and booking pages on different devices?**
+
+* **Why Type 1**: This is a telemetry question because it measures **technical performance** of the app (loading time, stability across devices). The data source is internal (logs, performance metrics) and it matters for the dev team, not directly for users.
+
+
+### **Type 2 – Direct user experience improvement (4 questions)**
+
+**Q2. Which local hosts are available in the region a traveler plans to visit during specific dates?**
+
+* **Why Type 2**: This directly impacts the **traveler’s immediate experience**. The answer is shown to the user as availability calendars. It’s actionable in real time.
+
+**Q3. What is the average traveler rating for a host or activity in the last 3 months?**
+
+* **Why Type 2**: Ratings guide user decisions. This information is **presented directly in the app interface** to improve daily use and help travelers choose trusted hosts.
+
+**Q4. How many travelers have booked this experience in the past week, and what is the current availability?**
+
+* **Why Type 2**: This informs the user whether an experience is popular or nearly full. It helps the traveler decide **when and what to book**. Again, this is shown to the user directly.
+
+**Q5. What languages and payment options does each host support for travelers?**
+
+* **Why Type 2**: Practical detail that matters for **smooth interaction**. This improves daily user experience because travelers can filter for hosts they can communicate with and pay easily.
+
+### **Type 3 – Features analysis (3 questions)**
+
+**Q6. Which app features (e.g., messaging hosts, filtering by sustainability, calendar booking) are used least often and may need redesign or removal?**
+
+* **Why Type 3**: This question is about evaluating **feature usage**. It helps decide if something should be improved or removed, a classic feature-analysis question.
+
+**Q7. Which categories of experiences (nature, culture, gastronomy, crafts) are searched and booked the most by travelers?**
+
+* **Why Type 3**: This helps the team know which **features or filters are most valued**. It informs whether to highlight, expand, or refine those categories in the app.
+
+**Q8. How does the host verification feature (ID checks, community approval) affect the number of bookings compared to unverified hosts?**
+
+* **Why Type 3**: This evaluates a **specific functionality** (verification). The answer supports decisions on whether this feature is effective or needs changes.
+
+
+### **Type 4 – Benefits from data (1 question)**
+
+**Q9. Which regions in Colombia show the highest concentration of authentic experience bookings, and how could this aggregated data be shared with regional tourism boards?**
+
+* **Why Type 4**: The insight here is not for the user, but for **external partners** (tourism boards, policy makers). It’s about monetizing or leveraging aggregated app data.
+
+
+
+### **Type 5 – Mixed/combined (1 question)**
+
+**Q10. At what points in the app do users spend the most time, and how can this information be used both to improve the interface (Type 2) and to identify valuable spaces for partnerships or promotion (Type 4)?**
+
+* **Why Type 5**: This crosses types:
+
+  * From a **Type 2** perspective, the dev team can improve navigation and UX where users linger.
+  * From a **Type 4** perspective, time-spent data can be sold or used for ads/partnerships.
+    Because it serves both, it qualifies as a mixed Type 5 question.
+
 # VD Map

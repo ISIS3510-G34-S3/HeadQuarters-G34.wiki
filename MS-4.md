@@ -6,7 +6,6 @@ As a group, we would like to propose an app that allows for a new travelling dyn
 This project would be the extension of a research design project done in another course. We find it compelling because this research was done alongside the Viceministry of Tourism, FONTUR, and the local communities in Tolima with the desire to integrate tourism into their activities. It tackles a very real initiative that can have a positive impact nationwide and spark a new way of traveling and experiencing a place, a culture and a different way of life.
 # Extra Analytic Persona
 [Carlos Echeverry](https://uniandes-my.sharepoint.com/:i:/g/personal/jd_osorioc1_uniandes_edu_co/Ec_erZPbzKZKmz6mP2K1H04Bl2ez3T26zfwB7ZKIi5o22g?e=7lTAfg)
-![](https://i.ibb.co/0jGcvycB/Analytics-Persona-drawio.png)
 
 # PAS
 | Problem | Alternative | Solution |

@@ -31,6 +31,8 @@ This project would be the extension of a research design project done in another
 
 # Context Canvas
 [Link to CC](https://drive.google.com/file/d/1N-RwRs6GDZAvgbJsHNB8okQDI0cF843M/view?usp=sharing)
+![](https://github.com/user-attachments/assets/c518d090-525b-4e31-ac29-3c31558f911a)
+
 # Business Questions
 
 ### **Type 1 – App telemetry (1 question)**

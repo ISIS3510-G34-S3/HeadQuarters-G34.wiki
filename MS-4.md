@@ -32,7 +32,7 @@ This project would be the extension of a research design project done in another
 # Context Canvas
 [Link to CC](https://drive.google.com/file/d/1N-RwRs6GDZAvgbJsHNB8okQDI0cF843M/view?usp=sharing)
 ![](https://github.com/user-attachments/assets/c518d090-525b-4e31-ac29-3c31558f911a)
-<img width="3362" height="1834" alt="Context Canvas G34" src="https://github.com/user-attachments/assets/b0c850e2-5706-404c-b76e-3763f360234f" />
+<img width="3362" height="1834" alt="Context Canvas G34" src="https://i.ibb.co/1GHX6ZCq/Context-Canvas-G34.png" />
 
 # Business Questions
 

@@ -31,7 +31,7 @@ This project would be the extension of a research design project done in another
 
 # Context Canvas
 [Link to CC](https://drive.google.com/file/d/1N-RwRs6GDZAvgbJsHNB8okQDI0cF843M/view?usp=sharing)
-![](https://github.com/user-attachments/assets/c518d090-525b-4e31-ac29-3c31558f911a)
+![Context Canvas G34](https://github.com/user-attachments/assets/2b34ef29-2abc-4b5a-8e7c-db52a1394728)
 
 # Business Questions
 

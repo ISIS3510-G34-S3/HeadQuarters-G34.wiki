@@ -11,8 +11,8 @@ This project would be the extension of a research design project done in another
 # PAS
 | Problem | Alternative | Solution |
 |---------|-------------|----------|
-|         |             |          |
-|         |             |          |
+| The user would like to easily and effectively find and propose travelling experiences in which they can exchange their day-to-day life with other people from Colombia, but there isn't a standard way of doing so. | The user posts their proposed experience and searches for these types of experiences in various social media, e.g. facebook, but this isn't effective because those types of social media aren't specialized for this type of offerings. The user also tries divulging and finding these experiences by word of mouth; however, the scope of this method is very limited. The user has tried looking for specialized websites for sharing these types of travel proposals, but the websites they have found are usually focused on volunteer work or don't involve the exchange of day-to-day life between two people. | A listing view that is specifically for displaying experiences of this type, allowing the user to have a specialized space dedicated to the sharing of the experience proposals they want. |
+| Based on their interests and expertise, the user would like to get notifications about experiences that take these aspects into account to filter out uninteresting experiences. However, there is no way for the user to get this type of information. | The user searches keywords on search engines and social media, but the results vary in relevance and quality due to the scope of the search engines. | A recommendation system that uses information provided by the user about interests, monetary expectations, regions of interest in Colombia, types of desired jobs in the trip, current location to consider ease of travel, etc. and recommends experiences that suit their wants. |
 |         |             |          |
 |         |             |          |
 |         |             |          |

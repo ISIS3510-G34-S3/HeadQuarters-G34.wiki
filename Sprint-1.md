@@ -10,10 +10,6 @@ Our personas highlight this balance. Jesus, a fisherman from Tolima, wants touri
 
 This project, developed alongside the Viceministry of Tourism, FONTUR, and local communities, aims to strengthen sustainable tourism in Colombia. It sparks a new way of traveling—one based on authentic human exchange, cultural respect, and opportunities that directly benefit both locals and travelers.
 
-### Revenue Model
-Here’s a tailored **revenue model** and **value proposition** for your app based on the personas, empathy maps, and overall goal of reciprocity in tourism:
-
----
 
 ### Revenue Model
 
@@ -162,20 +158,20 @@ Julián Arango - 34 year old artesanal oenologist and agro-entrepreneur from Arm
 
 
 # Functional Scenarios
-1. Book an experience from a filtered search
+1. **Book an experience from a filtered search**
 
-* Persona: Traveler (Nicolás, 22, Bogotá)
+* **Persona:** Traveler (Nicolás, 22, Bogotá)
 
-* What the persona is doing: Opens the app, applies filters: region = Tolima, activity = fishing, price ≤ $120k COP, sustainability = verified. Taps an experience by Jesús, reviews photos, rating 4.7, picks June 18, taps “Book,” completes payment.
+* **What the persona is doing:** Opens the app, applies filters: region = Tolima, activity = fishing, price ≤ $120k COP, sustainability = verified. Taps an experience by Jesús, reviews photos, rating 4.7, picks June 18, taps “Book,” completes payment.
 
-* System reaction:
+* **System reaction:**
   * Executes search query with filters, returns paginated results within 1.5s.
 
   * Loads experience detail (images from CDN, reviews from cache), pre-loads calendar availability.
 
   * Reserves slot (optimistic lock), creates booking record, triggers payment gateway, marks booking as “confirmed,” opens in-app chat thread with host, sends push + email confirmation, writes calendar event to device (with user permission).
 
-* Execution context (runtime): Android mid-range phone on stable Wi-Fi; app state = signed-in, permissions granted (notifications, calendar); local cache warm for images and reviews.
+* **Execution context (runtime):** Android mid-range phone on stable Wi-Fi; app state = signed-in, permissions granted (notifications, calendar); local cache warm for images and reviews.
 
 2.
 3.

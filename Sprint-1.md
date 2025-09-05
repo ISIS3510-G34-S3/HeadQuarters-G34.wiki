@@ -193,20 +193,20 @@ Julián Arango - 34 year old artesanal oenologist and agro-entrepreneur from Arm
 | Execution context | Android phone, 4G connection with occasional drops, app in foreground, chat supports offline queue for unsent messages. |
 
 5.
-| Scenario Name |            |
+| Scenario Name | Host responds to booking request and prepares for visitor |
 |---------------|------------|
-| Persona |                   |
-| What the persona is doing | |
-| System reaction |           |
-| Execution context |         |
+| Persona | Host (Isabella, 35, artisan from Boyacá) |
+| What the persona is doing | Isabella receives a notification about María's booking request for a pottery workshop. She opens the app, reviews María's profile and travel preferences, accepts the booking, sends a welcome message with preparation instructions (what to bring, meeting location), and updates her workshop materials inventory in the app. |
+| System reaction | Loads booking request with traveler details, processes acceptance, automatically generates booking confirmation, sends push notification and email to traveler, creates chat thread, updates host's calendar and availability, logs transaction for payment processing, and syncs inventory changes to database. |
+| Execution context | Basic Android phone, rural Wi-Fi connection with periodic drops, app supports offline acceptance with sync when reconnected, notifications enabled, host profile verified with sustainability badge. |
 
 6.
-| Scenario Name |            |
+| Scenario Name |  Traveler discovers local experiences through community recommendations  |
 |---------------|------------|
-| Persona |                   |
-| What the persona is doing | |
-| System reaction |           |
-| Execution context |         |
+| Persona | Traveler (Nicolás, 22, Bogotá) |
+| What the persona is doing | Nicolás opens the app's "Community" section, browses posts from previous travelers sharing their experiences, clicks on a recommendation about Hermes' tea plantation tour, reads testimonials, checks the interactive experience map showing nearby activities, and saves three experiences to his wishlist for future booking. |
+| System reaction | Loads community feed with location-based posts, displays experience cards with ratings and photos, shows real-time availability when experiences are selected, updates wishlist with saved items, sends subtle notification to recommended hosts about increased interest, and suggests similar experiences based on his activity preferences and saved items. |
+| Execution context | Mid-range smartphone, stable 4G connection, app in foreground, location services enabled for regional recommendations, user logged in with complete travel preferences profile. |
 
 7.
 | Scenario Name |            |

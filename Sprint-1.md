@@ -184,9 +184,8 @@ Julián Arango - 34 year old artesanal oenologist and agro-entrepreneur from Arm
 10.
 # Quality Scenarios
 1.
-|a|b|
+|Scenario Name|            |
 |-------------|------------|
-|Scenario Name|    |
 |Quality atributes|    |
 |App status and context|    |
 |Changes in context|    |

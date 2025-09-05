@@ -49,7 +49,7 @@ This project, developed alongside the Viceministry of Tourism, FONTUR, and local
 
 
 # Context Canvas
-
+![](https://i.ibb.co/gM2bcdR0/Context-Canvas-G34-drawio.png)
 # Personas
 ## Jesús Hernandez
 ![](https://github.com/user-attachments/assets/4c2a76f1-d08e-4304-a023-34490286b4fb)

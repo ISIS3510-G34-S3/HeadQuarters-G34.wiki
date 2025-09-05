@@ -159,7 +159,7 @@ Julián Arango - 34 year old artesanal oenologist and agro-entrepreneur from Arm
 
 # Functional Scenarios
 1.
-| Scenario Name | Book an experience from a filtered search |
+| Scenario Name | Traveler books an experience from a filtered search |
 |---------------|-------------------------------------------|
 | Persona | Traveler (Nicolás, 22, Bogotá) |
 | What the persona is doing | Opens the app, applies filters (region = Tolima, activity = fishing, price ≤ $120k COP, sustainability = verified), selects Jesús’ listing, checks details, chooses date, books, and pays. |
@@ -209,20 +209,20 @@ Julián Arango - 34 year old artesanal oenologist and agro-entrepreneur from Arm
 | Execution context | Mid-range smartphone, stable 4G connection, app in foreground, location services enabled for regional recommendations, user logged in with complete travel preferences profile. |
 
 7.
-| Scenario Name |            |
+| Scenario Name |Host indicates a problem with the traveler he is hosting.|
 |---------------|------------|
-| Persona |                   |
-| What the persona is doing | |
-| System reaction |           |
-| Execution context |         |
+| Persona |Host (Ernesto, 43, Suarez)|
+| What the persona is doing | He goes into the section of hosted travelers under his experiences, choses the profile he wants to complain about, choses the complaints option, and writes a complaint.|
+| System reaction |The system registers the complanint by uploading it to the system and marking it as unchecked, and asigns it to an operative to be revised and evaluated.|
+| Execution context | Android phone, inconsistent, rural phone signal with frequent drops, app in foreground, complaint supports offline queue for unsent messages. |
 
 8.
-| Scenario Name |            |
+| Scenario Name |New user creates a verified profile|
 |---------------|------------|
-| Persona |                   |
-| What the persona is doing | |
-| System reaction |           |
-| Execution context |         |
+| Persona |Manuel, 56, Itagui|
+| What the persona is doing | Manuel downloads the app and choses the create profile option. He there fills in his personal information like name, age, place of residence, email and phone number. He then proceeds to the documents view, where he uploads his id, RUT, income tax return, and a document that validates his place of redidence.|
+| System reaction | The system uploads the information given by Manuel to the system's database. The documents, in particular, are marked with a pending verification tag, and are assigned to the tasks of one of the system's operators for revision. |
+| Execution context | Android phone, stable 4G connection, app in foreground, app cache stores unuploaded documents in case the absence of signal. |
 
 9.
 | Scenario Name |            |

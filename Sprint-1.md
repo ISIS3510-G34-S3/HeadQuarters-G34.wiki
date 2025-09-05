@@ -158,30 +158,88 @@ Julián Arango - 34 year old artesanal oenologist and agro-entrepreneur from Arm
 
 
 # Functional Scenarios
-1. **Book an experience from a filtered search**
+1.
+| Scenario Name | Book an experience from a filtered search |
+|---------------|-------------------------------------------|
+| Persona | Traveler (Nicolás, 22, Bogotá) |
+| What the persona is doing | Opens the app, applies filters (region = Tolima, activity = fishing, price ≤ $120k COP, sustainability = verified), selects Jesús’ listing, checks details, chooses date, books, and pays. |
+| System reaction | Executes search with filters, loads experience details and availability, reserves slot, processes payment, confirms booking, opens chat, sends confirmation via push/email, syncs to calendar. |
+| Execution context | Mid-range Android phone, stable Wi-Fi, signed-in state, permissions for notifications and calendar granted. |
 
-* **Persona:** Traveler (Nicolás, 22, Bogotá)
 
-* **What the persona is doing:** Opens the app, applies filters: region = Tolima, activity = fishing, price ≤ $120k COP, sustainability = verified. Taps an experience by Jesús, reviews photos, rating 4.7, picks June 18, taps “Book,” completes payment.
+2. 
+| Scenario Name | Host publishes and manages availability |
+|---------------|------------------------------------------|
+| Persona | Host (Jesús, 52, Tolima) |
+| What the persona is doing | Logs in, taps “Create experience,” uploads photos, writes description, sets price and group size, adjusts availability, saves. |
+| System reaction | Validates fields, compresses photos, saves draft offline if needed, syncs on reconnect, updates experience record, calendar, and notifies nearby interested travelers. |
+| Execution context | Low-end Android, intermittent 3G, app foreground, offline-first write queue enabled. |
 
-* **System reaction:**
-  * Executes search query with filters, returns paginated results within 1.5s.
 
-  * Loads experience detail (images from CDN, reviews from cache), pre-loads calendar availability.
-
-  * Reserves slot (optimistic lock), creates booking record, triggers payment gateway, marks booking as “confirmed,” opens in-app chat thread with host, sends push + email confirmation, writes calendar event to device (with user permission).
-
-* **Execution context (runtime):** Android mid-range phone on stable Wi-Fi; app state = signed-in, permissions granted (notifications, calendar); local cache warm for images and reviews.
-
-2.
 3.
+| Scenario Name |            |
+|---------------|------------|
+| Persona |                   |
+| What the persona is doing | |
+| System reaction |           |
+| Execution context |         |
+
 4.
+| Scenario Name |            |
+|---------------|------------|
+| Persona |                   |
+| What the persona is doing | |
+| System reaction |           |
+| Execution context |         |
+
 5.
+| Scenario Name |            |
+|---------------|------------|
+| Persona |                   |
+| What the persona is doing | |
+| System reaction |           |
+| Execution context |         |
+
 6.
+| Scenario Name |            |
+|---------------|------------|
+| Persona |                   |
+| What the persona is doing | |
+| System reaction |           |
+| Execution context |         |
+
 7.
+| Scenario Name |            |
+|---------------|------------|
+| Persona |                   |
+| What the persona is doing | |
+| System reaction |           |
+| Execution context |         |
+
 8.
+| Scenario Name |            |
+|---------------|------------|
+| Persona |                   |
+| What the persona is doing | |
+| System reaction |           |
+| Execution context |         |
+
 9.
+| Scenario Name |            |
+|---------------|------------|
+| Persona |                   |
+| What the persona is doing | |
+| System reaction |           |
+| Execution context |         |
+
 10.
+| Scenario Name |            |
+|---------------|------------|
+| Persona |                   |
+| What the persona is doing | |
+| System reaction |           |
+| Execution context |         |
+
 # Quality Scenarios
 1.
 |Scenario Name|            |

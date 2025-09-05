@@ -4,8 +4,37 @@
 Tourism is as booming industry both nation and worldwide. In Colombia, however, most tourists are channeled through a handful of municipalities, concentrating the wealth brought from tourists around particular urban centers. This means many peripheral communities cannot benefit from the profits of both national and international travelers. The Viceministry of Tourism, in partnership with FONTUR, has been searching for new strategies and tourism dynamics in order to increase tourists throughout the country and diversify the economies of struggling sectors, especially in regional communities that want to take part in tourism as an economic activity. Tourism can be a rather extractive endeavor, however, especially when centered around vulnerable communities, so the government wants to ensure that these new models are sustainable; that is to say, non-invasive, without negative social and environmental impacts, according to the terms of the communities, and in the direct benefit of the locals involved.
 
 ## Solution
+As a group, we propose an app that creates a new traveling dynamic, much more personal and reciprocal, where both travelers and locals benefit equally. Unlike models that risk a “foreign-savior” narrative, our platform puts all parties on equal footing: each offers their daily life, traditions, and knowledge, while experiencing the other’s world in return.
+
+Our personas highlight this balance. Jesus, a fisherman from Tolima, wants tourism to supplement his unstable income without losing authenticity. Nicolás, a young traveler from Bogotá, seeks real connections beyond tourist traps. Isabella, a craftswoman from Boyacá, fears exploitation but hopes to share her culture on her own terms. Others, like Hermes the tea grower, María the conservationist, or Julián the winemaker, show how diverse communities and professionals could use the app to exchange knowledge, culture, and experiences.
+
+This project, developed alongside the Viceministry of Tourism, FONTUR, and local communities, aims to strengthen sustainable tourism in Colombia. It sparks a new way of traveling—one based on authentic human exchange, cultural respect, and opportunities that directly benefit both locals and travelers.
+
 ### Revenue Model
+Here’s a tailored **revenue model** and **value proposition** for your app based on the personas, empathy maps, and overall goal of reciprocity in tourism:
+
+---
+
+### Revenue Model
+
+1. **Commission on Bookings (Primary)**
+
+   * Charge a small service fee (e.g., 8–12%) per confirmed exchange or booking.
+   * Fair split: most of the payment stays with the local host, while the fee sustains the platform.
+
+2. **Verified Profile Badges**
+
+   * Hosts and travelers can pay a small one-time or annual fee for ID-verification badges, boosting trust and credibility.
+
+3. **Partnerships & Grants (Secondary)**
+
+   * Collaborate with FONTUR, NGOs, or eco-tourism organizations that want to support local tourism visibility.
+   * Offer anonymized data insights to regional tourism boards (e.g., most requested experiences by area), ensuring ethical data use.
+
+
+
 ### Value Proposal
+“We connect travelers and locals through a fair exchange of daily life experiences—fishing, farming, crafting, cooking, or simply sharing stories. Unlike traditional tourism platforms, we ensure that hosts maintain control over their culture and income, while travelers gain authentic, meaningful exchanges. Both sides benefit equally: locals diversify their earnings without losing their traditions, and travelers create genuine human connections beyond the tourist trail.”
 
 # PAS
 | Problem | Alternative | Solution |
@@ -133,7 +162,21 @@ Julián Arango - 34 year old artesanal oenologist and agro-entrepreneur from Arm
 
 
 # Functional Scenarios
-1.
+1. Book an experience from a filtered search
+
+* Persona: Traveler (Nicolás, 22, Bogotá)
+
+* What the persona is doing: Opens the app, applies filters: region = Tolima, activity = fishing, price ≤ $120k COP, sustainability = verified. Taps an experience by Jesús, reviews photos, rating 4.7, picks June 18, taps “Book,” completes payment.
+
+* System reaction:
+  * Executes search query with filters, returns paginated results within 1.5s.
+
+  * Loads experience detail (images from CDN, reviews from cache), pre-loads calendar availability.
+
+  * Reserves slot (optimistic lock), creates booking record, triggers payment gateway, marks booking as “confirmed,” opens in-app chat thread with host, sends push + email confirmation, writes calendar event to device (with user permission).
+
+* Execution context (runtime): Android mid-range phone on stable Wi-Fi; app state = signed-in, permissions granted (notifications, calendar); local cache warm for images and reviews.
+
 2.
 3.
 4.

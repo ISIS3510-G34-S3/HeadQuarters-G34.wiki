@@ -276,22 +276,21 @@ Julián Arango - 34 year old artesanal oenologist and agro-entrepreneur from Arm
 | Changes in context | Limited bandwidth makes large photo uploads stall or fail. |
 | Systemic reaction | App compresses images before upload, uses chunked upload with retry logic, and shows progress indicators so the host understands status and can continue working. |
 
-
 5.
-|Scenario Name|            |
+|Scenario Name| Accessible experience discovery for visually impaired users |
 |-------------|------------|
-|Quality atributes|    |
-|App status and context|    |
-|Changes in context|    |
-|Systemic reaction|    |
+|Quality attributes| Accessibility, usability |
+|App status and context| App is running on iOS with VoiceOver enabled, user has completed profile setup indicating visual impairment and preference for audio-rich experiences |
+|Changes in context| Carmen opens the app to find cultural experiences, navigates using screen reader gestures, and searches for "traditional music workshops" |
+|System reaction| Provides comprehensive alt-text for all images, uses semantic HTML structure for proper screen reader navigation, offers audio previews of experience descriptions, filters results to highlight experiences with strong audio components, and ensures all interactive elements are accessible via keyboard navigation with clear focus indicators |
 
 6.
-|Scenario Name|            |
+|Scenario Name| App handles low memory conditions gracefully |
 |-------------|------------|
-|Quality atributes|    |
-|App status and context|    |
-|Changes in context|    |
-|Systemic reaction|    |
+|Quality attributes| Performance, resilience |
+|App status and context| App is running on an older Android device with limited RAM (2GB), device memory is at 85% capacity due to other apps running in background |
+|Changes in context| While Jesús is updating his fishing tour availability, the system runs low on memory and Android begins killing background processes |
+|System reaction| Automatically saves current form data to local storage, gracefully reduces image quality in memory, clears unnecessary cached data, shows a subtle warning about low memory, and ensures core functionality (saving changes, receiving messages) continues to work without crashing the app |
 
 7.
 |Scenario Name|            |

@@ -39,10 +39,98 @@ Tourism is as booming industry both nation and worldwide. In Colombia, however, 
 
 
 # Empathy Maps
+## Empathy Map 1
+Jesus Hernandez 44 y/old fisherman in Tolima [Link](https://app.mural.co/t/isis3510g340506/m/isis3510g340506/1755905460995/f16bbe0a203117a132f7f519a6b889af72dbef9f?sender=u022d45f8fd9eef2fc6aa6923)
+![](https://i.ibb.co/zh367c4F/Empathy-map-1-2025-08-23-03-55-31.png)
+
+## Empathy Map 2
+Nicolás Rincón 22y/old – Traveler from Bogotá
+[Link](https://app.mural.co/t/isis3510g340506/m/isis3510g340506/1755908536234/e7717665e12b36cf0a416fee2b773bd429798751?sender=u022d45f8fd9eef2fc6aa6923)
+![](https://i.ibb.co/Ld9GT13L/Empathy-map-2-2025-08-23-03-40-43.png)
+
+## Empathy Map 3
+Isabella Rojas 45y/old - Craftswoman from Tolima
+[Link](https://app.mural.co/t/moviles6543/m/moviles6543/1755910620880/b3b4b935c2990f8bb8c57a47553bef045bc08545?sender=u70c34f55624183f65cb09539)
+![](https://i.ibb.co/y7V6TqC/Empathy-map-2025-08-23-02-05-12.png)
+
+## Empathy Map 4
+Hermes Henao 65y/old - Tea Grower from La Cumbre, Valle del Cauca
+[Link](https://app.mural.co/t/juan2892/m/juan2892/1755908417874/51d49486dbadecca723f22e72538ea418fd28ebd?sender=uaaf5b08afe811144b1c64445)
+![](https://i.ibb.co/fGLLWPh6/Empathy-map-Template-2025-08-23-03-44-27.png)
+
+## Empathy Map 5
+Jorge Bermudez 22y/old - Archeological major at Universidad del Norte, Barranquilla
+[Link](https://app.mural.co/t/desarrollo9886/m/desarrollo9886/1755915713770/041efde8d63c2c1cf937c2a9f08651eda7d01638?sender=u1611f253347a9669a6694511)
+![](https://i.ibb.co/mr1C0wD5/Empathy-map-Tom-2025-08-23-02-48-06.png)
+
+## Empathy Map 6
+Julián Arango - 34 year old artesanal oenologist and agro-entrepreneur from Armenia
+[Link](https://app.mural.co/t/desarrollo9886/m/desarrollo9886/1755902592392/c9ee12c276371c00c1fcea47b29eabaffc5a26f6?sender=u1611f253347a9669a6694511)
+![](https://i.ibb.co/VWhHGWM4/Empathy-Map-2025-08-23-04-01-51.png)
+
 
 # Business Questions
+### **Type 1 – App telemetry (1 question)**
+
+**Q1. What is the average response time for loading host profiles and booking pages on different devices?**
+
+* **Why Type 1**: This is a telemetry question because it measures **technical performance** of the app (loading time, stability across devices). The data source is internal (logs, performance metrics) and it matters for the dev team, not directly for users.
+
+
+### **Type 2 – Direct user experience improvement (4 questions)**
+
+**Q2. Which local hosts are available in the region a traveler plans to visit during specific dates?**
+
+* **Why Type 2**: This directly impacts the **traveler’s immediate experience**. The answer is shown to the user as availability calendars. It’s actionable in real time.
+
+**Q3. What is the average traveler rating for a host or activity in the last 3 months?**
+
+* **Why Type 2**: Ratings guide user decisions. This information is **presented directly in the app interface** to improve daily use and help travelers choose trusted hosts.
+
+**Q4. How many travelers have booked this experience in the past week, and what is the current availability?**
+
+* **Why Type 2**: This informs the user whether an experience is popular or nearly full. It helps the traveler decide **when and what to book**. Again, this is shown to the user directly.
+
+**Q5. What languages and payment options does each host support for travelers?**
+
+* **Why Type 2**: Practical detail that matters for **smooth interaction**. This improves daily user experience because travelers can filter for hosts they can communicate with and pay easily.
+
+### **Type 3 – Features analysis (3 questions)**
+
+**Q6. Which app features (e.g., messaging hosts, filtering by sustainability, calendar booking) are used least often and may need redesign or removal?**
+
+* **Why Type 3**: This question is about evaluating **feature usage**. It helps decide if something should be improved or removed, a classic feature-analysis question.
+
+**Q7. Which categories of experiences (nature, culture, gastronomy, crafts) are searched and booked the most by travelers?**
+
+* **Why Type 3**: This helps the team know which **features or filters are most valued**. It informs whether to highlight, expand, or refine those categories in the app.
+
+**Q8. How does the host verification feature (ID checks, community approval) affect the number of bookings compared to unverified hosts?**
+
+* **Why Type 3**: This evaluates a **specific functionality** (verification). The answer supports decisions on whether this feature is effective or needs changes.
+
+
+### **Type 4 – Benefits from data (1 question)**
+
+**Q9. Which regions in Colombia show the highest concentration of authentic experience bookings, and how could this aggregated data be shared with regional tourism boards?**
+
+* **Why Type 4**: The insight here is not for the user, but for **external partners** (tourism boards, policy makers). It’s about monetizing or leveraging aggregated app data.
+
+
+
+### **Type 5 – Mixed/combined (1 question)**
+
+**Q10. At what points in the app do users spend the most time, and how can this information be used both to improve the interface (Type 2) and to identify valuable spaces for partnerships or promotion (Type 4)?**
+
+* **Why Type 5**: This crosses types:
+
+  * From a **Type 2** perspective, the dev team can improve navigation and UX where users linger.
+  * From a **Type 4** perspective, time-spent data can be sold or used for ads/partnerships.
+    Because it serves both, it qualifies as a mixed Type 5 question.
 
 # VD Map
+<img width="1700" height="auto" alt="VD drawio" src="https://github.com/user-attachments/assets/04bbea90-8861-4f59-80b6-70998300a6e2" />
+
 
 # Functional Scenarios
 1.

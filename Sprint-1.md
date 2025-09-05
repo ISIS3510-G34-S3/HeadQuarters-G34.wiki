@@ -46,10 +46,10 @@ This project, developed alongside the Viceministry of Tourism, FONTUR, and local
 | Local hosts who don’t have strong digital literacy or stable internet access struggle to consistently promote their experiences on mainstream platforms. | They rely on occasional visits from NGOs or word-of-mouth within their towns, but this rarely reaches broader audiences. Attempts to use complex booking apps fail due to connectivity or usability issues. | An offline-friendly mobile interface designed with simple icons and minimal text, allowing hosts to post, update, and confirm bookings even when offline, with automatic synchronization once they regain internet connection. |
 | A user that is particularly interested in ecotourism opportunities in rural areas that differ from the standard widely commercialized locations has trouble finding lodging and food because these rural areas usually don't have a stablished tourism infrastructure. | The user has a circle of acquaintances that like unique ecotourism opportunities, so they share via social media available trips amongst themselves where they have known people that can host travelers, nonetheless the amount and types of experiences they can share is limited as the group contains people from many different countries, so not all trips are close enough for the user. | A catalog of ecotourism opportunities from communities near your region that can guarantee lodging with the indigenous communities, local guides, workers or conservation groups. In this way, the user has direct access to travel opportunities of interest that are near their region and have a certain degree of guaranteed accommodations with people that know the natural scenery of the region to be visited. |
 
-
-
 # Context Canvas
-![](https://i.ibb.co/gM2bcdR0/Context-Canvas-G34-drawio.png)
+[Link to CC](https://github.com/user-attachments/assets/de118494-52c4-42d3-865f-6cdf722f4e56)
+![Context Canvas G34](https://github.com/user-attachments/assets/07f615fb-cff9-41e5-9138-89355760deb9)
+
 # Personas
 ## Jesús Hernandez
 ![](https://github.com/user-attachments/assets/4c2a76f1-d08e-4304-a023-34490286b4fb)
@@ -60,8 +60,6 @@ This project, developed alongside the Viceministry of Tourism, FONTUR, and local
 ## Carlos Echeverry (Analytics Persona)
 [Carlos Echeverry](https://uniandes-my.sharepoint.com/:i:/g/personal/jd_osorioc1_uniandes_edu_co/Ec_erZPbzKZKmz6mP2K1H04Bl2ez3T26zfwB7ZKIi5o22g?e=7lTAfg)
 ![](https://i.ibb.co/xS4KHS2D/Analytics-Persona.png)
-
-
 
 # Empathy Maps
 ## Empathy Map 1

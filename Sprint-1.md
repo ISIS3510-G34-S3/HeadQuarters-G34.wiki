@@ -26,6 +26,17 @@ Tourism is as booming industry both nation and worldwide. In Colombia, however, 
 # Context Canvas
 
 # Personas
+## Jesús Hernandez
+![](https://github.com/user-attachments/assets/4c2a76f1-d08e-4304-a023-34490286b4fb)
+
+## María Peláez
+![](https://i.ibb.co/21NPQMLd/Persona-Conservationist.png)
+
+## Carlos Echeverry (Analytics Persona)
+[Carlos Echeverry](https://uniandes-my.sharepoint.com/:i:/g/personal/jd_osorioc1_uniandes_edu_co/Ec_erZPbzKZKmz6mP2K1H04Bl2ez3T26zfwB7ZKIi5o22g?e=7lTAfg)
+![](https://i.ibb.co/xS4KHS2D/Analytics-Persona.png)
+
+
 
 # Empathy Maps
 

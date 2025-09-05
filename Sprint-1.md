@@ -261,20 +261,21 @@ Julián Arango - 34 year old artesanal oenologist and agro-entrepreneur from Arm
 
 
 3.
-|Scenario Name|            |
-|-------------|------------|
-|Quality atributes|    |
-|App status and context|    |
-|Changes in context|    |
-|Systemic reaction|    |
+| Scenario Name | No data loss on session expiry or interruptions |
+|---------------|------------------------------------------------|
+| Quality attributes | Resilience, usability, GUI responsiveness |
+| App status and context | Traveler is writing a long review with photos; session token near expiry; stable 4G connection. |
+| Changes in context | An incoming call interrupts the app, OS kills background process, and session expires. |
+| Systemic reaction | App autosaves the review as a local draft, refreshes session silently on resume, and restores the draft after re-authentication if needed so no data is lost. |
 
 4.
-|Scenario Name|            |
-|-------------|------------|
-|Quality atributes|    |
-|App status and context|    |
-|Changes in context|    |
-|Systemic reaction|    |
+| Scenario Name | Smooth photo upload on low bandwidth |
+|---------------|---------------------------------------|
+| Quality attributes | Performance, usability, resilience |
+| App status and context | Host is creating a new experience while on slow 3G; tries to upload several high-resolution images. |
+| Changes in context | Limited bandwidth makes large photo uploads stall or fail. |
+| Systemic reaction | App compresses images before upload, uses chunked upload with retry logic, and shows progress indicators so the host understands status and can continue working. |
+
 
 5.
 |Scenario Name|            |

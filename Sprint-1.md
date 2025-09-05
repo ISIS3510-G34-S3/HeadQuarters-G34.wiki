@@ -293,20 +293,20 @@ Julián Arango - 34 year old artesanal oenologist and agro-entrepreneur from Arm
 |System reaction| Automatically saves current form data to local storage, gracefully reduces image quality in memory, clears unnecessary cached data, shows a subtle warning about low memory, and ensures core functionality (saving changes, receiving messages) continues to work without crashing the app |
 
 7.
-|Scenario Name|            |
+|Scenario Name|Unstable internet connection during information downloads|
 |-------------|------------|
-|Quality atributes|    |
-|App status and context|    |
-|Changes in context|    |
-|Systemic reaction|    |
+|Quality atributes|Eventual connectivity, resilience|
+|App status and context|The app is downloading data from the remote server via satellite connection.|
+|Changes in context|Inconsistent phone signal in Purificación, Tolima, causes the phone in which the app is running to lose internet connection.|
+|Systemic reaction|The app notifies the user about the loss of connection and the download task is moved to the local queue to be resumed when connectivity is recovered.|
 
 8.
-|Scenario Name|            |
+|Scenario Name|Unstable internet connection during information uploads|
 |-------------|------------|
-|Quality atributes|    |
-|App status and context|    |
-|Changes in context|    |
-|Systemic reaction|    |
+|Quality atributes|Eventual connectivity, resilience|
+|App status and context|The app is uploading data from the phone to the remote server via wifi connection.|
+|Changes in context|There's a blackout in Riohacha, where the user is located, so all wifi connection is lost|
+|Systemic reaction|The app notifies the user about the loss of connection and the upload task is moved to the local queue to be resumed when connectivity is recovered.|
 
 9.
 |Scenario Name|            |

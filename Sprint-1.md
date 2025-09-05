@@ -241,21 +241,24 @@ Julián Arango - 34 year old artesanal oenologist and agro-entrepreneur from Arm
 | Execution context |         |
 
 # Quality Scenarios
-1.
-|Scenario Name|            |
-|-------------|------------|
-|Quality atributes|    |
-|App status and context|    |
-|Changes in context|    |
-|Systemic reaction|    |
+# Quality Scenarios
 
-2.
-|Scenario Name|            |
-|-------------|------------|
-|Quality atributes|    |
-|App status and context|    |
-|Changes in context|    |
-|Systemic reaction|    |
+1.  
+| Scenario Name | Fast search response under load |
+|---------------|---------------------------------|
+| Persona | Traveler (Mariana, 26, Manizales) |
+| What the persona is doing | On a long weekend, she searches for “coffee farm experiences” in Caldas while thousands of other users are also active. |
+| System reaction | Executes search query and returns relevant results within ≤2s even under 10,000 concurrent requests by balancing load across servers, using cached queries, and serving images from a CDN. |
+| Execution context | Mid-range Android phone, 4G mobile network, backend under peak demand, distributed caching enabled. |
+
+2.  
+| Scenario Name | Reliable booking confirmation in poor connectivity |
+|---------------|---------------------------------------------------|
+| Persona | Traveler (Juan, 31, Barranquilla) |
+| What the persona is doing | Tries to book a birdwatching tour while traveling on a bus with unstable mobile data. |
+| System reaction | Stores booking request in an offline-first queue, retries automatically until the request succeeds, prevents double bookings with optimistic concurrency, and notifies the user only once the booking is confirmed in the backend. |
+| Execution context | Android device, intermittent 3G signal, app backgrounded mid-request, queue and retry mechanism active. |
+
 
 3.
 |Scenario Name|            |

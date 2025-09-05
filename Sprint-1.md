@@ -176,21 +176,21 @@ Julián Arango - 34 year old artesanal oenologist and agro-entrepreneur from Arm
 | Execution context | Low-end Android, intermittent 3G, app foreground, offline-first write queue enabled. |
 
 
-3.
-| Scenario Name |            |
-|---------------|------------|
-| Persona |                   |
-| What the persona is doing | |
-| System reaction |           |
-| Execution context |         |
+3.  
+| Scenario Name | Traveler leaves a review after experience |
+|---------------|-------------------------------------------|
+| Persona | Traveler (Laura, 28, Medellín) |
+| What the persona is doing | After completing a weaving workshop, she opens the app, navigates to “My Bookings,” selects the past experience, rates it 5 stars, writes “Amazing cultural exchange, very welcoming family,” and uploads a photo. |
+| System reaction | Validates text and media, uploads photo to CDN, saves review to database linked with experience and traveler profile, updates average rating, refreshes host’s listing, triggers notification to host, and queues review for moderation. |
+| Execution context | iPhone 12, 4G mobile data, app backgrounded during upload, push notifications enabled, review submitted within 24 hours of experience end. |
 
-4.
-| Scenario Name |            |
-|---------------|------------|
-| Persona |                   |
-| What the persona is doing | |
-| System reaction |           |
-| Execution context |         |
+4.  
+| Scenario Name | Traveler and host coordinate details via chat |
+|---------------|----------------------------------------------|
+| Persona | Traveler (Sofía, 30, Cali) |
+| What the persona is doing | After booking a cooking workshop, Sofía opens the in-app chat to confirm the meeting point with the host, asks about transportation options, and shares that she is vegetarian. |
+| System reaction | Loads chat history from cache, sends new messages via WebSocket in real-time, stores conversation in database, triggers push notification to host, and updates booking record with dietary preference note. |
+| Execution context | Android phone, 4G connection with occasional drops, app in foreground, chat supports offline queue for unsent messages. |
 
 5.
 | Scenario Name |            |

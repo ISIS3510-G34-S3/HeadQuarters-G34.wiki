@@ -291,7 +291,7 @@ Julián Arango - 34 year old artesanal oenologist and agro-entrepreneur from Arm
 7.
 |Scenario Name|Unstable internet connection during information downloads|
 |-------------|------------|
-|Quality atributes|Eventual connectivity, resilience|
+|Quality attributes|Eventual connectivity, resilience|
 |App status and context|The app is downloading data from the remote server via satellite connection.|
 |Changes in context|Inconsistent phone signal in Purificación, Tolima, causes the phone in which the app is running to lose internet connection.|
 |Systemic reaction|The app notifies the user about the loss of connection and the download task is moved to the local queue to be resumed when connectivity is recovered.|
@@ -299,7 +299,7 @@ Julián Arango - 34 year old artesanal oenologist and agro-entrepreneur from Arm
 8.
 |Scenario Name|Unstable internet connection during information uploads|
 |-------------|------------|
-|Quality atributes|Eventual connectivity, resilience|
+|Quality attributes|Eventual connectivity, resilience|
 |App status and context|The app is uploading data from the phone to the remote server via wifi connection.|
 |Changes in context|There's a blackout in Riohacha, where the user is located, so all wifi connection is lost|
 |Systemic reaction|The app notifies the user about the loss of connection and the upload task is moved to the local queue to be resumed when connectivity is recovered.|
@@ -307,17 +307,17 @@ Julián Arango - 34 year old artesanal oenologist and agro-entrepreneur from Arm
 9.
 |Scenario Name| Practically simultaneous bookings of the last spot available for an experience |
 |-------------|------------|
-|Quality atributes| Consistency, latency |
+|Quality attributes| Consistency, latency |
 |App status and context| The user has just found an experience they wish to book that has only one spot left open. The app is sending the booking request to the backend. |
 |Changes in context| One or more additional travelers attempted to book the last available spot of an experience virtually at the same time, such that the requests reach the backend simultaneously for all practical purposes. |
 |Systemic reaction| The backend performs a single atomic transaction on the experience availability so that only one request can change the spot from available to booked. The request that completes that atomic operation wins and all other simultaneous attempts immediately receive a “fully booked” response. During the booking process, the system ignores repeated attempts by a single traveler by using an idempotency key. After one of the requests is successful, the system returns clear client messages indicating success or failure in the booking to all involved travelers, deletes any stuck claims and records the result in logs for auditing and support. The processing and success/failure notification process happens in less than 1 second. |
 
 10.
-|Scenario Name|            |
+| Scenario Name | Host updates experience characteristics while users are booking |
 |-------------|------------|
-|Quality atributes|    |
-|App status and context|    |
-|Changes in context|    |
-|Systemic reaction|    |
+|Quality attributes| Consistency, correctness |
+|App status and context| Travelers are in the middle of booking a published experience. The traveler's app is pushing booking requests associated with the currently committed version of the experience.  |
+|Changes in context| Host of the experience changes the characteristics of the experience while travelers are booking, for example by changing the lodging availability. The host's app is pushing the changes to the backend while the traveler's app is pushing booking requests associated with the previously committed version of the experience. |
+|Systemic reaction| The system assigns each experience a version identifier. When a booking request comes in, it is validated against the experience version the booking was carried out with. If the host changed the experience in the meantime, the system detects the mismatch and the host's update takes precedence, resulting in the booking being rejected and the traveler being immediately notified that the experience details have changed, stating clearly that the user must review the changes to send the booking request again. |
 
 # Ethics Video

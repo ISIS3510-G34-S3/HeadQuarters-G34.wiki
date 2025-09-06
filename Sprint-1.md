@@ -93,57 +93,66 @@ Julián Arango - 34 year old artesanal oenologist and agro-entrepreneur from Arm
 
 
 # Business Questions
-### **Type 1 – App telemetry (1 question)**
+### **Type 1 – App telemetry (2 questions)**
 
 **Q1. What is the average response time for loading host profiles and booking pages on different devices?**
 
 * **Why Type 1**: This is a telemetry question because it measures **technical performance** of the app (loading time, stability across devices). The data source is internal (logs, performance metrics) and it matters for the dev team, not directly for users.
 
+**Q2. ?**
+
+* **Why Type 1**: 
+
 
 ### **Type 2 – Direct user experience improvement (4 questions)**
 
-**Q2. Which local hosts are available in the region a traveler plans to visit during specific dates?**
+**Q3. Which local hosts are available in the region a traveler plans to visit during specific dates?**
 
 * **Why Type 2**: This directly impacts the **traveler’s immediate experience**. The answer is shown to the user as availability calendars. It’s actionable in real time.
 
-**Q3. What is the average traveler rating for a host or activity in the last 3 months?**
+**Q4. What is the average traveler rating for a host or activity in the last 3 months?**
 
 * **Why Type 2**: Ratings guide user decisions. This information is **presented directly in the app interface** to improve daily use and help travelers choose trusted hosts.
 
-**Q4. How many travelers have booked this experience in the past week, and what is the current availability?**
+**Q5. How many travelers have booked this experience in the past week, and what is the current availability?**
 
 * **Why Type 2**: This informs the user whether an experience is popular or nearly full. It helps the traveler decide **when and what to book**. Again, this is shown to the user directly.
 
-**Q5. What languages and payment options does each host support for travelers?**
+**Q6. What languages and payment options does each host support for travelers?**
 
 * **Why Type 2**: Practical detail that matters for **smooth interaction**. This improves daily user experience because travelers can filter for hosts they can communicate with and pay easily.
 
-### **Type 3 – Features analysis (3 questions)**
+### **Type 3 – Features analysis (4 questions)**
 
-**Q6. Which app features (e.g., messaging hosts, filtering by sustainability, calendar booking) are used least often and may need redesign or removal?**
+**Q7. Which app features (e.g., messaging hosts, filtering by sustainability, calendar booking) are used least often and may need redesign or removal?**
 
 * **Why Type 3**: This question is about evaluating **feature usage**. It helps decide if something should be improved or removed, a classic feature-analysis question.
 
-**Q7. Which categories of experiences (nature, culture, gastronomy, crafts) are searched and booked the most by travelers?**
+**Q8. Which categories of experiences (nature, culture, gastronomy, crafts) are searched and booked the most by travelers?**
 
 * **Why Type 3**: This helps the team know which **features or filters are most valued**. It informs whether to highlight, expand, or refine those categories in the app.
 
-**Q8. How does the host verification feature (ID checks, community approval) affect the number of bookings compared to unverified hosts?**
+**Q9. How does the host verification feature (ID checks, community approval) affect the number of bookings compared to unverified hosts?**
 
 * **Why Type 3**: This evaluates a **specific functionality** (verification). The answer supports decisions on whether this feature is effective or needs changes.
 
+**Q10. ?**
 
-### **Type 4 – Benefits from data (1 question)**
+* **Why Type 3**: 
 
-**Q9. Which regions in Colombia show the highest concentration of authentic experience bookings, and how could this aggregated data be shared with regional tourism boards?**
+### **Type 4 – Benefits from data (2 questions)**
+
+**Q11. Which regions in Colombia show the highest concentration of authentic experience bookings, and how could this aggregated data be shared with regional tourism boards?**
 
 * **Why Type 4**: The insight here is not for the user, but for **external partners** (tourism boards, policy makers). It’s about monetizing or leveraging aggregated app data.
 
+**Q12. ?**
 
+* **Why Type 4**: 
 
-### **Type 5 – Mixed/combined (1 question)**
+### **Type 5 – Mixed/combined (2 questions)**
 
-**Q10. At what points in the app do users spend the most time, and how can this information be used both to improve the interface (Type 2) and to identify valuable spaces for partnerships or promotion (Type 4)?**
+**Q13. At what points in the app do users spend the most time, and how can this information be used both to improve the interface (Type 2) and to identify valuable spaces for partnerships or promotion (Type 4)?**
 
 * **Why Type 5**: This crosses types:
 
@@ -151,9 +160,15 @@ Julián Arango - 34 year old artesanal oenologist and agro-entrepreneur from Arm
   * From a **Type 4** perspective, time-spent data can be sold or used for ads/partnerships.
     Because it serves both, it qualifies as a mixed Type 5 question.
 
+**Q14. ?**
+
+* **Why Type 5**: This crosses types:
+
+  * From a **Type A** perspective, XXX
+  * From a **Type B** perspective, XXX
+
 # VD Map
 <img width="1700" height="auto" alt="VD drawio" src="https://github.com/user-attachments/assets/04bbea90-8861-4f59-80b6-70998300a6e2" />
-
 
 # Functional Scenarios
 1.

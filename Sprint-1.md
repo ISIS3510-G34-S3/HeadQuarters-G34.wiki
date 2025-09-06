@@ -217,18 +217,19 @@ Julián Arango - 34 year old artesanal oenologist and agro-entrepreneur from Arm
 8.
 | Scenario Name |New user creates a verified profile|
 |---------------|------------|
-| Persona |Manuel, 56, Itagui|
+| Persona | Host or Traveler (Manuel, 56, Itagui) |
 | What the persona is doing | Manuel downloads the app and choses the create profile option. He there fills in his personal information like name, age, place of residence, email and phone number. He then proceeds to the documents view, where he uploads his id, RUT, income tax return, and a document that validates his place of redidence.|
 | System reaction | The system uploads the information given by Manuel to the system's database. The documents, in particular, are marked with a pending verification tag, and are assigned to the tasks of one of the system's operators for revision. |
 | Execution context | Android phone, stable 4G connection, app in foreground, app cache stores unuploaded documents in case the absence of signal. |
 
 9.
-| Scenario Name |            |
+| Scenario Name | Traveler stablishes the categories they are interested in for more personalized recommendations |
 |---------------|------------|
-| Persona |                   |
-| What the persona is doing | |
-| System reaction |           |
-| Execution context |         |
+| Persona | Traveler (María, 24, Medellín) |
+| What the persona is doing | María opens the app, logs in if not already logged in, taps on her profile, scrolls to the "Interests" section and searches for and selects experience tags and or categories that best suit the types of experiences she is looking for. In this way, María will receive recommendations based on the types of experiences she likes. |
+| System reaction | Stores the selected categories in the traveler database for the analytics engine's future use when displaying experiences in the unfiltered experience catalog. Also, afterwards, the system sends periodic push notifications to María with personal recommendations based on the interests she stablished in her profile. |
+| Execution context | Mid-range Android phone with stable mobile data connection from a urban area, app in foreground, signed into profile and push notifications allowed. |
+
 
 10.
 | Scenario Name |            |

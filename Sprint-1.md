@@ -335,3 +335,4 @@ Julián Arango - 34 year old artesanal oenologist and agro-entrepreneur from Arm
 |Systemic reaction| The system assigns each experience a version identifier. When a booking request comes in, it is validated against the experience version the booking was carried out with. If the host changed the experience in the meantime, the system detects the mismatch and the host's update takes precedence, resulting in the booking being rejected and the traveler being immediately notified that the experience details have changed, stating clearly that the user must review the changes to send the booking request again. |
 
 # Ethics Video
+[Link to ethics video](https://youtu.be/7CtQ9tnWmSM)

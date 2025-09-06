@@ -207,7 +207,7 @@ Julián Arango - 34 year old artesanal oenologist and agro-entrepreneur from Arm
 | Execution context | Mid-range smartphone, stable 4G connection, app in foreground, location services enabled for regional recommendations, user logged in with complete travel preferences profile. |
 
 7.
-| Scenario Name |Host indicates a problem with the traveler he is hosting.|
+| Scenario Name |Host indicates a problem with the traveler he is hosting|
 |---------------|------------|
 | Persona |Host (Ernesto, 43, Suarez)|
 | What the persona is doing | He goes into the section of hosted travelers under his experiences, choses the profile he wants to complain about, choses the complaints option, and writes a complaint.|
@@ -226,18 +226,17 @@ Julián Arango - 34 year old artesanal oenologist and agro-entrepreneur from Arm
 | Scenario Name | Traveler stablishes the categories they are interested in for more personalized recommendations |
 |---------------|------------|
 | Persona | Traveler (María, 24, Medellín) |
-| What the persona is doing | María opens the app, logs in if not already logged in, taps on her profile, scrolls to the "Interests" section and searches for and selects experience tags and or categories that best suit the types of experiences she is looking for. In this way, María will receive recommendations based on the types of experiences she likes. |
+| What the persona is doing | María opens the app, taps on her profile, scrolls to the "Interests" section and searches for and selects experience tags and or categories that best suit the types of experiences she is looking for. In this way, María will receive recommendations based on the types of experiences she likes. |
 | System reaction | Stores the selected categories in the traveler database for the analytics engine's future use when displaying experiences in the unfiltered experience catalog. Also, afterwards, the system sends periodic push notifications to María with personal recommendations based on the interests she stablished in her profile. |
-| Execution context | Mid-range Android phone with stable mobile data connection from a urban area, app in foreground, signed into profile and push notifications allowed. |
-
+| Execution context | Mid-range Android phone with stable mobile data connection from a main urban area, app in foreground, signed into profile and push notifications allowed. |
 
 10.
-| Scenario Name |            |
+| Scenario Name | Traveler blocks experiences offered by a particular host |
 |---------------|------------|
-| Persona |                   |
-| What the persona is doing | |
-| System reaction |           |
-| Execution context |         |
+| Persona | Traveler (María, 24, Medellín) |
+| What the persona is doing | María opens the app, taps on her profile, browses to her past experiences, taps on the experience offered by the host she wishes to block, scrolls to the host that offered the experience, taps and holds the host profile card and selects the "block" option. Alternatively, María browses through the experiences catalog or the interactive map, opens the experience details and does the same to block the host offering a particular experience. She can also simply filter by host and search the host's profile in the experience catalog, to then follow the same steps and block the host. |
+| System reaction | The system stores on the traveler database, in an attribute of blocked hosts by the specific traveler, the host's profile identification and uses the attribute in the future to prevent the backend from recommending experiences that involve the blocked host. |
+| Execution context | Mid-range Android phone with stable mobile data connection from a main urban area, app in foreground and signed into profile. |
 
 # Quality Scenarios
 

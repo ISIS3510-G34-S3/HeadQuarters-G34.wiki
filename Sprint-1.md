@@ -167,7 +167,7 @@ Julián Arango - 34 year old artesanal oenologist and agro-entrepreneur from Arm
   * From a **Type 4** perspective, when calculated for regions, this because valuable demographic informatiorn for public offices like DANE, Ministry of treasury, etc.
 
 # VD Map
-<img width="2714" height="2263" alt="VD drawio (1)" src="https://github.com/user-attachments/assets/4e1731d0-2588-4731-80a6-3bc0ecd545ec" />
+<img width="1750" height="auto" alt="VD drawio (1)" src="https://github.com/user-attachments/assets/0317dc16-c729-4f15-9715-e70eebef3918" /> (1)" src="https://github.com/user-attachments/assets/4e1731d0-2588-4731-80a6-3bc0ecd545ec" />
 
 [Link to VD map](https://drive.google.com/file/d/1PIwmFpjbFJb7Y0btGeAjKPR4jKwvWxv2/view?usp=sharing)
 

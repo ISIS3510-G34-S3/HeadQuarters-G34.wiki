@@ -74,7 +74,7 @@ Nicolás Rincón 22y/old – Traveler from Bogotá
 ## Empathy Map 3
 Isabella Rojas 45y/old - Craftswoman from Tolima
 [Link](https://app.mural.co/t/moviles6543/m/moviles6543/1755910620880/b3b4b935c2990f8bb8c57a47553bef045bc08545?sender=u70c34f55624183f65cb09539)
-![](https://i.ibb.co/y7V6TqC/Empathy-map-2025-08-23-02-05-12.png)
+![](https://i.ibb.co/Y7QhrTFd/Empathy-map-Isabella.png)
 
 ## Empathy Map 4
 Hermes Henao 65y/old - Tea Grower from La Cumbre, Valle del Cauca

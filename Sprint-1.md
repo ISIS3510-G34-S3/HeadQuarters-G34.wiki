@@ -99,7 +99,7 @@ Julián Arango - 34 year old artesanal oenologist and agro-entrepreneur from Arm
 
 * **Why Type 1**: This is a telemetry question because it measures **technical performance** of the app (loading time, stability across devices). The data source is internal (logs, performance metrics) and it matters for the dev team, not directly for users.
 
-**Q2. What is the average time on different devices for loading and displaying 10 experiences when the user first opens the interactive map?**
+**Q2. What is the average time on different devices for loading and displaying 10 experiences when the user opens the interactive map?**
 
 * **Why Type 1**: This question is related to the **performance** of the app in terms of the loading times across the device pool of the users. It allows us, the developers, to draw conclusions about the stability of the app in said device pool. This question requires telemetry to be answered and utilizes internal data sources.
 

@@ -99,10 +99,9 @@ Julián Arango - 34 year old artesanal oenologist and agro-entrepreneur from Arm
 
 * **Why Type 1**: This is a telemetry question because it measures **technical performance** of the app (loading time, stability across devices). The data source is internal (logs, performance metrics) and it matters for the dev team, not directly for users.
 
-**Q2. ?**
+**Q2. What is the average time on different devices for loading and displaying 10 experiences when the user first opens the interactive map?**
 
-* **Why Type 1**: 
-
+* **Why Type 1**: This question is related to the **performance** of the app in terms of the loading times across the device pool of the users. It allows us, the developers, to draw conclusions about the stability of the app in said device pool. This question requires telemetry to be answered and utilizes internal data sources.
 
 ### **Type 2 – Direct user experience improvement (4 questions)**
 
@@ -136,9 +135,9 @@ Julián Arango - 34 year old artesanal oenologist and agro-entrepreneur from Arm
 
 * **Why Type 3**: This evaluates a **specific functionality** (verification). The answer supports decisions on whether this feature is effective or needs changes.
 
-**Q10. ?**
+**Q10. How often do travelers use the interactive map compared to the experience catalog across browsing sessions of different lengths (e.g., 5 min, 10 min, 30 min, 1h+)**
 
-* **Why Type 3**: 
+* **Why Type 3**: This question evaluates the relative usefulness of the two discovery features across different session lengths. The insights help the business decide whether the map is fulfilling its intended role, if it should be redesigned to drive more engagement or if resources would be better invested elsewhere. It also indicates whether potential redesigns should focus on making the interactive map or the catalog better suited for quick, surface-level browsing or for detailed, in-depth exploration.
 
 ### **Type 4 – Benefits from data (2 questions)**
 

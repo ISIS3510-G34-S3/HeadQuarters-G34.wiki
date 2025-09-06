@@ -135,7 +135,7 @@ Julián Arango - 34 year old artesanal oenologist and agro-entrepreneur from Arm
 
 * **Why Type 3**: This evaluates a **specific functionality** (verification). The answer supports decisions on whether this feature is effective or needs changes.
 
-**Q10. How often do travelers use the interactive map compared to the experience catalog across browsing sessions of different lengths (e.g., 5 min, 10 min, 30 min, 1h+)**
+**Q10. How often do travelers use the interactive map compared to the experience catalog across browsing sessions of different lengths (e.g., 5 min, 10 min, 30 min, 1h+)?**
 
 * **Why Type 3**: This question evaluates the relative usefulness of the two discovery features across different session lengths. The insights help the business decide whether the map is fulfilling its intended role, if it should be redesigned to drive more engagement or if resources would be better invested elsewhere. It also indicates whether potential redesigns should focus on making the interactive map or the catalog better suited for quick, surface-level browsing or for detailed, in-depth exploration.
 

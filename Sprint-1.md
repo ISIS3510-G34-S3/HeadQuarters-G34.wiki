@@ -241,21 +241,20 @@ Julián Arango - 34 year old artesanal oenologist and agro-entrepreneur from Arm
 # Quality Scenarios
 
 1.  
-| Scenario Name | Fast search response under load |
-|---------------|---------------------------------|
-| Persona | Traveler (Mariana, 26, Manizales) |
-| What the persona is doing | On a long weekend, she searches for “coffee farm experiences” in Caldas while thousands of other users are also active. |
-| System reaction | Executes search query and returns relevant results within ≤2s even under 10,000 concurrent requests by balancing load across servers, using cached queries, and serving images from a CDN. |
-| Execution context | Mid-range Android phone, 4G mobile network, backend under peak demand, distributed caching enabled. |
+| Scenario Name | Fast search response under load |  
+|---------------|---------------------------------|  
+| Quality attributes | Performance, scalability, responsiveness |  
+| App status and context | Traveler searches for “coffee farm experiences” in Caldas on a long weekend while thousands of users are also active. |  
+| Changes in context | Backend under peak demand with 10,000+ concurrent requests. |  
+| Systemic reaction | Executes search query and returns relevant results within ≤2s by balancing load across servers, using cached queries, and serving images from a CDN. |  
 
 2.  
-| Scenario Name | Reliable booking confirmation in poor connectivity |
-|---------------|---------------------------------------------------|
-| Persona | Traveler (Juan, 31, Barranquilla) |
-| What the persona is doing | Tries to book a birdwatching tour while traveling on a bus with unstable mobile data. |
-| System reaction | Stores booking request in an offline-first queue, retries automatically until the request succeeds, prevents double bookings with optimistic concurrency, and notifies the user only once the booking is confirmed in the backend. |
-| Execution context | Android device, intermittent 3G signal, app backgrounded mid-request, queue and retry mechanism active. |
-
+| Scenario Name | Reliable booking confirmation in poor connectivity |  
+|---------------|---------------------------------------------------|  
+| Quality attributes | Reliability, resilience, consistency |  
+| App status and context | Traveler tries to book a birdwatching tour on a bus with unstable mobile data. |  
+| Changes in context | Mobile data drops mid-request, app goes to background, and reconnects later. |  
+| Systemic reaction | Stores booking request in an offline-first queue, retries automatically until success, prevents double bookings with optimistic concurrency, and confirms only when backend acknowledges the booking. |  
 
 3.
 | Scenario Name | No data loss on session expiry or interruptions |

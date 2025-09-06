@@ -145,7 +145,7 @@ Julián Arango - 34 year old artesanal oenologist and agro-entrepreneur from Arm
 
 * **Why Type 4**: The insight here is not for the user, but for **external partners** (tourism boards, policy makers). It’s about monetizing or leveraging aggregated app data.
 
-**Q12. Which regions in Colombia have the greatest concentrations of experience offers, and what are most of these offers tipically like?**
+**Q12. Which regions in Colombia have the greatest concentrations of experience offers, what are most of these offers tipically like, and how could this information be useful to public entities?**
 
 * **Why Type 4**: This information can be sold to Fontur or the Viceministry of tourism as stratigic data to design social and industrial investment and intervention strategies and identify communities with tourism vocations.
  
@@ -159,7 +159,7 @@ Julián Arango - 34 year old artesanal oenologist and agro-entrepreneur from Arm
   * From a **Type 4** perspective, time-spent data can be sold or used for ads/partnerships.
     Because it serves both, it qualifies as a mixed Type 5 question.
 
-**Q14. What is the distirbution of devices where our app is installed like in different regions of the country, and how do they compare between them?**
+**Q14. What is the distirbution of devices where our app is installed like in different regions of the country (Type 1), how do the regions compare between them, and how could this be usefull for public entities (Type 4)?**
 
 * **Why Type 5**: This crosses types:
 

@@ -305,12 +305,12 @@ Julián Arango - 34 year old artesanal oenologist and agro-entrepreneur from Arm
 |Systemic reaction|The app notifies the user about the loss of connection and the upload task is moved to the local queue to be resumed when connectivity is recovered.|
 
 9.
-|Scenario Name|            |
+|Scenario Name| Practically simultaneous bookings of the last spot available for an experience |
 |-------------|------------|
-|Quality atributes|    |
-|App status and context|    |
-|Changes in context|    |
-|Systemic reaction|    |
+|Quality atributes| Consistency, latency |
+|App status and context| The user has just found an experience they wish to book that has only one spot left open. The app is sending the booking request to the backend. |
+|Changes in context| One or more additional travelers attempted to book the last available spot of an experience virtually at the same time, such that the requests reach the backend simultaneously for all practical purposes. |
+|Systemic reaction| The backend performs a single atomic transaction on the experience availability so that only one request can change the spot from available to booked. The request that completes that atomic operation wins and all other simultaneous attempts immediately receive a “fully booked” response. During the booking process, the system ignores repeated attempts by a single traveler by using an idempotency key. After one of the requests is successful, the system returns clear client messages indicating success or failure in the booking to all involved travelers, deletes any stuck claims and records the result in logs for auditing and support. The processing and success/failure notification process happens in less than 1 second. |
 
 10.
 |Scenario Name|            |

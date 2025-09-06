@@ -47,8 +47,8 @@ This project, developed alongside the Viceministry of Tourism, FONTUR, and local
 | A user that is particularly interested in ecotourism opportunities in rural areas that differ from the standard widely commercialized locations has trouble finding lodging and food because these rural areas usually don't have a stablished tourism infrastructure. | The user has a circle of acquaintances that like unique ecotourism opportunities, so they share via social media available trips amongst themselves where they have known people that can host travelers, nonetheless the amount and types of experiences they can share is limited as the group contains people from many different countries, so not all trips are close enough for the user. | A catalog of ecotourism opportunities from communities near your region that can guarantee lodging with the indigenous communities, local guides, workers or conservation groups. In this way, the user has direct access to travel opportunities of interest that are near their region and have a certain degree of guaranteed accommodations with people that know the natural scenery of the region to be visited. |
 
 # Context Canvas
-[Link to CC](https://github.com/user-attachments/assets/de118494-52c4-42d3-865f-6cdf722f4e56)
-![Context Canvas G34](https://github.com/user-attachments/assets/07f615fb-cff9-41e5-9138-89355760deb9)
+[Link to CC](https://github.com/user-attachments/assets/bece7fa7-f1fe-4dfc-bfe6-fc07f3ab7529)
+![Context Canvas G34](https://github.com/user-attachments/assets/53b81cda-87dd-43d6-b7b2-0d208e198351)
 
 # Personas
 ## Jesús Hernandez

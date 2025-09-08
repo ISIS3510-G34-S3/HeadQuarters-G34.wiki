@@ -1,11 +1,11 @@
-# Navigation
 
-- [[Home]]
 
-- **[[Sprint 1]]**
+# [[Home]]
+
+# **[[Sprint 1]]**
   - [[MS 2]]
   - [[MS 3]]
   - [[MS 4]]
 
-- **Sprint 2**
+# **Sprint 2**
   - [[MS 6]]

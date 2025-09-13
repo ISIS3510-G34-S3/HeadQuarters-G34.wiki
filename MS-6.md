@@ -8,5 +8,7 @@ Our application offers the users a compact, easy to navigate portal where they c
 ## Fonts
 
 ## Icons and Images
+
 ## UI prototype
+
 ## Navigational patterns.

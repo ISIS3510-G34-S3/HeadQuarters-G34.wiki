@@ -6,6 +6,7 @@ Our application offers the users a compact, easy to navigate portal where they c
 <img width="1918" height="298" alt="image" src="https://github.com/user-attachments/assets/98acea43-6ff3-4990-9cab-eb5ea9051e90" />
 
 ## Fonts
+
 ## Icons and Images
 ## UI prototype
 ## Navigational patterns.

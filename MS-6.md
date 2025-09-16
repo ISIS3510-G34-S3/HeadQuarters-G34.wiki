@@ -11,4 +11,6 @@ Our application offers the users a compact, easy to navigate portal where they c
 
 ## UI prototype
 
+[Link to Figma](https://www.figma.com/make/MrglYcx0LjDz8T6zyid2UZ/Travel-Experience-Matchmaking-App-Wireframe?fullscreen=1)
+
 ## Navigational patterns.

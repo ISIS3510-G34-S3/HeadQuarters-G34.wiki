@@ -48,6 +48,8 @@ Labels: Inter Medium, 12-14sp - Used for form labels and metadata
 In Flutter:
 The project uses Google Fonts with the Inter font family for a modern, clean aesthetic.
 
+In Kotlin:
+The proyect uses svg images as taken from the react files. It uses exactly the same icons seen on the mockup, and the files can be seen in the art/lucide in the proyect folders.
 
 
 ## Icons and Images

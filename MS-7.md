@@ -12,6 +12,8 @@ The smart features, like personalized recommendations, dynamic pricing suggestio
 
 * Driving retention, since every interaction feels more relevant and tailored, encouraging repeat use.
 
+* Network building, since the tailored recommendations help people with similar interests connect with eachother
+
 
 ## How do the CAS (Context Aware System) features help us generate value?
 

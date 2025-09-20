@@ -68,16 +68,19 @@ The project uses Material Icons for consistency with Material Design 3
 ## Navigational patterns.
 
 ### Persistent Bottom Navigation
- * 4 Primary Tabs: Home, Map, Create, Profile
- * Selected State: Forest green color for active tab
- * Icons: Material icons with semantic meaning
- * Badge Support: Ready for notifications/counters
+ * 4 Primary Tabs: Home, Map, Create, Profile.
+ * Selected State: Forest green color for active tab.
+ * Icons: Material icons with semantic meaning.
+ * Badge Support: Ready for notifications/counters.
 
 ### Forward Navigation
-* Tap Actions: Cards and buttons navigate to detail screens
-* Deep Linking: Support for direct links to experiences
-* Context Preservation: State maintained across navigation
+* Tap Actions: Cards and buttons navigate to detail screens.
+* Deep Linking: Support for direct links to experiences.
+* Context Preservation: State maintained across navigation.
 ### Backward Navigation
-* Android Back: Properly handles system back gesture
-* AppBar Back: Consistent back arrows in detail screens
-* Modal Dismissal: Swipe-to-dismiss for bottom sheets
+* Android Back: Properly handles system back gesture.
+* AppBar Back: Consistent back arrows in detail screens.
+* Modal Dismissal: Swipe-to-dismiss for bottom sheets.
+
+### Feed Navigation
+* Home page feed: Continuous stream of scrollable content for navigation through exploration.

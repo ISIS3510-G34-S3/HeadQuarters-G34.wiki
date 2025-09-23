@@ -86,3 +86,7 @@ The project uses Material Icons for consistency with Material Design 3
 
 ### Feed Navigation
 * Home page feed: Continuous stream of scrollable content for navigation through exploration.
+
+## Flutter & Kotlin implemented views
+* [Flutter](https://github.com/ISIS3510-G34-S3/Flutter-G34)
+* [Kotlin](https://github.com/ISIS3510-G34-S3/Kotlin-G34)

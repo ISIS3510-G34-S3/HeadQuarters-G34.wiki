@@ -3,7 +3,7 @@
 | Code| Business Question | Type | Rationale | By Whom? |
 |-----|-------------------|------|-----------|----------|
 |Q3|Which local hosts are available in the region a traveler plans to visit during specific dates?|Type 2|The feature is a quality of life improver for the users, allowing them to filter experiences within a specific time frame. This makes the searching of experiences much easier and convenient, which makes the app more appealing to use as a whole.|Tomás Bedoya C.|
-|Q7|Which app features (e.g., messaging hosts, filtering by sustainability, calendar booking) are used least often and may need redesign or removal?|Type 7|||
+|Q7|Which app features (e.g., messaging hosts, filtering by sustainability, calendar booking) are used least often and may need redesign or removal?|Type 3|||
 |Q9|How does the host verification feature affect the number of bookings compared to unverified hosts?|Type 3|||
 |Q11|Which regions in Colombia show the highest concentration of authentic experience bookings and how could this aggregated data be shared with regional tourism boards?|Type 4|||
 |Q12|Which regions in Colombia have the greatest concentrations of experience offers, what are most of these offers typically like, and how could this information be useful to public entities?|Type 4|||

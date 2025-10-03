@@ -9,3 +9,20 @@
 |Q12|Which regions in Colombia have the greatest concentrations of experience offers, what are most of these offers typically like, and how could this information be useful to public entities?|Type 4|||
 
 # 2. Analytics Pipeline
+## 2.1. Data Source Layer
+## 2.2. Data Ingestion Layer
+## 2.3. Data Integration Layer
+## 2.4. Data Storage Layer
+## 2.5. Data Computation Layer
+## 2.6. Presentation Dashboard
+
+# 3. Architecture Design
+## 3.1. Components Diagram
+## 3.2. Deployment Diagram
+## 3.3. Flutter
+## 3.4. Kotlin
+
+# 4. Implemented Features
+
+# 5. Ethics Video
+

@@ -10,6 +10,13 @@
 
 # 2. Analytics Pipeline
 ## 2.1. Data Source Layer
+The data source layer will be the database of the app directly. In this case, we are using a documental Firestore Database with the following top level collections:
+* users
+* experiences
+* bookings
+* feature_usage_monthly
+In particular, feature_usage_montly exists specifically to support Q7.
+
 ## 2.2. Data Ingestion Layer
 ## 2.3. Data Integration Layer
 ## 2.4. Data Storage Layer

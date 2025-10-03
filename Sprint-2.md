@@ -7,3 +7,5 @@
 |Q9|How does the host verification feature affect the number of bookings compared to unverified hosts?|Type 3|||
 |Q11|Which regions in Colombia show the highest concentration of authentic experience bookings and how could this aggregated data be shared with regional tourism boards?|Type 4|||
 |Q12|Which regions in Colombia have the greatest concentrations of experience offers, what are most of these offers typically like, and how could this information be useful to public entities?|Type 4|||
+
+# 2. Analytics Pipeline

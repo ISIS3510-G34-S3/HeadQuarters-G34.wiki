@@ -15,6 +15,7 @@ The data source layer will be the database of the app directly. In this case, we
 * experiences
 * bookings
 * feature_usage_monthly
+
 In particular, feature_usage_montly exists specifically to support Q7.
 
 ## 2.2. Data Ingestion Layer

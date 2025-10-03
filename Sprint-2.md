@@ -1,7 +1,7 @@
 # 1. Business Questions
 
-| Code | Business Question | Type | Rationale | By Whom? |
-|......|...................|......|...........|..........|
+| Code| Business Question | Type | Rationale | By Whom? |
+|-----|-------------------|------|-----------|----------|
 ||||||
 ||||||
 ||||||

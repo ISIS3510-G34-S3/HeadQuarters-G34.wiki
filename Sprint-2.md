@@ -16,13 +16,21 @@ The data source layer will be the database of the app directly. In this case, we
 * bookings
 * feature_usage_monthly
 
-In particular, feature_usage_montly exists specifically to support Q7.
+In particular, feature_usage_monthly exists specifically to support Q7.
 
-## 2.2. Data Ingestion Layer
-## 2.3. Data Integration Layer
-## 2.4. Data Storage Layer
-## 2.5. Data Computation Layer
-## 2.6. Presentation Dashboard
+## 2.2. Data Ingestion and Integration Layer
+These layer is implemented in Python. It pulls the required data from firestore, normalizes it, and creates join-ready tables. It is run in Python scripts and supported by the Firestore Admin SDK and batch readers for the top-level collections.
+
+## 2.3. Data Storage Layer
+This layer uses a  Postgres database to store integrated aggregates received by the previous layer that the computation layer can access.
+
+## 2.4. Data Computation Layer
+This layer loads and refreshes dimensions and runs compact SQL aggregations targeted at serving the dashboards in which the BQs will be answered. It uses SQL views/materialized views that Streamlit can query directly.
+
+(Es necesario profundizar en estas operaciones una vez se implementen los procesos para cada BQ)
+
+## 2.5. Presentation Dashboard
+Information will be displayed in dashboards done with Streamlit.
 
 # 3. Architecture Design
 ## 3.1. Components Diagram

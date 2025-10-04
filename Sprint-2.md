@@ -18,6 +18,104 @@ The data source layer will be the database of the app directly. In this case, we
 
 In particular, feature_usage_monthly exists specifically to support Q7.
 
+The collection definitions are as follows.
+
+### `users`
+
+**Doc ID:** `{uid}`
+
+**Fields**
+
+* `name` *(string)*: full name.
+* `photoUrl` *(string)*: profile image URL.
+* `role` *(string: `"host" | "traveler" | "admin"`)*: access level.
+* `verified` *(boolean)*: host verification status.
+* `verifiedAt` *(timestamp)*: when verification was granted.
+* `languages` *(array<string>)*: languages the user speaks (e.g., `["es","en"]`).
+* `department` *(string)*: Colombian departamento name (e.g., `"Meta"`).
+* `createdAt` *(timestamp)*
+* `updatedAt` *(timestamp)*
+
+---
+
+### `experiences`
+
+**Doc ID:** `{expId}`
+
+**Fields**
+
+* `hostId` *(string)*: owner’s `users/{uid}`.
+* `title` *(string)*
+* `summary` *(string)*
+* `categories` *(array<string>)*: e.g., `["nature","agro-tourism"]`.
+* `priceCOP` *(number)*: price in COP.
+* `groupSizeMax` *(number)*: maximum group size.
+* `location` *(geopoint)*: latitude/longitude.
+* `geohash` *(string)*: geospatial index string.
+* `department` *(string)*: Colombian departamento (e.g., `"Meta"`).
+* `hostVerified` *(boolean)*: snapshot of host’s verification.
+* `avgRating` *(number)*: average rating (0–5).
+* `reviewsCount` *(number)*: total reviews.
+* `languages` *(array<string>)*: languages supported during the experience.
+* `paymentOptions` *(array<string>)*: e.g., `["cash","card"]`.
+* `isActive` *(boolean)*: listing visibility.
+* `createdAt` *(timestamp)*
+* `updatedAt` *(timestamp)*
+
+---
+
+### `experiences/{expId}/availability` (subcollection)
+
+**Doc ID:** `{slotId}`
+
+**Fields**
+
+* `start` *(timestamp)*: slot start (UTC).
+* `end` *(timestamp)*: slot end (UTC).
+* `capacityTotal` *(number)*: seats offered for the slot.
+* `capacityRemaining` *(number)*: seats currently available.
+
+---
+
+### `experiences/{expId}/reviews` (subcollection)
+
+**Doc ID:** `{reviewId}`
+
+**Fields**
+
+* `travelerId` *(string)*: reviewer’s `users/{uid}`.
+* `rating` *(number)*: integer 1–5.
+* `text` *(string)*: review content.
+* `createdAt` *(timestamp)*: when the review was created.
+
+---
+
+### `bookings`
+
+**Doc ID:** `{bookingId}`
+
+**Fields**
+
+* `expId` *(string)*: `experiences/{expId}`.
+* `hostId` *(string)*: host’s `users/{uid}`.
+* `travelerId` *(string)*:  traveler’s `users/{uid}`.
+* `slotId` *(string)*: `experiences/{expId}/availability/{slotId}`.
+* `peopleCount` *(number)*: number of travelers on the booking.
+* `amountCOP` *(number)*: total charge in COP.
+* `createdAt` *(timestamp)*: booking creation time.
+
+---
+
+### `feature_usage_monthly`
+
+**Doc ID:** `{featureKey}_{YYYY-MM}` (e.g., `map_feature_2025-10`)
+
+**Fields**
+
+* `featureKey` *(string)*: identifier of the feature (e.g., `"map_feature"`).
+* `date` *(string)*: year-month in `"YYYY-MM"` (UTC).
+* `count` *(number)*: monthly usage counter.
+
 ## 2.2. Data Ingestion and Integration Layer
 These layer is implemented in Python. It pulls the required data from firestore, normalizes it, and creates join-ready tables. It is run in Python scripts and supported by the Firestore Admin SDK and batch readers for the top-level collections.
 

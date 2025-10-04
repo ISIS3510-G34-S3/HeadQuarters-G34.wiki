@@ -57,6 +57,8 @@ The collection definitions are as follows.
 * `avgRating` *(number)*: average rating (0–5).
 * `reviewsCount` *(number)*: total reviews.
 * `languages` *(array<string>)*: languages supported during the experience.
+* `skillsToTeach` *(array<string>)*: the skills you are going to teach in your experience.
+* `skillsToLearn` *(array<string>)*: the skills you are going to learn in your experience.
 * `paymentOptions` *(array<string>)*: e.g., `["cash","card"]`.
 * `isActive` *(boolean)*: listing visibility.
 * `createdAt` *(timestamp)*

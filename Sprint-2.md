@@ -51,7 +51,6 @@ The collection definitions are as follows.
 * `priceCOP` *(number)*: price in COP.
 * `groupSizeMax` *(number)*: maximum group size.
 * `location` *(geopoint)*: latitude/longitude.
-* `geohash` *(string)*: geospatial index string.
 * `department` *(string)*: Colombian departamento (e.g., `"Meta"`).
 * `hostVerified` *(boolean)*: snapshot of host’s verification.
 * `avgRating` *(number)*: average rating (0–5).

@@ -113,7 +113,7 @@ The collection definitions are as follows.
 **Fields**
 
 * `featureKey` *(string)*: identifier of the feature (e.g., `"map_feature"`).
-* `date` *(string)*: year-month in `"YYYY-MM"` (UTC).
+* `date` *(string)*: year-month in `"YYYY-MM"`.
 * `count` *(number)*: monthly usage counter.
 
 ## 2.2. Data Ingestion and Integration Layer

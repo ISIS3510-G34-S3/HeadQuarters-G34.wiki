@@ -135,7 +135,7 @@ Information will be displayed in dashboards done with Streamlit.
 
 # 3. Architecture Design
 ## 3.1. Components Diagram
-<img width="1700" height="840" alt="Component Diagram G34(1)" src="https://github.com/user-attachments/assets/717be900-298d-4c74-9ce6-89bbb329c1c3" />
+![](https://github.com/user-attachments/assets/717be900-298d-4c74-9ce6-89bbb329c1c3)
 
 
 [Link to diagram](https://lucid.app/lucidchart/f76dc88e-5ac5-487c-8511-b2a900edd5a9/edit?viewport_loc=-902%2C-420%2C2917%2C1399%2C0_0&invitationId=inv_9dbc47bf-4528-4098-a247-99f89ddc4dca)
@@ -149,7 +149,7 @@ From the database, data is also exported or synchronized to an Analytics DB, whe
 Overall, this diagram emphasizes modularity, showing how clients interact seamlessly with Firebase’s managed services, while analytics remain decoupled for scalability and maintainability.
 
 ## 3.2. Deployment Diagram
-<img width="1980" height="1503" alt="Deployment Diagram G34(1)" src="https://github.com/user-attachments/assets/e7685dcd-8462-431b-a3f6-88dc20c2abfa" />
+![](https://github.com/user-attachments/assets/e7685dcd-8462-431b-a3f6-88dc20c2abfa)
 
 [Link to Diagram](https://lucid.app/lucidchart/eb0a1c5a-6f28-4e28-9b1d-a0b82152cb28/edit?viewport_loc=-656%2C-176%2C3326%2C1546%2C0_0&invitationId=inv_283e62e3-4a86-47db-80dd-344362668896)
 

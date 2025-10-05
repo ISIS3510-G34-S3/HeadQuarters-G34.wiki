@@ -9,6 +9,9 @@
 |Q12|Which regions in Colombia have the greatest concentrations of experience offers, what are most of these offers typically like, and how could this information be useful to public entities?|Type 4| It’s Type 4 because the value comes from analyzing and sharing aggregated data externally, rather than directly enhancing the app’s internal features, user experience, or technical performance. |Santiago Arenas| The Analytics Pipeline|
 
 # 2. Analytics Pipeline
+
+<img width="931" height="137" alt="image" src="https://github.com/user-attachments/assets/5dda2ce7-b5f9-4ef6-841f-d1bd13ee11ed" />
+
 ## 2.1. Data Source Layer
 The data source layer will be the database of the app directly. In this case, we are using a documental Firestore Database with the following top level collections:
 * users

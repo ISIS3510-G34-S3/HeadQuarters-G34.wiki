@@ -142,6 +142,7 @@ Information will be displayed in dashboards done with Streamlit.
 ## Flutter
 
 ## Kotlin
+1. To fulfill the **sensor**, **smart feature**, and **external services** requirements, we implemented an interactive map that centers on the user’s current location (using the device’s location sensor) and dynamically loads nearby experiences from Firebase Firestore, an external storage service. The feature is “smart” because it requests runtime permissions, obtains the user’s coordinates, ranks experiences by distance (haversine), and updates markers and an info card with real data (title, rating, department, host/verification, skills to learn/teach) as the user pans/zooms, alloqing the user to have a convenient way of browsing through nearby experiences. It integrates external services end-to-end: Firestore for data storage/querying, Google Play Services for location, and OSMDroid/OpenStreetMap tiles for rendering the map.
 
 # 5. Ethics Video
 

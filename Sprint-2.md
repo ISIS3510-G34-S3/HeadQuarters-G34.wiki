@@ -139,6 +139,9 @@ Information will be displayed in dashboards done with Streamlit.
 ## 3.4. Kotlin
 
 # 4. Implemented Features
+## Flutter
+
+## Kotlin
 
 # 5. Ethics Video
 

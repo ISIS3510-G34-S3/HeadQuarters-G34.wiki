@@ -463,6 +463,235 @@ We adapt external APIs and data to match our app’s expected structures.
 
 ## 3.4. Kotlin
 
+### MVVM (Model–View–ViewModel)
+
+**Goal:** keep UI logic out of UI components, expose reactive UI state, and survive configuration changes.
+
+#### View – `MapFragmentMap`
+
+* Renders the map and the info card.
+* Subscribes to a `StateFlow` of `MapUiStateMap` from the ViewModel.
+* Triggers use-cases (e.g., `fetchNearest(lat, lng)`).
+* Handles Android permissions and map interactions.
+
+```kotlin
+// MapFragmentMap.kt (excerpt)
+private val viewModelMap: MapViewModelMap by viewModels {
+    MapVmFactoryMap(ServiceLocator.experiencesRepository)
+}
+
+override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+    // ...
+    viewLifecycleOwner.lifecycleScope.launch {
+        viewModelMap.state.collectLatest { st ->
+            binding.progressMap.isVisible = st.isLoading
+            renderMarkers(st.items)
+            if (selectedId != null && st.items.none { it.id == selectedId }) hideInfo()
+            st.error?.let { msg ->
+                Snackbar.make(requireView(), msg, Snackbar.LENGTH_LONG).show()
+                viewModelMap.clearError()
+            }
+        }
+    }
+    // ...
+}
+```
+
+#### ViewModel – `MapViewModelMap`
+
+* Holds UI state in a **single source of truth** (`StateFlow`).
+* Calls the repository from a coroutine (`viewModelScope`) and maps results to UI state.
+* No Android UI references here.
+
+```kotlin
+// MapViewModelMap.kt (excerpt)
+data class MapUiStateMap(
+    val isLoading: Boolean = false,
+    val error: String? = null,
+    val items: List<ExperienceDtoMap> = emptyList()
+)
+
+class MapViewModelMap(
+    private val repo: ExperiencesRepository
+) : ViewModel() {
+
+    private val _state = MutableStateFlow(MapUiStateMap())
+    val state: StateFlow<MapUiStateMap> = _state
+
+    fun fetchNearest(lat: Double, lng: Double, topK: Int = 20) {
+        _state.value = _state.value.copy(isLoading = true, error = null)
+        viewModelScope.launch {
+            try {
+                val list = repo.getNearest(lat, lng, topK)
+                _state.value = _state.value.copy(isLoading = false, items = list)
+            } catch (e: Exception) {
+                _state.value = _state.value.copy(isLoading = false, error = e.message)
+            }
+        }
+    }
+}
+
+class MapVmFactoryMap(
+    private val repo: ExperiencesRepository
+) : ViewModelProvider.Factory {
+    @Suppress("UNCHECKED_CAST")
+    override fun <T : ViewModel> create(modelClass: Class<T>): T {
+        require(modelClass.isAssignableFrom(MapViewModelMap::class.java))
+        return MapViewModelMap(repo) as T
+    }
+}
+```
+
+#### Model/DTO – `ExperienceDtoMap`
+
+* UI-friendly data structure (already mapped from Firestore types to Kotlin types).
+
+```kotlin
+// data/map/ExperienceDtoMap.kt (excerpt)
+data class ExperienceDtoMap(
+    val id: String,
+    val title: String? = null,
+    val department: String? = null,
+    val avgRating: Double? = null,
+    val reviewsCount: Int? = null,
+    val hostVerified: Boolean? = null,
+    val latitude: Double? = null,
+    val longitude: Double? = null,
+    val hostId: String? = null,
+    val hostName: String? = null,
+    val skillsToLearn: List<String> = emptyList(),
+    val skillsToTeach: List<String> = emptyList()
+)
+```
+
+**Why MVVM here works well**
+
+* Fragment only renders and handles user gestures; business/data logic lives in the ViewModel/Repository.
+* StateFlow provides **lifecycle-aware, reactive** updates and easy testing.
+
+### Repository Pattern
+
+**Goal:** abstract data sources (Firestore today; future sources tomorrow) behind a stable interface. The ViewModel depends on **an interface**, not a concrete backend.
+
+#### Repository Interface – `ExperiencesRepository`
+
+```kotlin
+// data/experiences/ExperiencesRepository.kt
+interface ExperiencesRepository {
+    suspend fun getNearest(lat: Double, lng: Double, topK: Int): List<ExperienceDtoMap>
+}
+```
+
+#### Firestore Implementation – `FirestoreExperiencesRepository`
+
+* Hides Firestore specifics (queries, `GeoPoint`, field names).
+* Maps documents to `ExperienceDtoMap`.
+* Performs client-side **haversine** sorting by distance (given schema without geohash).
+* Handles optional fields safely.
+
+```kotlin
+// data/experiences/FirestoreExperiencesRepository.kt (excerpt)
+class FirestoreExperiencesRepository(
+    private val db: FirebaseFirestore
+) : ExperiencesRepository {
+
+    override suspend fun getNearest(lat: Double, lng: Double, topK: Int): List<ExperienceDtoMap> {
+        val snap = db.collection("experiences")
+            .whereEqualTo("isActive", true)
+            .get()
+            .await()
+
+        val items = snap.documents.mapNotNull { doc ->
+            val id = doc.id
+            val geo = doc.getGeoPoint("location")
+            val latitude = geo?.latitude ?: doc.getDouble("latitude")
+            val longitude = geo?.longitude ?: doc.getDouble("longitude")
+            if (latitude == null || longitude == null) return@mapNotNull null
+
+            val skillsToLearn = (doc.get("skillsToLearn") as? List<*>)?.filterIsInstance<String>().orEmpty()
+            val skillsToTeach = (doc.get("skillsToTeach") as? List<*>)?.filterIsInstance<String>().orEmpty()
+
+            ExperienceDtoMap(
+                id = id,
+                title = doc.getString("title"),
+                department = doc.getString("department"),
+                avgRating = doc.getDouble("avgRating"),
+                reviewsCount = (doc.getLong("reviewsCount") ?: 0L).toInt(),
+                hostVerified = doc.getBoolean("hostVerified"),
+                latitude = latitude,
+                longitude = longitude,
+                hostId = doc.getString("hostId"),
+                // hostName can be filled in here if you also join users, or lazily in the VM/UI
+                hostName = null,
+                skillsToLearn = skillsToLearn,
+                skillsToTeach = skillsToTeach
+            )
+        }
+
+        return items
+            .sortedBy { dto -> haversineKm(lat, lng, dto.latitude ?: 0.0, dto.longitude ?: 0.0) }
+            .take(topK)
+    }
+
+    private fun haversineKm(lat1: Double, lon1: Double, lat2: Double, lon2: Double): Double {
+        val R = 6371.0
+        val dLat = Math.toRadians(lat2 - lat1)
+        val dLon = Math.toRadians(lon2 - lon1)
+        val a = kotlin.math.sin(dLat / 2).pow(2.0) +
+                kotlin.math.cos(Math.toRadians(lat1)) *
+                kotlin.math.cos(Math.toRadians(lat2)) *
+                kotlin.math.sin(dLon / 2).pow(2.0)
+        val c = 2 * kotlin.math.atan2(kotlin.math.sqrt(a), kotlin.math.sqrt(1 - a))
+        return R * c
+    }
+}
+```
+
+**Why the Repository matters**
+
+* **Substitutability:** switch Firestore for REST/Room/Mock without touching UI/VM.
+* **Testability:** inject a fake repository for unit/UI tests.
+* **Consistency:** centralize mapping and error handling.
+
+### Dependency Injection (Service Locator)
+
+**Goal:** provide app-wide singletons (Firestore and repositories) from one place, and enable **test overrides** without a DI framework.
+
+```kotlin
+// core/ServiceLocator.kt (excerpt)
+object ServiceLocator {
+    val firestore: FirebaseFirestore by lazy { FirebaseFirestore.getInstance() }
+
+    @Volatile private var _overrideRepo: ExperiencesRepository? = null
+    @Volatile private var _realRepo: ExperiencesRepository? = null
+
+    val experiencesRepository: ExperiencesRepository
+        get() = _overrideRepo ?: synchronized(this) {
+            _overrideRepo ?: (_realRepo ?: FirestoreExperiencesRepository(firestore).also {
+                _realRepo = it
+            })
+        }
+
+    // Test hooks
+    fun overrideExperiencesRepositoryForTests(fake: ExperiencesRepository) { _overrideRepo = fake }
+    fun clearOverrides() { _overrideRepo = null }
+    fun resetRealRepository() { _realRepo = null }
+}
+```
+* The `MapFragmentMap` requests an instance through the `ViewModel` factory:
+
+  ```kotlin
+  private val viewModelMap: MapViewModelMap by viewModels {
+      MapVmFactoryMap(ServiceLocator.experiencesRepository)
+  }
+  ```
+
+**Why this DI approach works here**
+
+* Extremely small footprint; no external frameworks required.
+* Central place to configure Firebase and repositories.
+* Enables **swappable** implementations and easier testing.
+
 # 4. Implemented Features
 ## Flutter
 ### a.  **Functionality using a phone sensor.**

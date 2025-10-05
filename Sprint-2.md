@@ -553,11 +553,11 @@ Future<void> _fetchExperience() async {
       _isLoading = false;
     });
 ```
-## Why
+### Why
 
 We need a single entry point to data that hides Firestore specifics from the UI and returns strongly-typed `Experience` objects used across the Discover, Map, and Detail screens.
 
-## Benefits
+### Benefits
 
 - **Decoupling and SDK isolation:** Firestore API usage is fully contained within `ExperienceService`, so our screens do not depend on Firestore types.  
 - **Consistent mapping:** We use one canonical conversion path through `Experience.fromFirestore`, preventing divergent data parsing in different views.  

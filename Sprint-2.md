@@ -825,6 +825,6 @@ The interactive map relies on the Google Maps Platform API as a critical externa
 3. For the functionality that answers a Type 2 question, we implemented the main feed feature. With this feature, we are able to answer our Q3: Which local hosts are available in the region a traveler plans to visit during specific dates? Since the experience exploration provided by the main feed can have personalized filters applied to it, we answer this question directly with the experiences displayed to the user after he or she applies a region filter combined with a date-interval filter. In the end, this functionality is essential to make this feature, one of our apps' main features, convenient and useful to use.
 
 # 5. Ethics Video
+[Ethics Video!](https://uniandes-my.sharepoint.com/:v:/g/personal/jd_osorioc1_uniandes_edu_co/EbXsHAg96fpHgswEnqfWH1kBVfieFcfK1Rl4ZwsLS4gEug?e=cvoAmv)
 
-https://www.canva.com/design/DAG04dFF62s/ZpVsTCh4zCp4UOzHTwwZLw/edit?utm_content=DAG04dFF62s&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton
 

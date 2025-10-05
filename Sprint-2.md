@@ -464,6 +464,108 @@ We adapt external APIs and data to match our app’s expected structures.
 - **Type safety and clarity:** We maintain a strongly typed `Experience` model across the app, preventing raw maps from leaking into the UI.  
 - **Single responsibility:** Our mapping and translation logic is centralized, which reduces duplication and potential bugs.
 
+### 3.3.3 Repository Pattern
+
+Is a design pattern that provides an abstraction layer between the application's business logic (domain model) and the data access layer, acting like an in-memory collection of domain objects.
+
+The repository role is fulfilled by ExperienceService: it abstracts Firestore and exposes app-friendly methods that return domain models (Experience). Views never touch DocumentSnapshot or Firestore collections directly.
+
+```dart
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:travel_connect/models/experience.dart';
+
+class ExperienceService {
+  final FirebaseFirestore _firestore = FirebaseFirestore.instance;
+Future<List<Experience>> getExperiences() async {
+  try {
+    QuerySnapshot snapshot = await _firestore.collection('experiences').get();
+    return snapshot.docs.map((doc) => Experience.fromFirestore(doc)).toList();
+  } catch (e) {
+    print(e);
+    return [];
+  }
+}
+Future<Experience?> getExperienceById(String id) async {
+  try {
+    DocumentSnapshot doc =
+        await _firestore.collection('experiences').doc(id).get();
+    if (doc.exists) {
+      return Experience.fromFirestore(doc);
+    }
+  } catch (e) {
+    print(e);
+  }
+  return null;
+}
+```
+The repository returns the domain model by delegating conversion to the Model factory, keeping mapping centralized and consistent:
+```dart
+factory Experience.fromFirestore(DocumentSnapshot doc) {
+  Map<String, dynamic> data = doc.data() as Map<String, dynamic>;
+
+  return Experience(
+    id: doc.id,
+    title: data['title'] ?? '',
+    summary: data['summary'] ?? '',
+    hostId: data['hostId'] ?? '',
+    hostVerified: data['hostVerified'] ?? false,
+    location: data['location'] as GeoPoint,
+    department: data['department'] ?? '',
+    avgRating: (data['avgRating'] as num?)?.toDouble() ?? 0.0,
+    reviewsCount: data['reviewsCount'] ?? 0,
+    duration: data['duration'] ?? 0,
+    skillsToLearn: List<String>.from(data['skillsToLearn'] ?? []),
+    skillsToTeach: List<String>.from(data['skillsToTeach'] ?? []),
+    categories: List<String>.from(data['categories'] ?? []),
+    languages: List<String>.from(data['languages'] ?? []),
+    createdAt: (data['createdAt'] as Timestamp?)?.toDate() ?? DateTime.now(),
+    priceCOP: data['priceCOP'] ?? 0,
+    groupSizeMax: data['groupSizeMax'] ?? 0,
+    paymentOptions: List<String>.from(data['paymentOptions'] ?? []),
+    images: List<String>.from(data['images'] ?? []),
+    isActive: data['isActive'] ?? false,
+  );
+}
+```
+Views consume the repository instead of Firestore:
+
+```dart
+Future<void> _fetchExperiences() async {
+  try {
+    final experiences = await _experienceService.getExper
+```
+In map_screen.dart we have:
+```dart
+Future<void> _fetchExperiencesAndCreateMarkers() async {
+  try {
+    final experiences = await _experienceService.getExperiences();
+    final newMarkers = _createMarkersFromExperiences(experiences);
+    if (mounted) {
+```
+and in detail_screen.dart we have:
+```dart
+Future<void> _fetchExperience() async {
+  try {
+    final experience =
+        await _experienceService.getExperienceById(widget.experienceId);
+    setState(() {
+      _experience = experience;
+      _isLoading = false;
+    });
+```
+## Why
+
+We need a single entry point to data that hides Firestore specifics from the UI and returns strongly-typed `Experience` objects used across the Discover, Map, and Detail screens.
+
+## Benefits
+
+- **Decoupling and SDK isolation:** Firestore API usage is fully contained within `ExperienceService`, so our screens do not depend on Firestore types.  
+- **Consistent mapping:** We use one canonical conversion path through `Experience.fromFirestore`, preventing divergent data parsing in different views.  
+- **Reuse across features:** The same repository feeds `DiscoverScreen`, `MapScreen`, and `ExperienceDetailScreen` without duplicating fetching logic.  
+- **Easier to evolve:** We can modify queries (filters, ordering, pagination) or adjust error handling directly in the service without changing the views.  
+- **Testability:** Our screens are driven by the repository API and can easily be tested with mock or fake data sources, keeping the UI code simple and isolated.
+
+
 ## 3.4. Kotlin
 
 ### MVVM (Model–View–ViewModel)

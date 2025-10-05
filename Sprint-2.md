@@ -134,13 +134,37 @@ Information will be displayed in dashboards done with Streamlit.
 
 # 3. Architecture Design
 ## 3.1. Components Diagram
-<img width="1020" height="920" alt="Component Diagram G34" src="https://github.com/user-attachments/assets/c045f477-77d9-49ff-a94e-bca586721d6c" />
+<img width="1700" height="840" alt="Component Diagram G34(1)" src="https://github.com/user-attachments/assets/717be900-298d-4c74-9ce6-89bbb329c1c3" />
+
 
 [Link to diagram](https://lucid.app/lucidchart/f76dc88e-5ac5-487c-8511-b2a900edd5a9/edit?viewport_loc=-902%2C-420%2C2917%2C1399%2C0_0&invitationId=inv_9dbc47bf-4528-4098-a247-99f89ddc4dca)
 
-This component diagram illustrates the client–server architecture of the application. The system consists of two client components a **Kotlin application** and a **Flutter application** representing the two mobile versions of the app. Both clients interact with a shared backend powered by **Firebase**, which provides centralized services for data management and user authentication. Within Firebase, **Firestore DB** handles data storage (e.g., user profiles, experiences, messages), while **Firestore Auth** manages secure user authentication and session control. This architecture ensures data consistency, synchronization, and scalability across both platforms, allowing seamless integration and real-time updates between users regardless of their device or development framework.
+This component diagram represents the high-level system architecture for the mobile application, showing how the different software modules interact with each other and with external services.
+
+At the top, the Kotlin Application and Flutter Application components act as the two client interfaces. Both connect through a unified Data Access interface to the backend hosted on Firebase, which serves as the main data layer. Within Firebase, the Firestore Auth component manages user authentication and security, while Firestore DB handles the storage and retrieval of application data such as profiles, experiences, and bookings.
+
+From the database, data is also exported or synchronized to an Analytics DB, where processed information is stored for analytical purposes. This data then feeds into the Analytics Dashboard, which provides insights such as usage statistics, booking trends, and regional engagement metrics.
+
+Overall, this diagram emphasizes modularity, showing how clients interact seamlessly with Firebase’s managed services, while analytics remain decoupled for scalability and maintainability.
 
 ## 3.2. Deployment Diagram
+<img width="1980" height="1503" alt="Deployment Diagram G34(1)" src="https://github.com/user-attachments/assets/e7685dcd-8462-431b-a3f6-88dc20c2abfa" />
+
+[Link to Diagram](https://lucid.app/lucidchart/eb0a1c5a-6f28-4e28-9b1d-a0b82152cb28/edit?viewport_loc=-656%2C-176%2C3326%2C1546%2C0_0&invitationId=inv_283e62e3-4a86-47db-80dd-344362668896)
+
+This **deployment diagram** shows how the system’s components are distributed across hardware and network nodes, illustrating the physical architecture and runtime interactions between the main parts of the application.
+
+At the top right, the **Mobile Device** node represents the client-side environment containing the **Kotlin App** and the **Flutter App**. Both applications interact with the **Google Maps API** over **HTTPS** to provide geolocation-based features such as map visualization and experience discovery.
+
+The mobile apps communicate with **Firebase**, represented as a **Database** node. Inside Firebase, two deployed components, **Auth** and **DB**, manage authentication and persistent data storage. All communication between the mobile clients and Firebase occurs over **TCP/IP**, ensuring secure and efficient synchronization of user data, experience listings, and bookings.
+
+Firebase is also connected to an **Analytics Pipeline** hosted on a separate **Server** node. This pipeline consists of a **Postgres Database** (storing analytical data) and a **Python Execution environment** (handling data processing, aggregation, and analytics tasks). These two components communicate internally via **TCP/IP** to exchange and process data from Firebase.
+
+Finally, the processed analytics results are served to the **Web Browser** node, where a **Streamlit Dashboard** is deployed as the visualization interface. This dashboard connects to the **Analytics Pipeline** over **TCP/IP** and provides visual insights such as user activity, booking trends, and regional tourism impact.
+
+In summary, this deployment architecture integrates mobile clients, a cloud database (Firebase), an analytics backend, and a web-based dashboard, combining scalability, real-time synchronization, and accessibility across different platforms.
+
+
 ## 3.3. Flutter
 ## 3.4. Kotlin
 

@@ -205,7 +205,7 @@ factory Experience.fromFirestore(DocumentSnapshot doc) {
     location: data['location'] as GeoPoint,
 ```
 
-ViewModel
+#### ViewModel
 
 Business/state logic (fetching, filtering, UI state) is inside the View’s State class '_DiscoverScreenState'.
 ```dart
@@ -293,7 +293,7 @@ class ExperienceService {
   }
 }
 ```
-View
+#### View
 
 Widgets/screens compose UI and render data; e.g., DiscoverScreen and its build:
 

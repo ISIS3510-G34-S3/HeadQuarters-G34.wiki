@@ -57,6 +57,7 @@ The collection definitions are as follows.
 * `duration` *(number)*: duration of the experience in hours.
 * `reviewsCount` *(number)*: total reviews.
 * `languages` *(array<string>)*: languages supported during the experience.
+* `images` *(array<string>)*: URLs for the images from the experience.
 * `skillsToTeach` *(array<string>)*: the skills you are going to teach in your experience.
 * `skillsToLearn` *(array<string>)*: the skills you are going to learn in your experience.
 * `paymentOptions` *(array<string>)*: e.g., `["cash","card"]`.

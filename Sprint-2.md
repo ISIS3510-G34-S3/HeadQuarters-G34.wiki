@@ -360,8 +360,18 @@ Widget build(BuildContext context) {
     );
   }
 ```
+### Why here
+We isolate data concerns with a clear **Model** (`lib/models/experience.dart`) and a **repository-style service** (`lib/services/experience_service.dart`), while our **Views** (`DiscoverScreen`, `ExperienceDetailScreen`) manage UI state and invoke the service. This mirrors MVVM’s separation, although we have not yet implemented a dedicated ViewModel class.
+
+### Benefits in our app
+- **Decoupling:** Firestore specifics are confined to `ExperienceService` and model mapping, rather than being scattered across widgets.  
+- **Consistency:** We have a single place to transform backend data into app models, allowing our Views to focus purely on rendering and user interactions.  
+- **Reusability:** The same service and model feed multiple Views (Discover, Map, Detail) without duplicating fetch or mapping logic.  
+- **Refactor-ready:** Our current structure provides an easy path to extract the existing View state logic into true ViewModels in the future if needed.
 
 ### 3.3.2 Adapter Pattern
+
+The Adapter is a structural pattern that lets classes with incompatible interfaces work together by wrapping one object with another that presents the interface the client expects. It translates method calls and/or data formats from the “adaptee” to the “target” interface, without changing either side. 
 
 Data adapter (Firestore DocumentSnapshot → Experience model)
 ```dart
@@ -440,6 +450,16 @@ Set<Marker> _createMarkersFromExperiences(List<Experience> experiences) {
   return newMarkers;
 }
 ```
+### Why here
+We adapt external APIs and data to match our app’s expected structures.  
+- **Firestore DocumentSnapshot → Experience** via `Experience.fromFirestore` (data adapter).  
+- **Firestore SDK → app-facing methods** in `ExperienceService` (service adapter).  
+- **Experience → Google Maps Marker** in `MapScreen` (UI adapter).
+
+### Benefits in our app
+- **SDK isolation:** Any changes in Firestore or Maps APIs are localized to specific adapter spots, ensuring that our UI and models remain stable.  
+- **Type safety and clarity:** We maintain a strongly typed `Experience` model across the app, preventing raw maps from leaking into the UI.  
+- **Single responsibility:** Our mapping and translation logic is centralized, which reduces duplication and potential bugs.
 
 ## 3.4. Kotlin
 

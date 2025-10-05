@@ -468,8 +468,7 @@ The interactive map relies on the Google Maps Platform API as a critical externa
 
 2. For the authentication functionality, we implemented a convenctional profile system for personalized experiences. The user has to log into  the app, which store's the user's personal information localy to display the content corresponding to his progile. The Log in feature takes advantage of the Firebase Authenticator tools, taking into account that out backend services are also provided by a Firestore Database. This facilitates the handling of information, for both authentication and information services are provided by the same backend entity.
 
-3. 
-
+3. For the functionality that answers a Type 2 question, we implemented the main feed feature. With this feature, we are able to answer our Q3: Which local hosts are available in the region a traveler plans to visit during specific dates? Since the experience exploration provided by the main feed can have personalized filters applied to it, we answer this question directly with the experiences displayed to the user after he or she applies a region filter combined with a date-interval filter.
 
 # 5. Ethics Video
 

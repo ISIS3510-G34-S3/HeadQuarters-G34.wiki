@@ -175,6 +175,9 @@ In summary, this deployment architecture integrates mobile clients, a cloud data
 
 ## 3.3. Flutter
 ### 3.3.1 MVVM
+
+The MVVM (Model-View-ViewModel) pattern is a software design pattern that separates an application's user interface (UI) from its business and data logic, promoting cleaner code, easier maintenance, and improved testability. It consists of three main components: the Model for data and business logic, the View for the UI, and the ViewModel as a mediator. 
+
 #### Model
 
 lib/models/experience.dart defines the domain model and mapping from Firestore.

@@ -137,6 +137,9 @@ Information will be displayed in dashboards done with Streamlit.
 <img width="1020" height="920" alt="Component Diagram G34" src="https://github.com/user-attachments/assets/c045f477-77d9-49ff-a94e-bca586721d6c" />
 
 [Link to diagram](https://lucid.app/lucidchart/f76dc88e-5ac5-487c-8511-b2a900edd5a9/edit?viewport_loc=-902%2C-420%2C2917%2C1399%2C0_0&invitationId=inv_9dbc47bf-4528-4098-a247-99f89ddc4dca)
+
+This component diagram illustrates the client–server architecture of the application. The system consists of two client components a **Kotlin application** and a **Flutter application** representing the two mobile versions of the app. Both clients interact with a shared backend powered by **Firebase**, which provides centralized services for data management and user authentication. Within Firebase, **Firestore DB** handles data storage (e.g., user profiles, experiences, messages), while **Firestore Auth** manages secure user authentication and session control. This architecture ensures data consistency, synchronization, and scalability across both platforms, allowing seamless integration and real-time updates between users regardless of their device or development framework.
+
 ## 3.2. Deployment Diagram
 ## 3.3. Flutter
 ## 3.4. Kotlin

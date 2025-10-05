@@ -176,3 +176,5 @@ In summary, this deployment architecture integrates mobile clients, a cloud data
 
 # 5. Ethics Video
 
+https://www.canva.com/design/DAG04dFF62s/ZpVsTCh4zCp4UOzHTwwZLw/edit?utm_content=DAG04dFF62s&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton
+

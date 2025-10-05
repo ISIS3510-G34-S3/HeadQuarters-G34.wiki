@@ -128,10 +128,17 @@ This layer uses a  Postgres database to store integrated aggregates received by 
 ## 2.4. Data Computation Layer
 This layer loads and refreshes dimensions and runs compact SQL aggregations targeted at serving the dashboards in which the BQs will be answered. It uses SQL views/materialized views that Streamlit can query directly.
 
-(Es necesario profundizar en estas operaciones una vez se implementen los procesos para cada BQ)
+### Business Question 7
+The computation layer for the business question “Which app features are used least often and may need redesign or removal?” reads the pre‑aggregated monthly counters from the warehouse table `fact_feature_usage_monthly(feature_key, yyyymm, count)` and exposes a small, testable function API. Specifically, a helper builds the PostgreSQL DSN from `.env` and opens a read‑only connection using `psycopg`; one query lists distinct available months (ordered desc), and a second query retrieves, for a selected `yyyymm`, all rows `(feature_key, yyyymm, count)` sorted by `count ASC, feature_key ASC`. This guarantees the result is already ordered from least to most used and requires no in‑memory sorting. The layer returns a tidy Pandas DataFrame that the presentation layer can consume directly.
+
 
 ## 2.5. Presentation Dashboard
 Information will be displayed in dashboards done with Streamlit.
+
+### Business Question 7
+The presentation layer for this business question is implemented as a Streamlit page that consumes the computation layer’s tidy DataFrame for a selected month and renders an ordered bar chart. The page first queries the computation API to list available `yyyymm` values and defaults to the most recent month. A `selectbox` lets the analyst switch months; on change, the page re-runs the single SQL-backed read via the computation layer and receives rows `(feature_key, yyyymm, count)` already sorted by ascending `count`, ensuring the visualization highlights least‑used features first without post‑processing. The chart is built with Matplotlib and labels the x‑axis with `feature_key` and the y‑axis with monthly `count`, preserving the ascending order for a left‑to‑right scan from least to most used. An expandable data grid shows the raw rows for auditability, and a short caption surfaces the least‑used feature with its share of the month’s total usage. This design keeps the page reactive (Streamlit’s reruns on widget change), minimal in state (no client caching), and faithful to the storage contract (the page never mutates data; it only reads the pre-aggregated counters).
+
+![bq7](https://github.com/user-attachments/assets/29b204f6-f5e9-42e5-8ede-c708e0554dd7)
 
 # 3. Architecture Design
 ## 3.1. Components Diagram

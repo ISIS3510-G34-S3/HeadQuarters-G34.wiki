@@ -171,7 +171,23 @@ In summary, this deployment architecture integrates mobile clients, a cloud data
 
 # 4. Implemented Features
 ## Flutter
-1. We implemented the user authentication connecting it directly with the backend (firebase) via the email/password method, once the user signs up it is stored in our firestore users collection as a new document. Additionally, we added the Google provider in our backend as an alternative log in method, using this Google external service connected directly to our backend.
+### a.  **Functionality using a phone sensor.**
+    We implemented an interactive map that displays the user's real-time position. This feature directly utilizes the phone's GPS sensor to acquire the user's current geographical coordinates, using this data to center the map and calculate distances to various experiences, making it a sensor-driven functionality.
+
+### b.  **Functionality that answers Type 2 questions.**
+    Our application includes a multi-faceted filtering system. This feature answers complex "Type 2" questions by allowing users to simultaneously apply constraints across different attributes like **categories, language, region, and price range. Instead of just finding one thing, the user can construct a detailed query to find experiences that meet a specific combination of criteria.
+
+### c.  **Functionality that is context-aware.**
+    The app features the ability to sort experiences by Haversine distance. This is a fundamentally context-aware feature because it uses the user's immediate geographical context—their live location—to dynamically reorder the list of experiences. The app is "aware" of where the user is and adapts the presentation of information to be most relevant to their current situation, showing the closest options first.
+
+### d.  **Functionality that is considered a smart feature.**
+    We developed a personalized "For You" recommendation feed. This is a smart feature because it goes beyond simple sorting by creating a predictive model based on user behavior. It analyzes the user's past interactions—such as liked experiences, frequently viewed categories, and search history—and combines this data with their current context (like time of day and location) to proactively suggest experiences they are most likely to enjoy.
+
+### e.  **Functionality that allows user authentication.**
+    User access and personalization are secured through an authentication system built with Firebase Authentication. This allows users to create accounts and sign in securely using trusted providers, specifically through their **Google accounts**, ensuring a safe and seamless user experience.
+
+### f.  **Functionality that uses external services.**
+    The interactive map relies on the Google Maps Platform API as a critical external service. Distinct from authentication, this API integration is essential for fetching map tiles, displaying markers for each experience, and enabling map-based navigation and exploration. This connection to a backend service is fundamental for the feature's core operation.
 
 ## Kotlin
 1. To fulfill the **sensor**, **smart feature**, and **external services** requirements, we implemented an interactive map that centers on the user’s current location (using the device’s location sensor) and dynamically loads nearby experiences from Firebase Firestore, an external storage service. The feature is “smart” because it requests runtime permissions, obtains the user’s coordinates, ranks experiences by distance (haversine), and updates markers and an info card with real data (title, rating, department, host/verification, skills to learn/teach) as the user pans/zooms, alloqing the user to have a convenient way of browsing through nearby experiences. It integrates external services end-to-end: Firestore for data storage/querying, Google Play Services for location, and OSMDroid/OpenStreetMap tiles for rendering the map.

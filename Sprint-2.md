@@ -167,6 +167,190 @@ In summary, this deployment architecture integrates mobile clients, a cloud data
 
 
 ## 3.3. Flutter
+### 3.3.1 MVVM
+#### Model
+
+lib/models/experience.dart defines the domain model and mapping from Firestore.
+```dart
+class Experience {
+  final String id;
+  final String title;
+  final String summary;
+  final String hostId;
+  final bool hostVerified;
+  final GeoPoint location;
+  final String department;
+  final double avgRating;
+  final int reviewsCount;
+  final int duration;
+  final List<String> skillsToLearn;
+  final List<String> skillsToTeach;
+  final List<String> categories;
+  final List<String> languages;
+  final DateTime createdAt;
+  final int priceCOP;
+  final int groupSizeMax;
+  final List<String> paymentOptions;
+  final List<String> images;
+  final bool isActive;
+factory Experience.fromFirestore(DocumentSnapshot doc) {
+  Map<String, dynamic> data = doc.data() as Map<String, dynamic>;
+
+  return Experience(
+    id: doc.id,
+    title: data['title'] ?? '',
+    summary: data['summary'] ?? '',
+    hostId: data['hostId'] ?? '',
+    hostVerified: data['hostVerified'] ?? false,
+    location: data['location'] as GeoPoint,
+```
+
+ViewModel
+
+Business/state logic (fetching, filtering, UI state) is inside the View’s State class '_DiscoverScreenState'.
+```dart
+class _DiscoverScreenState extends State<DiscoverScreen> {
+  final _searchController = TextEditingController();
+  List<Experience> _allExperiences = [];
+  List<Experience> _filteredExperiences = [];
+  String _searchQuery = '';
+  List<String> _selectedCategories = [];
+  List<String> _selectedRegions = [];
+  List<String> _selectedLanguages = [];
+  double _minPrice = 0;
+  double _maxPrice = double.infinity;
+  final ExperienceService _experienceService = ExperienceService();
+  bool _isLoading = true;
+Future<void> _fetchExperiences() async {
+  try {
+    final experiences = await _experienceService.getExperiences();
+    setState(() {
+      _allExperiences = experiences;
+      _filterExperiences(); // This will also handle initial sorting
+      _isLoading = false;
+    });
+  } catch (e) {
+void _filterExperiences() {
+  List<Experience> experiences = _allExperiences;
+
+  // Filter by search query
+  if (_searchQuery.isNotEmpty) {
+    experiences = experiences
+        .where((exp) =>
+            exp.title.toLowerCase().contains(_searchQuery.toLowerCase()) ||
+            exp.summary.toLowerCase().contains(_searchQuery.toLowerCase()))
+        .toList();
+  }
+  // ... category/region/price/language filters + distance sort ...
+  setState(() {
+    _filteredExperiences = experiences;
+  });
+}
+```
+Detail screen also fetches data directly in its State.
+```dart
+Future<void> _fetchExperience() async {
+  try {
+    final experience =
+        await _experienceService.getExperienceById(widget.experienceId);
+    setState(() {
+      _experience = experience;
+      _isLoading = false;
+    });
+  } catch (e) {
+    setState(() {
+      _isLoading = false;
+    });
+    // Handle error
+  }
+}
+```
+Repository/data source used by the View logic:
+```dart
+class ExperienceService {
+  final FirebaseFirestore _firestore = FirebaseFirestore.instance;
+
+  Future<List<Experience>> getExperiences() async {
+    try {
+      QuerySnapshot snapshot = await _firestore.collection('experiences').get();
+      return snapshot.docs.map((doc) => Experience.fromFirestore(doc)).toList();
+    } catch (e) {
+      print(e);
+      return [];
+    }
+  }
+  Future<Experience?> getExperienceById(String id) async {
+    try {
+      DocumentSnapshot doc =
+          await _firestore.collection('experiences').doc(id).get();
+      if (doc.exists) {
+        return Experience.fromFirestore(doc);
+      }
+    } catch (e) {
+      print(e);
+    }
+    return null;
+  }
+}
+```
+View
+
+Widgets/screens compose UI and render data; e.g., DiscoverScreen and its build:
+
+```dart
+@override
+Widget build(BuildContext context) {
+  return Scaffold(
+    appBar: AppBar(
+      title: Text(
+        'Discover',
+        style: AppTypography.titleMedium.copyWith(
+          color: AppColors.white,
+        ),
+      ),
+      backgroundColor: AppColors.forestGreen,
+      elevation: 0,
+      automaticallyImplyLeading: false,
+    ),
+    body: Column(
+      children: [
+        // Search and filters section
+        _buildSearchSection(),
+
+        // Experience list
+        Expanded(
+          child: _isLoading
+              ? const Center(child: CircularProgressIndicator())
+              : _buildExperienceList(),
+        ),
+      ],
+    ),
+  );
+}
+```
+Detail view UI rendering:
+```dart
+@override
+Widget build(BuildContext context) {
+  if (_isLoading) {
+    return Scaffold(
+      appBar: AppBar(),
+      body: const Center(child: CircularProgressIndicator()),
+    );
+  }
+
+  if (_experience == null) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Experience Not Found'),
+      ),
+      body: const Center(
+        child: Text('Experience not found'),
+      ),
+    );
+  }
+```
+
 ## 3.4. Kotlin
 
 # 4. Implemented Features

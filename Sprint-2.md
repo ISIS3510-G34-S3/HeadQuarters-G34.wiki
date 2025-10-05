@@ -171,6 +171,7 @@ In summary, this deployment architecture integrates mobile clients, a cloud data
 
 # 4. Implemented Features
 ## Flutter
+1. We implemented the user authentication connecting it directly with the backend (firebase) via the email/password method, once the user signs up it is stored in our firestore users collection as a new document. Additionally, we added the Google provider in our backend as an alternative log in method, using this Google external service connected directly to our backend.
 
 ## Kotlin
 1. To fulfill the **sensor**, **smart feature**, and **external services** requirements, we implemented an interactive map that centers on the user’s current location (using the device’s location sensor) and dynamically loads nearby experiences from Firebase Firestore, an external storage service. The feature is “smart” because it requests runtime permissions, obtains the user’s coordinates, ranks experiences by distance (haversine), and updates markers and an info card with real data (title, rating, department, host/verification, skills to learn/teach) as the user pans/zooms, alloqing the user to have a convenient way of browsing through nearby experiences. It integrates external services end-to-end: Firestore for data storage/querying, Google Play Services for location, and OSMDroid/OpenStreetMap tiles for rendering the map.

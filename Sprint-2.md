@@ -358,6 +358,86 @@ Widget build(BuildContext context) {
   }
 ```
 
+### 3.3.2 Adapter Pattern
+
+Data adapter (Firestore DocumentSnapshot → Experience model)
+```dart
+factory Experience.fromFirestore(DocumentSnapshot doc) {
+  Map<String, dynamic> data = doc.data() as Map<String, dynamic>;
+
+  return Experience(
+    id: doc.id,
+    title: data['title'] ?? '',
+    summary: data['summary'] ?? '',
+    hostId: data['hostId'] ?? '',
+    hostVerified: data['hostVerified'] ?? false,
+    location: data['location'] as GeoPoint,
+    department: data['department'] ?? '',
+    avgRating: (data['avgRating'] as num?)?.toDouble() ?? 0.0,
+    reviewsCount: data['reviewsCount'] ?? 0,
+    duration: data['duration'] ?? 0,
+    skillsToLearn: List<String>.from(data['skillsToLearn'] ?? []),
+    skillsToTeach: List<String>.from(data['skillsToTeach'] ?? []),
+    categories: List<String>.from(data['categories'] ?? []),
+    languages: List<String>.from(data['languages'] ?? []),
+    createdAt: (data['createdAt'] as Timestamp?)?.toDate() ?? DateTime.now(),
+    priceCOP: data['priceCOP'] ?? 0,
+    groupSizeMax: data['groupSizeMax'] ?? 0,
+    paymentOptions: List<String>.from(data['paymentOptions'] ?? []),
+    images: List<String>.from(data['images'] ?? []),
+    isActive: data['isActive'] ?? false,
+  );
+}```
+Service adapter (Firestore SDK → app-facing methods returning models)
+```dart
+Future<List<Experience>> getExperiences() async {
+  try {
+    QuerySnapshot snapshot = await _firestore.collection('experiences').get();
+    return snapshot.docs.map((doc) => Experience.fromFirestore(doc)).toList();
+  } catch (e) {
+    print(e);
+    return [];
+  }
+}
+Future<Experience?> getExperienceById(String id) async {
+  try {
+    DocumentSnapshot doc =
+        await _firestore.collection('experiences').doc(id).get();
+    if (doc.exists) {
+      return Experience.fromFirestore(doc);
+    }
+  } catch (e) {
+    print(e);
+  }
+  return null;
+}
+```
+API adapter (domain model Experience → Google Maps Marker)
+```dart
+Set<Marker> _createMarkersFromExperiences(List<Experience> experiences) {
+  final Set<Marker> newMarkers = {};
+  for (final experience in experiences) {
+    newMarkers.add(
+      Marker(
+        markerId: MarkerId(experience.id),
+        position: LatLng(
+            experience.location.latitude, experience.location.longitude),
+        infoWindow: InfoWindow(
+          title: experience.title,
+          snippet: '${experience.avgRating}⭐',
+        ),
+        icon: experience.avgRating >= 4.8
+            ? BitmapDescriptor.defaultMarkerWithHue(BitmapDescriptor.hueGreen)
+            : BitmapDescriptor.defaultMarkerWithHue(
+                BitmapDescriptor.hueOrange),
+        onTap: () => _selectExperience(experience),
+      ),
+    );
+  }
+  return newMarkers;
+}
+```
+
 ## 3.4. Kotlin
 
 # 4. Implemented Features

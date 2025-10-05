@@ -463,6 +463,11 @@ The interactive map relies on the Google Maps Platform API as a critical externa
 ## Kotlin
 1. To fulfill the **sensor**, **smart feature**, and **external services** requirements, we implemented an interactive map that centers on the user’s current location (using the device’s location sensor) and dynamically loads nearby experiences from Firebase Firestore, an external storage service. The feature is “smart” because it requests runtime permissions, obtains the user’s coordinates, ranks experiences by distance (haversine), and updates markers and an info card with real data (title, rating, department, host/verification, skills to learn/teach) as the user pans/zooms, alloqing the user to have a convenient way of browsing through nearby experiences. It integrates external services end-to-end: Firestore for data storage/querying, Google Play Services for location, and OSMDroid/OpenStreetMap tiles for rendering the map.
 
+2. For the authentication functionality, we implemented a convenctional profile system for personalized experiences. The user has to log into  the app, which store's the user's personal information localy to display the content corresponding to his progile. The Log in feature takes advantage of the Firebase Authenticator tools, taking into account that out backend services are also provided by a Firestore Database. This facilitates the handling of information, for both authentication and information services are provided by the same backend entity.
+
+3. 
+
+
 # 5. Ethics Video
 
 https://www.canva.com/design/DAG04dFF62s/ZpVsTCh4zCp4UOzHTwwZLw/edit?utm_content=DAG04dFF62s&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton

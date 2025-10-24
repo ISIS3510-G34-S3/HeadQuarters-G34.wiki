@@ -25,6 +25,23 @@
 |Q#||| The app as a feature |
 |Q14||Andres Gomez| The app as a feature |
 # Eventual Connectivity
+| Feature | Connectivity Scenario | Connectivity Strategy |
+|----------|------------------------|------------------------|
+| a. List view for Experiences | User opens app without internet; last synced list should display |  |
+| b. Detail view for Experiences | User tries to open a detail page offline; cached details should load if previously viewed |  |
+| c. Filters & Searching for Experiences | User applies filters while offline; search fails gracefully with cached subset |  |
+| d. Organized experiences based on user location | User location retrieved but network lost; local cache used for nearby results |  |
+| e. AI chatbot for recommendations | User tries to chat offline; chatbot unavailable, suggest reconnecting |  |
+| f. Interactive map | User opens map offline; cached tiles or “no internet” overlay shown |  |
+| g. Filters for interactive map | User adjusts filters while offline; display cached filtered subset |  |
+| h. CRUD for experiences | User edits or creates experience offline; changes queued until reconnect |  |
+| i. Photo upload for creating experience | User uploads photo offline; upload queued until network restored |  |
+| j. Location suggestion for creating experience | User types location offline; autocomplete unavailable |  |
+| k. Login and Register with Firebase Auth | User attempts to log in or register offline; prompt reconnect message |  |
+| l. Login and Register with Google | User initiates Google sign-in offline; redirect fails gracefully |  |
+| m. Host profile detail | User views host profile offline; show last cached data if available |  |
+| n. Availability for an experience | User checks availability offline; display “offline mode” notice or last known data |  |
+
 # Local Storage
 # Multi-Threading
 # Caching

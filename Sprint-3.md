@@ -19,7 +19,7 @@
 # Business Questions
 | Code| Business Question | Type | Rationale | By Whom? | Implemented in |
 |-----|-------------------|------|-----------|----------|----------------|
-|Q4||Ignacio Chaparro| The app as a feature |
+|Q4| What is the average traveler rating for a host or activity in the last 3 months? |Ignacio Chaparro| The app as a feature |
 |Q5||| The app as a feature |
 |Q6||Santiago Arenas| The app as a feature |
 |Q#||| The app as a feature |

@@ -20,7 +20,7 @@
 | Code| Business Question | Type | Rationale | By Whom? | Implemented in |
 |-----|-------------------|------|-----------|----------|----------------|
 |Q4| What is the average traveler rating for a host or activity in the last 3 months? |Ignacio Chaparro| The app as a feature |
-|Q15|What accessibility features does each property offer (wheelchair access, elevator, etc.)?|Juan Diego Osorio| The app as a feature |
+|Q15|What accessibility features does each experience offer (wheelchair access, elevator, etc.)?|Juan Diego Osorio| The app as a feature |
 |Q6||Santiago Arenas| The app as a feature |
 |Q#||| The app as a feature |
 |Q14||Andres Gomez| The app as a feature |

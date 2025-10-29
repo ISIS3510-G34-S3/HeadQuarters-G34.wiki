@@ -86,3 +86,35 @@ For flutter we use a **Cache, falling back to network** strategy.
     return experiences;
   }
 ```
+and we also use the same strategy for the images in the app using **CachedNetworkImage** in the detail experience and in the experience card
+
+```dart
+if (experience.images.isNotEmpty)
+              CachedNetworkImage(
+                imageUrl: experience.images.first,
+                fit: BoxFit.cover,
+                placeholder: (context, url) =>
+                    Container(color: AppColors.peach.withOpacity(0.3)),
+                errorWidget: (context, url, error) => Container(
+                  color: AppColors.peach.withOpacity(0.3),
+                  child: const Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Icon(
+                        Icons.photo_camera_outlined,
+                        size: 48,
+                        color: AppColors.oliveGold,
+                      ),
+                      SizedBox(height: 8),
+                      Text(
+                        'Image Unavailable',
+                        style: TextStyle(
+                          color: AppColors.oliveGold,
+                          fontSize: 16,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              )
+```

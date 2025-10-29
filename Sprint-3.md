@@ -45,3 +45,44 @@
 # Local Storage
 # Multi-Threading
 # Caching
+## Flutter
+For flutter we use a **Cache, falling back to network** strategy.
+
+```dart
+  Future<List<Experience>> getExperiences({bool forceRefresh = false}) async {
+    List<Experience> experiences = [];
+
+    // 1. Get from cache first, if not forcing a refresh.
+    if (!forceRefresh) {
+      try {
+        final cacheSnapshot = await _firestore
+            .collection('experiences')
+            .get(const GetOptions(source: Source.cache));
+        if (cacheSnapshot.docs.isNotEmpty) {
+          experiences = cacheSnapshot.docs
+              .map((doc) => Experience.fromFirestore(doc))
+              .toList();
+        }
+      } catch (e) {
+        // Cache might be empty or fail, which is fine.
+        print('Could not fetch from cache: $e');
+      }
+    }
+
+    // 2. Then, try to get from server.
+    // This will update the cache for next time.
+    try {
+      final serverSnapshot = await _firestore.collection('experiences').get();
+      if (serverSnapshot.docs.isNotEmpty) {
+        experiences = serverSnapshot.docs
+            .map((doc) => Experience.fromFirestore(doc))
+            .toList();
+      }
+    } catch (e) {
+      print('Could not fetch from server: $e');
+      // If server fails, we will rely on the cached data (if any).
+    }
+
+    return experiences;
+  }
+```

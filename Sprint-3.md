@@ -1,3 +1,12 @@
+# Implemented Business Questions
+| Code| Business Question | Type | Rationale | By Whom? | Implemented in |
+|-----|-------------------|------|-----------|----------|----------------|
+|Q4| What is the average traveler rating for a host or activity in the last 3 months? |Ignacio Chaparro| The app as a feature |
+|Q15|What accessibility features does each experience offer (wheelchair access, elevator, etc.)?|Juan Diego Osorio| The app as a feature |
+|Q6|What languages and payment options does each host support for travelers?|Santiago Arenas| The app as a feature |
+|Q5|How many travelers have booked this experience in the past week, and what is the current availability?| Tomás Bedoya C.| The app as a feature |
+|Q14|What is the distirbution of devices where our app is installed like in different regions of the country (Type 1), how do the regions compare between them, and how could this be usefull for public entities?|Andres Gomez| The Analytics Pipeline |
+
 # Implemented Features
 ## Flutter
 
@@ -16,15 +25,10 @@
 ### m. Host profile detail
 ### n. Availability for an experience
 
-# Business Questions
-| Code| Business Question | Type | Rationale | By Whom? | Implemented in |
-|-----|-------------------|------|-----------|----------|----------------|
-|Q4| What is the average traveler rating for a host or activity in the last 3 months? |Ignacio Chaparro| The app as a feature |
-|Q15|What accessibility features does each experience offer (wheelchair access, elevator, etc.)?|Juan Diego Osorio| The app as a feature |
-|Q6|What languages and payment options does each host support for travelers?|Santiago Arenas| The app as a feature |
-|Q5|How many travelers have booked this experience in the past week, and what is the current availability?| Tomás Bedoya C.| The app as a feature |
-|Q14|What is the distirbution of devices where our app is installed like in different regions of the country (Type 1), how do the regions compare between them, and how could this be usefull for public entities?|Andres Gomez| The Analytics Pipeline |
-# Eventual Connectivity
+## Kotlin
+
+
+# Eventual Connectivity Strategies
 | Feature | Connectivity Scenario | Connectivity Strategy |
 |----------|------------------------|------------------------|
 | a. List view for Experiences | User opens app without internet; last synced list should display |  |
@@ -42,9 +46,12 @@
 | m. Host profile detail | User views host profile offline; show last cached data if available |  |
 | n. Availability for an experience | User checks availability offline; display “offline mode” notice or last known data |  |
 
-# Local Storage
-# Multi-Threading
-# Caching
+# Local Storage Strategies
+## Flutter
+
+## Kotlin
+
+# Caching Strategies
 ## Flutter
 For flutter we use a **Cache, falling back to network** strategy.
 
@@ -117,3 +124,12 @@ CachedNetworkImage(
   ),
 )
 ```
+
+## Kotlin
+
+# Multi-Threading Strategies
+## Flutter
+
+##Kotlin
+
+# Ethics Video

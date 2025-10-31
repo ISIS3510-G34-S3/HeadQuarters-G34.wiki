@@ -22,8 +22,8 @@
 |Q4| What is the average traveler rating for a host or activity in the last 3 months? |Ignacio Chaparro| The app as a feature |
 |Q15|What accessibility features does each experience offer (wheelchair access, elevator, etc.)?|Juan Diego Osorio| The app as a feature |
 |Q6|What languages and payment options does each host support for travelers?|Santiago Arenas| The app as a feature |
-|Q#||| The app as a feature |
-|Q14||Andres Gomez| The app as a feature |
+|Q5|How many travelers have booked this experience in the past week, and what is the current availability?| Tomás Bedoya C.| The app as a feature |
+|Q14|What is the distirbution of devices where our app is installed like in different regions of the country (Type 1), how do the regions compare between them, and how could this be usefull for public entities?|Andres Gomez| Shown in the databoard |
 # Eventual Connectivity
 | Feature | Connectivity Scenario | Connectivity Strategy |
 |----------|------------------------|------------------------|

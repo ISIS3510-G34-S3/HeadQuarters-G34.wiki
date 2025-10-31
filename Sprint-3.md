@@ -29,6 +29,7 @@
 
 
 # Eventual Connectivity Strategies
+## Flutter
 | Feature | Connectivity Scenario | Connectivity Strategy |
 |----------|------------------------|------------------------|
 | a. List view for Experiences | User opens app without internet; last synced list should display |  |
@@ -45,6 +46,8 @@
 | l. Login and Register with Google | User initiates Google sign-in offline; redirect fails gracefully |  |
 | m. Host profile detail | User views host profile offline; show last cached data if available |  |
 | n. Availability for an experience | User checks availability offline; display “offline mode” notice or last known data |  |
+
+## Kotlin
 
 # Local Storage Strategies
 ## Flutter

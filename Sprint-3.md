@@ -1,11 +1,11 @@
 # Implemented Business Questions
 | Code| Business Question | Type | Rationale | By Whom? | Implemented in |
 |-----|-------------------|------|-----------|----------|----------------|
-|Q4| What is the average traveler rating for a host or activity in the last 3 months? |Ignacio Chaparro| The app as a feature |
-|Q15|What accessibility features does each experience offer (wheelchair access, elevator, etc.)?|Juan Diego Osorio| The app as a feature |
-|Q6|What languages and payment options does each host support for travelers?|Santiago Arenas| The app as a feature |
-|Q5|How many travelers have booked this experience in the past week, and what is the current availability?| Tomás Bedoya C.| The app as a feature |
-|Q14|What is the distirbution of devices where our app is installed like in different regions of the country (Type 1), how do the regions compare between them, and how could this be usefull for public entities?|Andres Gomez| The Analytics Pipeline |
+|Q4| What is the average traveler rating for a host or activity in the last 3 months? | | | Ignacio Chaparro | The app as a feature |
+|Q15|What accessibility features does each experience offer (wheelchair access, elevator, etc.)?| | |Juan Diego Osorio| The app as a feature |
+|Q6|What languages and payment options does each host support for travelers? | | |Santiago Arenas| The app as a feature |
+|Q5|How many travelers have booked this experience in the past week, and what is the current availability?| | | Tomás Bedoya C.| The app as a feature |
+|Q16| What is the distribution of devices where our app is installed on? | Type 1 | The business question involves gathering data from internal sources, i.e. app telemetry across the user base devices', that allows the development team to have a better understanding of the average resources the app has to run in an average user's phone. This information can then be used directly by the development team to guide future decision making.  | Andrés Felipe Gómez García | The Analytics Pipeline |
 
 # Implemented Features
 ## Flutter

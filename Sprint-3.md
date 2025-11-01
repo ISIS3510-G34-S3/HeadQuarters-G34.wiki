@@ -50,6 +50,24 @@
 ## Kotlin
 ### Login
 
+Login in the app is managed thorugh the Firestore Authenticator SDK. The first time a user tries to log in, FirebaseAuth calls the database to check if the credentials are correct with the function FirebaseAuth.signInWithEmailAndPassword(...). If connection works properly, a FirebaseUser is obtained and the user is logged in. To persist the session and allow offline logins, the user is persisted in the device's disk. Firebase Auth, when a login is succesfull, stores the session information required automatically, as well as the authentication status. This info includes the refresh token and the user's metadata. Login scenarios without connectivity would go as follow. With the data stored, if the session status is logged in, the profile can be rebuild using the user data stored, and the access token can be refreshed when connection is reset. This is handled by the Firebase Auth SDK aswell.
+
+| Scenario Name | First login in the abscense of internet |  
+|---------------|---------------------------------|  
+| Quality attributes |Eventual connectivity, resilience|  
+| App status and context | A user, while the app is running correctly, is trying to log in for the first time.|  
+| Changes in context |Internet connection is lost|  
+| Systemic reaction |The app checks if the user is logged in logged in (fun currentUser(): FirebaseUser? = auth.currentUser), and finds no user logged. It checks if the firebase server can be accessed to check the user info an log in. When it can't, it notifies the user that login cannot be done due to lack of internet connection. |  
+
+| Scenario Name | Login in the abscense of internet after a previous login |  
+|---------------|---------------------------------|  
+| Quality attributes |Eventual connectivity, resilience|  
+| App status and context | A user, while the app is running correctly, is trying to log in after he has already done so without logging out after.|  
+| Changes in context |Internet connection is lost|  
+| Systemic reaction |The app checks if the user is logged in logged in (fun currentUser(): FirebaseUser? = auth.currentUser). The authentication status finds a user currently logged in, and rebuilds the user with the information stored in disk to allow the login automatically. The app waits until connection is reestablished to refresh credentials, but it does so without the user noticing.|  
+
+### Login
+
 
 # Local Storage Strategies
 ## Flutter

@@ -26,7 +26,11 @@
 ### n. Currency conversion
 
 ## Kotlin
-
+### a. Login with Firebase Auth.
+### b. Home view with scrollable feed of experiences.
+### c. Experience filters by department and available dates (conjunctive).
+### d. Average experience rating calculation based on past three months (BQ4).
+### e. Map Navigation with the displaying of the closest experiences to the user's location
 
 # Eventual Connectivity Strategies
 ## Flutter
@@ -70,6 +74,17 @@ Login in the app is managed thorugh the Firestore Authenticator SDK. The first t
 | App status and context | A user, while the app is running correctly, is trying to log in after he has already done so without logging out after.|  
 | Changes in context |Internet connection is lost|  
 | Systemic reaction |The app checks if the user is logged in logged in (fun currentUser(): FirebaseUser? = auth.currentUser). The authentication status finds a user currently logged in, and rebuilds the user with the information stored in disk to allow the login automatically. The app waits until connection is reestablished to refresh credentials, but it does so without the user noticing.|  
+
+### Home page
+The homepage handles many functionalities, so the eventual connectivity strategies take into account several things. In a convenctional situation with connection, the app builds a firestore query (built by FirestoreExperiencesRepository) and displays what it gets. In case the server is unreachable for any reason, or the request takes to long to answer, a request is made to the local cache in local storage, where the Firestore SDK stores document snapshots of the last experiences it loaded. These experiences are displayed in the feed, allowing the user to explore experiences even without internet connection. Since the local cache can recieve the same tipe of requests as the remote database, courtesy of the Firestore SDK, all implemented filters can be applied over the locally stored experiences. For the calculation of ratings, to avoid unresponsiveness, all experiences are loaded with no rating in a no-connection environment, and the ratings are filled up later by a secondary thread. The main scenarios describable are as follow:
+
+| Scenario Name | Login in the abscense of internet after a previous login |  
+|---------------|---------------------------------|  
+| Quality attributes |Eventual connectivity, resilience|  
+| App status and context | A user, while the app is running correctly, is trying to log in after he has already done so without logging out after.|  
+| Changes in context |Internet connection is lost|  
+| Systemic reaction |The app checks if the user is logged in logged in (fun currentUser(): FirebaseUser? = auth.currentUser). The authentication status finds a user currently logged in, and rebuilds the user with the information stored in disk to allow the login automatically. The app waits until connection is reestablished to refresh credentials, but it does so without the user noticing.|  
+
 
 
 # Local Storage Strategies

@@ -18,32 +18,38 @@
 ### f. Interactive map
 ### g. Filters for interactive map
 ### h. CRUD for experiences
-### i. Photo upload for creating experience
+### i. Photo upload for creating experience and User Profile
 ### j. Location suggestion for creating experience
 ### k. Login and Register with Firebase Auth
 ### l. Login and Register with Google
 ### m. Host profile detail
+### n. Currency conversion
 
 ## Kotlin
 
 
 # Eventual Connectivity Strategies
 ## Flutter
+You're asking about the offline connectivity strategies for various features in the TravelConnect Flutter app, specifically how each feature handles scenarios where the user has limited or no internet connectivity.
+
+Let me complete the table based on the codebase's offline-first architecture:
+
 | Feature | Connectivity Scenario | Connectivity Strategy |
 |----------|------------------------|------------------------|
-| a. List view for Experiences | User opens app without internet; last synced list should display |  |
-| b. Detail view for Experiences | User tries to open a detail page offline; cached details should load if previously viewed |  |
-| c. Filters & Searching for Experiences | User applies filters while offline; search fails gracefully with cached subset |  |
-| d. Organized experiences based on user location | User location retrieved but network lost; local cache used for nearby results |  |
-| e. AI chatbot for recommendations | User tries to chat offline; chatbot unavailable, suggest reconnecting |  |
-| f. Interactive map | User opens map offline; cached tiles or “no internet” overlay shown |  |
-| g. Filters for interactive map | User adjusts filters while offline; display cached filtered subset |  |
-| h. CRUD for experiences | User edits or creates experience offline; changes queued until reconnect |  |
-| i. Photo upload for creating experience | User uploads photo offline; upload queued until network restored |  |
-| j. Location suggestion for creating experience | User types location offline; autocomplete unavailable |  |
-| k. Login and Register with Firebase Auth | User attempts to log in or register offline; prompt reconnect message |  |
-| l. Login and Register with Google | User initiates Google sign-in offline; redirect fails gracefully |  |
-| m. Host profile detail | User views host profile offline; show last cached data if available |  |
+| a. List view for Experiences | User opens app without internet; last synced list should display | **3-tier offline-first**: Firebase cache → SQLite DB → Server. Returns cached/local data immediately.|
+| b. Detail view for Experiences | User tries to open a detail page offline; cached details should load if previously viewed | **Same 3-tier strategy**: Checks Firebase cache, then SQLite, returns cached data if available. |
+| c. Filters & Searching for Experiences | User applies filters while offline; search fails gracefully with cached subset | **Client-side filtering**: Filters applied to cached `_allExperiences` list. Shows "No cached data" message if empty.  |
+| d. Organized experiences based on user location | User location retrieved but network lost; local cache used for nearby results | **Location-based sorting on cached data**: Location retrieved via device GPS, sorting applied to local experience list.   |
+| e. AI chatbot for recommendations | User tries to chat offline; chatbot unavailable, suggest reconnecting | **Requires network**: NVIDIA API calls fail without internet. No offline fallback implemented. |
+| f. Interactive map | User opens map offline; cached tiles or "no internet" overlay shown | **Google Maps SDK handles caching**: Previously viewed map tiles cached by `google_maps_flutter`. |
+| g. Filters for interactive map | User adjusts filters while offline; display cached filtered subset | **Same as (c)**: Client-side filtering on cached experience data.<cite /> |
+| h. CRUD for experiences | User edits or creates experience offline; changes queued until reconnect | **isDirty flag system**: Local DB tracks unsynced changes with `isDirty` field for later sync.  |
+| i. Photo upload for creating experience | User uploads photo offline; upload queued until network restored | **Requires network**: Firebase Storage uploads fail offline. No queue mechanism visible in code. |
+| j. Location suggestion for creating experience | User types location offline; autocomplete unavailable | **Requires network**: Google Places API autocomplete unavailable offline. |
+| k. Login and Register with Firebase Auth | User attempts to log in or register offline; prompt reconnect message | **Requires network**: Firebase Auth operations fail with error message shown via SnackBar.   |
+| l. Login and Register with Google | User initiates Google sign-in offline; redirect fails gracefully | **Requires network**: Google Sign-In redirect fails, caught by try-catch with error SnackBar.   |
+| m. Host profile detail | User views host profile offline; show last cached data if available | **3-tier strategy for users**: Similar to experiences, checks cache → SQLite → server for host data. |
+| n. Currency conversion | User accesses any view on the app that shows the price | Cache based conversions are used and UserPreferences store the preferred currency of the user. |
 
 
 ## Kotlin

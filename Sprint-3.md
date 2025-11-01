@@ -54,8 +54,6 @@ Our app is designed with an **offline-first architecture**, ensuring users can k
 | n. Currency conversion | User accesses any view on the app that shows the price | **Cache-based conversions**: We use locally stored exchange rates and user preferences for currency display. |
 | o. Eventual Connectivity Strategy | App needs to handle all offline operations and resync automatically once reconnected | **Unified background sync system**: We use a singleton `ExperienceService` to monitor connectivity, queue operations via `PendingOperationsService`, store payloads and assets safely, and trigger a full sync pipeline once the network is back. The UI reacts to network state and informs users if actions were completed or queued. |
 
-
-
 ## Kotlin
 ### Login
 
@@ -91,6 +89,47 @@ The homepage handles many functionalities, so the eventual connectivity strategi
 | App status and context | The opens the app which has an already authenticated user due to a previous login. The app is working normally. |  
 | Changes in context | Internet connection is lost|  
 | Systemic reaction | The app detects the imposibility to reach the remote server, then checks to see if there are any experiences stored, finds stored experiences in the firestore SDK cache, and loads them into the feed. All further requests, like filtering and rating calculation, are done to the cache as they would be done to the remote database. It gets the experience images from the Coil cache.|
+
+### Interactive Map
+
+When the map opens **online**, it fetches the nearest experiences, renders them, and quietly persists the results for later use. If the user is **offline but has cached data**, the map renders from local storage without blocking UI. If the user is **offline with no local data**, the map shows a single concise dialog (“No connection. Please try again when the connection is restored.”) and remains usable. While the map is visible, **movement-based updates** keep results fresh: **online**, the app auto-refreshes from the network after a fixed distance (≈250 m) and a minimum interval (≈10 s); **offline**, it recomputes nearest experiences locally without network calls. In all cases, the **my-location marker** is updated whenever a refresh or local recompute occurs.
+
+**Behavior summary**
+- **Online:** fetch nearest experiences → render → persist locally.  
+- **Offline (with local data):** render from local cache (IDs bucket (Key/Value) → Room (Relational db); else nearest-from-Room).  
+- **Offline (no local data):** show one concise dialog (“No connection. Please try again when the connection is restored.”) and keep the map usable.  
+- **Movement:** while the map is visible, if connected and the user moves beyond a fixed distance (e.g., 250 m) with a minimum interval (e.g., 10 s), refresh automatically. Offline movement recomputes nearest **locally** (no network).  
+- **User location marker:** recentered/updated on every refresh or local recompute.
+
+| Scenario Name | Open map (online) |
+|---|---|
+| **Quality attributes** | Eventual connectivity, freshness |
+| **App status & context** | Map opened with internet |
+| **Systemic reaction** | Fetch nearest → render → persist, then continue normally |
+
+| Scenario Name | Open map (offline, local data available) |
+|---|---|
+| **Quality attributes** | Availability, resilience |
+| **App status & context** | No internet; app has prior data |
+| **Systemic reaction** | Load from local cache; no blocking messages |
+
+| Scenario Name | Open map (offline, no local data) |
+|---|---|
+| **Quality attributes** | Transparency |
+| **App status & context** | No internet; first use/empty cache |
+| **Systemic reaction** | Show one concise dialog, then keep app usable |
+
+| Scenario Name | Movement-based update (online) |
+|---|---|
+| **Quality attributes** | Freshness, efficiency |
+| **App status & context** | Map visible; internet available |
+| **Systemic reaction** | If moved ≥ threshold and interval met → auto-refresh remote and update markers/location |
+
+| Scenario Name | Movement-based update (offline) |
+|---|---|
+| **Quality attributes** | Continuity |
+| **App status & context** | Map visible; no internet |
+| **Systemic reaction** | Recompute nearest **locally** and update markers/location; no remote calls |
 
 # Local Storage Strategies
 ## Flutter

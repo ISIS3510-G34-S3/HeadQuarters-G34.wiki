@@ -565,9 +565,259 @@ File operations run asynchronously to prevent UI freezing during large file oper
 | **Futures** | Single async operations | One-time async tasks |
 | **Isolate-Ready** | Drift database | Can run on background isolates |
 
-
-
 ## Kotlin
+
+### Async & Concurrency (Kotlin Coroutines) in Login and Home Feed
+
+This page documents where and how the app uses **multithreading/concurrency** via **Kotlin coroutines** in the **login flow** and the **home feed loading**. All snippets are taken from the project and can be used as reference.
+
+### Login flow
+
+#### `AuthViewModel` — launching a coroutine for sign-in
+
+```kotlin
+class AuthViewModel(
+    private val auth: FirebaseAuth = FirebaseAuth.getInstance()
+) : ViewModel() {
+
+    private val _state = MutableStateFlow<AuthUiState>(AuthUiState.Idle)
+    val state: StateFlow<AuthUiState> = _state
+
+    fun login(email: String, password: String) {
+        viewModelScope.launch {
+            _state.value = AuthUiState.Loading
+            try {
+                val result = auth.signInWithEmailAndPassword(email, password).await()
+                val user = result.user ?: throw IllegalStateException("No user")
+                _state.value = AuthUiState.Success(user)
+            } catch (t: Throwable) {
+                _state.value = AuthUiState.Error(t)
+            }
+        }
+    }
+}
+```
+
+**Explanation:**
+`viewModelScope.launch { ... }` starts a coroutine tied to the `ViewModel` lifecycle, ensuring work is cancelled automatically when the `ViewModel` is cleared. The Firebase `Task` is converted into a suspending call with `await()`, so network I/O does not block the UI thread. The result (success/error) is emitted through a `StateFlow`, which the UI observes reactively.
+
+---
+
+#### `LoginFragment` — collecting state with lifecycle-aware coroutines
+
+```kotlin
+override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+    super.onViewCreated(view, savedInstanceState)
+
+    // Observe auth state asynchronously
+    viewLifecycleOwner.lifecycleScope.launch {
+        viewModel.state.collectLatest { s ->
+            when (s) {
+                is AuthUiState.Loading -> showLoading()
+                is AuthUiState.Success -> navigateToHome()
+                is AuthUiState.Error -> showLoginErrorBanner(s.throwable)
+                AuthUiState.Idle -> Unit
+            }
+        }
+    }
+
+    binding.btnLogin.setOnClickListener {
+        viewModel.login(
+            binding.etEmail.text.toString(),
+            binding.etPassword.text.toString()
+        )
+    }
+}
+```
+
+**Explanation:**
+`lifecycleScope.launch` runs a coroutine bound to the Fragment lifecycle. `collectLatest` updates the UI whenever the `StateFlow` emits. This pattern is non-blocking and lifecycle-safe: work is cancelled when the view is destroyed, preventing leaks or outdated UI updates.
+
+---
+
+### Home feed loading
+
+#### `HomeViewModel.loadFeed` — network fetch with timeout + non-blocking background refinement
+
+```kotlin
+fun loadFeed(
+    limit: Int = 20,
+    department: String? = null,
+    startAtMs: Long? = null,
+    endAtMs: Long? = null
+) {
+    viewModelScope.launch {
+        _state.value = _state.value.copy(loading = true, error = null)
+
+        // ... resolve mode & params ...
+
+        try {
+            // 1) Fetch DTOs with a hard timeout (non-blocking)
+            val dtoList: List<ExperienceDtoMap> = withTimeoutOrNull(5_000L) {
+                when (mode) {
+                    Mode.FILTERED -> repo.getFilteredFeed(
+                        limit = limit, excludeHostEmails = exclude,
+                        department = department, startAtMs = startAtMs,
+                        endAtMs = endAtMs, onlyActive = true
+                    )
+                    Mode.RANDOM -> repo.getRandomFeed(
+                        limit = limit, excludeHostIds = exclude, onlyActive = true
+                    )
+                }
+            } ?: throw IOException("network timeout")
+
+            // 2) Publish immediately (ratings as N/A) to avoid blocking the UI
+            val uiNa = dtoList.map { it.toUiWithRating(null) }
+            _state.value = _state.value.copy(loading = false, items = uiNa, error = null)
+
+            // 3) Compute recent ratings from local cache in the background with a short timeout
+            viewModelScope.launch {
+                val threeMonthsMs = 90L * 24 * 60 * 60 * 1000
+                val sinceMs = System.currentTimeMillis() - threeMonthsMs
+                val updated: List<Experience>? = withTimeoutOrNull(2_000L) {
+                    val recents = recentAveragesFromCache(dtoList.map { it.id }, sinceMs)
+                    dtoList.map { dto -> dto.toUiWithRating(recents[dto.id]) }
+                }
+                if (updated != null && updated.isNotEmpty()) {
+                    _state.value = _state.value.copy(items = updated)
+                }
+            }
+        } catch (e: Throwable) {
+            // error path (banner + optional auto-retry)
+        }
+    }
+}
+```
+
+**Explanation:**
+The feed load runs in a coroutine (`viewModelScope.launch`). `withTimeoutOrNull(5_000L)` imposes a **hard deadline** for the network fetch, ensuring the UI never “hangs.” Immediately after fetching, the UI is updated (fast feedback). A second coroutine refines ratings from the **local cache** within **2s**—this background step is **non-blocking** and updates the list when ready.
+
+---
+
+#### Auto-retry loop — periodic background work without blocking a thread
+
+```kotlin
+private var autoRetryJob: Job? = null
+
+private fun startAutoRetry() {
+    if (autoRetryJob?.isActive == true) return
+    val params = lastLoadParams ?: return
+
+    autoRetryJob = viewModelScope.launch {
+        while (_bannerMessage.value != null) {
+            delay(15_000L) // suspends coroutine; no thread is blocked
+            runCatching {
+                val dtoList: List<ExperienceDtoMap> = withTimeoutOrNull(5_000L) {
+                    when (params.mode) {
+                        Mode.FILTERED -> repo.getFilteredFeed(/*...*/)
+                        Mode.RANDOM   -> repo.getRandomFeed(/*...*/)
+                    }
+                } ?: emptyList()
+
+                val uiNa = dtoList.map { it.toUiWithRating(null) }
+                val updated: List<Experience>? = withTimeoutOrNull(2_000L) {
+                    val threeMonthsMs = 90L * 24 * 60 * 60 * 1000
+                    val sinceMs = System.currentTimeMillis() - threeMonthsMs
+                    val recents = recentAveragesFromCache(dtoList.map { it.id }, sinceMs)
+                    dtoList.map { dto -> dto.toUiWithRating(recents[dto.id]) }
+                }
+                updated ?: uiNa
+            }.onSuccess { uiList ->
+                if (uiList.isNotEmpty()) {
+                    _state.value = _state.value.copy(loading = false, items = uiList, error = null)
+                    _bannerMessage.value = null
+                    stopAutoRetry()
+                }
+            }
+        }
+    }
+}
+```
+
+**Explanation:**
+This is a structured, coroutine-based “timer.” `delay(15_000L)` suspends the coroutine without blocking any thread. Each attempt uses the same 5s fetch timeout and 2s refinement timeout. Once data arrives, state is updated and the job cancels itself, keeping resource usage low and logic predictable.
+
+---
+
+#### Immediate retry on connectivity restoration — one-shot coroutine
+
+```kotlin
+fun triggerImmediateRetry() {
+    val params = lastLoadParams ?: return
+    viewModelScope.launch {
+        runCatching {
+            val dtoList: List<ExperienceDtoMap> = withTimeoutOrNull(5_000L) {
+                when (params.mode) {
+                    Mode.FILTERED -> repo.getFilteredFeed(/*...*/)
+                    Mode.RANDOM   -> repo.getRandomFeed(/*...*/)
+                }
+            } ?: emptyList()
+
+            val uiNa = dtoList.map { it.toUiWithRating(null) }
+            val updated: List<Experience>? = withTimeoutOrNull(2_000L) {
+                val threeMonthsMs = 90L * 24 * 60 * 60 * 1000
+                val sinceMs = System.currentTimeMillis() - threeMonthsMs
+                val recents = recentAveragesFromCache(dtoList.map { it.id }, sinceMs)
+                dtoList.map { dto -> dto.toUiWithRating(recents[dto.id]) }
+            }
+            updated ?: uiNa
+        }.onSuccess { uiList ->
+            if (uiList.isNotEmpty()) {
+                _state.value = _state.value.copy(loading = false, items = uiList, error = null)
+                _bannerMessage.value = null
+                stopAutoRetry()
+            }
+        }
+    }
+}
+```
+
+**Explanation:**
+When the OS notifies the app that the network is available, this **single coroutine** re-loads the feed immediately using the same timeouts. It updates the UI as soon as results are ready and disables any pending auto-retry loop.
+
+---
+
+#### `HomeFragment` — collecting state & banner with lifecycle coroutines
+
+```kotlin
+override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+    super.onViewCreated(view, savedInstanceState)
+
+    vm.loadFeed(limit = 20)
+
+    // Collect main UI state
+    viewLifecycleOwner.lifecycleScope.launch {
+        vm.state.collectLatest { st ->
+            binding.progress.isVisible = st.loading
+            adapter.submitList(st.items)
+
+            // If we finished loading with empty items AND no connectivity, start auto-retry
+            if (!st.loading && st.items.isEmpty() && !isDeviceOnline(requireContext())) {
+                vm.ensureAutoRetryIfEmpty()
+            }
+        }
+    }
+
+    // Collect banner message state
+    viewLifecycleOwner.lifecycleScope.launch {
+        vm.bannerMessage.collectLatest { msg ->
+            if (msg.isNullOrEmpty()) dismissBanner() else showGradientBanner(msg)
+        }
+    }
+}
+```
+
+**Explanation:**
+Two independent, lifecycle-aware coroutines `collectLatest` the `ViewModel` flows: one updates the list and progress indicator; the other shows/hides the center banner. This keeps UI updates responsive and resilient to configuration changes or navigation.
+
+---
+
+### Why coroutines here?
+
+* **Main-safety:** Network and disk operations do not block the main thread.
+* **Structured concurrency:** `viewModelScope` and `lifecycleScope` give clear ownership and automatic cancellation.
+* **Deterministic timeouts:** `withTimeoutOrNull` protects the UX from indefinite waits.
+* **Reactive UI:** `StateFlow` + `collectLatest` gives predictable, lifecycle-aware UI updates without manual thread handling.
 
 # Ethics Video
 

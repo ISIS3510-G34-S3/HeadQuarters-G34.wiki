@@ -170,13 +170,76 @@ Background sync operations:
 
 # Caching Strategies
 ## Flutter
-For flutter we use a **Cache, falling back to network** strategy.
 
+## Flutter
+
+Implemented a **three-tier offline-first caching strategy** across all data services to ensure the app works reliably offline while minimizing battery drain and network usage.
+
+### Three-Tier Data Retrieval Strategy
+
+#### Tier 1: Firebase Cache (In-Memory)
+The fastest layer, Firebase's built-in in-memory cache is checked first using `Source.cache`.
+
+When cache hits occur, the data is immediately returned and a background sync to the local database is triggered via `_syncCacheToLocalDB()`. 
+
+#### Tier 2: Local SQLite Database (Persistent Offline Storage)
+If Firebase cache misses, the app falls back to the local Drift/SQLite database for persistent offline access.
+
+When local data is found, it's returned immediately while a background server refresh is initiated via `_refreshFromServerInBackground()` to update the data without blocking the UI.
+
+#### Tier 3: Firebase Server (Network)
+Only when both cache and local database are empty does the app fetch from the Firebase server.
+
+Server data is synced to the local database via `_syncServerToLocalDB()` for future offline access.
+
+### Service Implementations
+
+#### ExperienceService
+Implements the three-tier strategy for all experience-related queries:
+- `getExperiences()` - All experiences
+- `getExperiencesByHost(String hostId)` - Host-specific experiences
+- `getExperienceById(String id)` - Single experience lookup
+
+#### HostService
+Uses the same three-tier pattern for user/host data:
+
+### Image Caching with CachedNetworkImage
+
+Images use the `cached_network_image` package for automatic disk and memory caching.
+
+#### Usage in ExperienceCard
+
+#### Usage in ExperienceDetailScreen
+**Photo Gallery:**
+
+**App Bar Header:**
+
+**Fullscreen Viewer:**
+
+#### Usage in HostScreen
+Profile photos also use `CachedNetworkImageProvider`:
+
+### Key Design Principles
+
+1. **No Periodic Polling**: The app never polls Firebase on a timer, saving battery life
+
+2. **Fire-and-Forget Background Sync**: Background refreshes don't block UI rendering 
+
+3. **Graceful Degradation**: Each tier falls through to the next if unavailable, ensuring the app always returns data when possible
+
+4. **Force Refresh Support**: The `forceRefresh` parameter bypasses cache tiers to fetch fresh data from the server [19](#0-18) 
+
+### Citations
+
+**File:** lib/services/experience_service.dart (L21-22)
 ```dart
-  Future<List<Experience>> getExperiences({bool forceRefresh = false}) async {
-    List<Experience> experiences = [];
+  Future<List<models.Experience>> getExperiences(
+      {bool forceRefresh = false}) async {
+```
 
-    // 1. Get from cache first, if not forcing a refresh.
+**File:** lib/services/experience_service.dart (L25-44)
+```dart
+    // STEP 1: Try Firebase Cache first (fastest, in-memory)
     if (!forceRefresh) {
       try {
         final cacheSnapshot = await _firestore
@@ -184,63 +247,290 @@ For flutter we use a **Cache, falling back to network** strategy.
             .get(const GetOptions(source: Source.cache));
         if (cacheSnapshot.docs.isNotEmpty) {
           experiences = cacheSnapshot.docs
-              .map((doc) => Experience.fromFirestore(doc))
+              .map((doc) => models.Experience.fromFirestore(doc))
               .toList();
+          print(
+              '✓ Loaded ${experiences.length} experiences from Firebase cache');
+
+          // Cache hit - also ensure local DB is synced in background
+          _syncCacheToLocalDB(experiences);
+          return experiences;
         }
       } catch (e) {
-        // Cache might be empty or fail, which is fine.
-        print('Could not fetch from cache: $e');
+        print('Firebase cache miss or error: $e');
       }
-    }
+```
 
-    // 2. Then, try to get from server.
-    // This will update the cache for next time.
+**File:** lib/services/experience_service.dart (L47-68)
+```dart
+    // STEP 2: Try Local SQLite Database (offline persistence)
+    try {
+      final localExperiences = await _database.getAllExperiences();
+      if (localExperiences.isNotEmpty) {
+        experiences = localExperiences
+            .map((e) => DatabaseConverters.experienceFromDrift(e))
+            .toList();
+        print('✓ Loaded ${experiences.length} experiences from local database');
+
+        // We have local data - try to refresh from server in background
+        if (!forceRefresh) {
+          _refreshFromServerInBackground();
+        }
+
+        // Return local data immediately
+        if (!forceRefresh && experiences.isNotEmpty) {
+          return experiences;
+        }
+      }
+    } catch (e) {
+      print('Local database error: $e');
+    }
+```
+
+**File:** lib/services/experience_service.dart (L70-92)
+```dart
+    // STEP 3: Try Firebase Server (requires network)
     try {
       final serverSnapshot = await _firestore.collection('experiences').get();
       if (serverSnapshot.docs.isNotEmpty) {
         experiences = serverSnapshot.docs
-            .map((doc) => Experience.fromFirestore(doc))
+            .map((doc) => models.Experience.fromFirestore(doc))
             .toList();
+        print(
+            '✓ Loaded ${experiences.length} experiences from Firebase server');
+
+        // Update local database with server data
+        await _syncServerToLocalDB(experiences);
       }
     } catch (e) {
-      print('Could not fetch from server: $e');
-      // If server fails, we will rely on the cached data (if any).
+      print('Firebase server error: $e');
+      // If we already have local data, return it even if server fails
+      if (experiences.isNotEmpty) {
+        return experiences;
+      }
     }
 
     return experiences;
   }
 ```
-and we also use the same strategy for the images in the app using **CachedNetworkImage** in the detail experience and in the experience card
 
+**File:** lib/services/experience_service.dart (L95-105)
 ```dart
-CachedNetworkImage(
-  imageUrl: experience.images.first,
-  fit: BoxFit.cover,
-  placeholder: (context, url) =>
-      Container(color: AppColors.peach.withOpacity(0.3)),
-  errorWidget: (context, url, error) => Container(
-    color: AppColors.peach.withOpacity(0.3),
-    child: const Column(
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: [
-        Icon(
-          Icons.photo_camera_outlined,
-          size: 48,
-          color: AppColors.oliveGold,
-        ),
-        SizedBox(height: 8),
-        Text(
-          'Image Unavailable',
-          style: TextStyle(
-            color: AppColors.oliveGold,
-            fontSize: 16,
-          ),
-        ),
-      ],
-    ),
-  ),
-)
+  Future<void> _syncCacheToLocalDB(List<models.Experience> experiences) async {
+    try {
+      final companions = experiences
+          .map((e) => DatabaseConverters.experienceToCompanion(e))
+          .toList();
+      await _database.upsertExperiences(companions);
+      print('✓ Synced ${experiences.length} experiences to local database');
+    } catch (e) {
+      print('Error syncing cache to local DB: $e');
+    }
+  }
 ```
+
+**File:** lib/services/experience_service.dart (L108-119)
+```dart
+  Future<void> _syncServerToLocalDB(List<models.Experience> experiences) async {
+    try {
+      final companions = experiences
+          .map((e) => DatabaseConverters.experienceToCompanion(e))
+          .toList();
+      await _database.upsertExperiences(companions);
+      print(
+          '✓ Synced ${experiences.length} experiences from server to local database');
+    } catch (e) {
+      print('Error syncing server to local DB: $e');
+    }
+  }
+```
+
+**File:** lib/services/experience_service.dart (L122-134)
+```dart
+  void _refreshFromServerInBackground() {
+    // Fire and forget - don't await, don't block
+    _firestore.collection('experiences').get().then((snapshot) {
+      if (snapshot.docs.isNotEmpty) {
+        final experiences = snapshot.docs
+            .map((doc) => models.Experience.fromFirestore(doc))
+            .toList();
+        _syncServerToLocalDB(experiences);
+      }
+    }).catchError((e) {
+      print('Background refresh failed: $e');
+    });
+  }
+```
+
+**File:** lib/services/experience_service.dart (L137-138)
+```dart
+  Future<List<models.Experience>> getExperiencesByHost(String hostId,
+      {bool forceRefresh = false}) async {
+```
+
+**File:** lib/services/experience_service.dart (L241-242)
+```dart
+  Future<models.Experience?> getExperienceById(String id) async {
+    models.Experience? experience;
+```
+
+**File:** lib/services/host_service.dart (L12-62)
+```dart
+  /// Get host/user by ID with offline-first strategy
+  Future<Host?> getHostById(String id) async {
+    Host? host;
+
+    // STEP 1: Try Firebase cache
+    try {
+      DocumentSnapshot doc = await _firestore
+          .collection('users')
+          .doc(id)
+          .get(const GetOptions(source: Source.cache));
+      if (doc.exists) {
+        host = Host.fromFirestore(doc);
+        print('✓ Got host $id from Firebase cache');
+        return host;
+      }
+    } catch (e) {
+      print('Could not get host $id from cache: $e');
+    }
+
+    // STEP 2: Try local database
+    try {
+      final localUser = await _database.getUserById(id);
+      if (localUser != null) {
+        host = DatabaseConverters.hostFromDrift(localUser);
+        print('✓ Got host $id from local database');
+        return host;
+      }
+    } catch (e) {
+      print('Could not get host $id from local DB: $e');
+    }
+
+    // STEP 3: Try Firebase server
+    try {
+      DocumentSnapshot doc = await _firestore.collection('users').doc(id).get();
+      if (doc.exists) {
+        host = Host.fromFirestore(doc);
+        print('✓ Got host $id from Firebase server');
+
+        // Update local database
+        await _database.upsertUser(
+          DatabaseConverters.hostToCompanion(host),
+        );
+
+        return host;
+      }
+    } catch (e) {
+      print('Error getting host from server: $e');
+    }
+
+    return null;
+  }
+```
+
+**File:** lib/widgets/experience_card.dart (L76-87)
+```dart
+              child: CachedNetworkImage(
+                imageUrl: experience.images.first,
+                fit: BoxFit.cover,
+                placeholder: (context, url) => Container(
+                  color: AppColors.peach.withOpacity(0.3),
+                  child: const Center(child: CircularProgressIndicator()),
+                ),
+                errorWidget: (context, url, error) => Container(
+                  color: AppColors.peach.withOpacity(0.3),
+                  child: const Icon(Icons.broken_image, color: AppColors.textSecondary),
+                ),
+              ),
+```
+
+**File:** lib/features/experience/detail_screen.dart (L184-199)
+```dart
+                  child: CachedNetworkImage(
+                    imageUrl: mediaUrl,
+                    fit: BoxFit.cover,
+                    placeholder: (context, url) => Container(
+                      color: AppColors.peach.withOpacity(0.3),
+                      child: const Center(child: CircularProgressIndicator()),
+                    ),
+                    errorWidget: (context, url, error) => Container(
+                      color: AppColors.peach.withOpacity(0.3),
+                      child: const Icon(
+                        Icons.broken_image,
+                        size: 48,
+                        color: AppColors.textSecondary,
+                      ),
+                    ),
+                  ),
+```
+
+**File:** lib/features/experience/detail_screen.dart (L787-813)
+```dart
+              CachedNetworkImage(
+                imageUrl: experience.images.first,
+                fit: BoxFit.cover,
+                placeholder: (context, url) =>
+                    Container(color: AppColors.peach.withOpacity(0.3)),
+                errorWidget: (context, url, error) => Container(
+                  color: AppColors.peach.withOpacity(0.3),
+                  child: const Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Icon(
+                        Icons.photo_camera_outlined,
+                        size: 48,
+                        color: AppColors.oliveGold,
+                      ),
+                      SizedBox(height: 8),
+                      Text(
+                        'Image Unavailable',
+                        style: TextStyle(
+                          color: AppColors.oliveGold,
+                          fontSize: 16,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              )
+```
+
+**File:** lib/features/experience/detail_screen.dart (L1187-1199)
+```dart
+              child: CachedNetworkImage(
+                imageUrl: widget.images[index],
+                fit: BoxFit.contain,
+                placeholder: (context, url) =>
+                    const Center(child: CircularProgressIndicator()),
+                errorWidget: (context, url, error) => const Center(
+                  child: Icon(
+                    Icons.broken_image,
+                    size: 64,
+                    color: Colors.white54,
+                  ),
+                ),
+              ),
+```
+
+**File:** lib/features/profile/host_screen.dart (L127-140)
+```dart
+              child: CircleAvatar(
+                radius: 40,
+                backgroundColor: AppColors.peach.withOpacity(0.3),
+                backgroundImage: host.photoURL != null && host.photoURL!.isNotEmpty
+                    ? CachedNetworkImageProvider(host.photoURL!)
+                    : null,
+                child: host.photoURL == null || host.photoURL!.isEmpty
+                    ? Text(
+                        host.name.isNotEmpty ? host.name[0].toUpperCase() : '?',
+                        style: AppTypography.displaySmall
+                            .copyWith(color: AppColors.oliveGold),
+                      )
+                    : null,
+              ),
+```
+
 
 ## Kotlin
 

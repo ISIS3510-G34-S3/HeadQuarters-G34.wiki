@@ -48,9 +48,8 @@
 | n. Availability for an experience | User checks availability offline; display “offline mode” notice or last known data |  |
 
 ## Kotlin
-| Feature | Connectivity Scenario | Connectivity Strategy |
-|----------|------------------------|------------------------|
-| a. Login | | |
+### Login
+
 
 # Local Storage Strategies
 ## Flutter

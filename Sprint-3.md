@@ -101,7 +101,7 @@ Implements a multi-layered local storage architecture for offline-first function
 
 The app uses **Drift** (a type-safe SQLite wrapper) for structured data persistence.
 
-## Database Tables
+### Database Tables
 
 **Experiences Table** - Stores cultural experience data:
 
@@ -129,7 +129,7 @@ Future<List<Experience>> getDirtyExperiences()
 Future<void> markExperienceSynced(String id)
 ``` 
 
-## Local File Storage for Media
+### Local File Storage for Media
 
 ### LocalMediaService
 
@@ -158,14 +158,14 @@ Files named: `photo_{timestamp}.jpg`
 
 UI screen for management: [14](#4-13) 
 
-## Data Conversion Layer
+### Data Conversion Layer
 
 `DatabaseConverters` transforms between Firestore, Drift, and domain models:
 
 - **Firestore → Drift**: `experienceToCompanion()` 
 - **Drift → Domain**: `experienceFromDrift()`
 
-## 3-Tier Offline-First Strategy
+### 3-Tier Offline-First Strategy
 
 Integration with service layer:
 
@@ -175,7 +175,7 @@ Integration with service layer:
 
 Background sync operations:
 
-## Storage Summary
+### Storage Summary
 
 | Type | Technology | Location | Purpose |
 |------|-----------|----------|---------|
@@ -183,10 +183,13 @@ Background sync operations:
 | Media files | File system | Pictures/Travel Connect | Photos/videos offline access |
 | Cloud backup | Firebase Storage | `gs://travelappbd-8e204` | Remote media storage |
 
-
-
-
 ## Kotlin
+
+### Login
+The Firebase Auth SDK persists the last authenticated session in the app's local storage. It uses a key:value system written on an xml file.
+
+### Home Feed
+The experiences are stored by the Firestore SDK in local memory using an SQLite based system.
 
 # Caching Strategies
 

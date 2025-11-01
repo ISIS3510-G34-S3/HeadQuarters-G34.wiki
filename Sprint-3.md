@@ -78,14 +78,19 @@ Login in the app is managed thorugh the Firestore Authenticator SDK. The first t
 ### Home page
 The homepage handles many functionalities, so the eventual connectivity strategies take into account several things. In a convenctional situation with connection, the app builds a firestore query (built by FirestoreExperiencesRepository) and displays what it gets. In case the server is unreachable for any reason, or the request takes to long to answer, a request is made to the local cache in local storage, where the Firestore SDK stores document snapshots of the last experiences it loaded. These experiences are displayed in the feed, allowing the user to explore experiences even without internet connection. Since the local cache can recieve the same tipe of requests as the remote database, courtesy of the Firestore SDK, all implemented filters can be applied over the locally stored experiences. For the calculation of ratings, to avoid unresponsiveness, all experiences are loaded with no rating in a no-connection environment, and the ratings are filled up later by a secondary thread. The main scenarios describable are as follow:
 
-| Scenario Name | Login in the abscense of internet after a previous login |  
+| Scenario Name | Feed loading for the first time with critical connection failure |  
 |---------------|---------------------------------|  
-| Quality attributes |Eventual connectivity, resilience|  
-| App status and context | A user, while the app is running correctly, is trying to log in after he has already done so without logging out after.|  
-| Changes in context |Internet connection is lost|  
-| Systemic reaction |The app checks if the user is logged in logged in (fun currentUser(): FirebaseUser? = auth.currentUser). The authentication status finds a user currently logged in, and rebuilds the user with the information stored in disk to allow the login automatically. The app waits until connection is reestablished to refresh credentials, but it does so without the user noticing.|  
+| Quality attributes |Eventual connectivity, resilience, availability|  
+| App status and context | The user is logging into the app, which is working normally without previously stored data. The user logs in succesfully. |  
+| Changes in context | Internet connection is lost just after the user logs in, but before experiences manage to be loaded.|  
+| Systemic reaction | The app detects the imposibility to reach the remote server, then checks to see if there are any experiences stored, and when it finds there are not, displays a message telling the user that experiences cannot be loaded at the moment due to errors in connection, and encourages him to try again later. The app is also checking every 15 seconds if connection can be stablished, and if it can, loads the experiences automatically.|  
 
-
+| Scenario Name | Feed loading with no connection and stored data |  
+|---------------|---------------------------------|  
+| Quality attributes |Eventual connectivity, resilience, availability|  
+| App status and context | The opens the app which has an already authenticated user due to a previous login. The app is working normally. |  
+| Changes in context | Internet connection is lost|  
+| Systemic reaction | The app detects the imposibility to reach the remote server, then checks to see if there are any experiences stored, finds stored experiences in the firestore SDK cache, and loads them into the feed. All further requests, like filtering and rating calculation, are done to the cache as they would be done to the remote database. It gets the experience images from the Coil cache.|
 
 # Local Storage Strategies
 ## Flutter

@@ -23,7 +23,6 @@
 ### k. Login and Register with Firebase Auth
 ### l. Login and Register with Google
 ### m. Host profile detail
-### n. Availability for an experience
 
 ## Kotlin
 
@@ -45,7 +44,7 @@
 | k. Login and Register with Firebase Auth | User attempts to log in or register offline; prompt reconnect message |  |
 | l. Login and Register with Google | User initiates Google sign-in offline; redirect fails gracefully |  |
 | m. Host profile detail | User views host profile offline; show last cached data if available |  |
-| n. Availability for an experience | User checks availability offline; display “offline mode” notice or last known data |  |
+
 
 ## Kotlin
 ### Login

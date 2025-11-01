@@ -230,6 +230,8 @@ The Firebase Auth SDK persists the last authenticated session in the app's local
 ### Home Feed
 The experiences are stored by the Firestore SDK in local memory using an SQLite based system.
 
+### Interactive Map and BQ16
+
 # Caching Strategies
 
 ## Flutter

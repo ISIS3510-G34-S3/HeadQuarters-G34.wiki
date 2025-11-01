@@ -77,6 +77,97 @@ Login in the app is managed thorugh the Firestore Authenticator SDK. The first t
 # Local Storage Strategies
 ## Flutter
 
+Implements a multi-layered local storage architecture for offline-first functionality.
+
+### SQLite Database (Drift ORM)
+
+The app uses **Drift** (a type-safe SQLite wrapper) for structured data persistence.
+
+## Database Tables
+
+**Experiences Table** - Stores cultural experience data:
+
+**Users Table** - Stores user/host profiles: 
+
+### Key Features
+
+- **Location**: `<AppDocumentsDirectory>/travel_connect.sqlite`
+- **Sync tracking**: `isDirty` flag marks unsynced changes, `lastSyncedAt` tracks sync time  
+- **JSON storage**: Complex fields (categories, languages, images) stored as JSON strings
+
+### CRUD Operations
+
+```dart
+// Query all experiences
+Future<List<Experience>> getAllExperiences()
+
+// Batch upsert for sync
+Future<void> upsertExperiences(List<ExperiencesCompanion> experienceList)
+
+// Get unsynced records
+Future<List<Experience>> getDirtyExperiences()
+
+// Mark as synced
+Future<void> markExperienceSynced(String id)
+``` 
+
+## Local File Storage for Media
+
+### LocalMediaService
+
+Manages photo/video storage on device file system.
+
+**Platform-specific paths:**
+- **Android**: `/storage/emulated/0/Pictures/Travel Connect/`
+- **iOS**: `<AppDocuments>/Travel Connect/`
+- **Other**: `<AppDocuments>/Travel Connect/` (fallback) 
+
+### Photo Upload Flow
+
+Two-step process ensures offline access:
+
+1. **Save locally first** - Copy to device storage
+2. **Upload to Firebase** - Cloud backup (requires network)
+
+Files named: `photo_{timestamp}.jpg`
+
+### Media Management Features
+
+- View all media: `getAllLocalMedia()` [12](#4-11) 
+- Filter by type: `getLocalImages()`, `getLocalVideos()`
+- Storage tracking: `getMediaDirectorySize()`<cite />
+- Bulk operations: `clearAllLocalMedia()`<cite />
+
+UI screen for management: [14](#4-13) 
+
+## Data Conversion Layer
+
+`DatabaseConverters` transforms between Firestore, Drift, and domain models:
+
+- **Firestore → Drift**: `experienceToCompanion()` 
+- **Drift → Domain**: `experienceFromDrift()`
+
+## 3-Tier Offline-First Strategy
+
+Integration with service layer:
+
+1. **Firebase Cache** (in-memory, fastest)  
+2. **SQLite Database** (persistent, offline) 
+3. **Firebase Server** (network, authoritative) 
+
+Background sync operations:
+
+## Storage Summary
+
+| Type | Technology | Location | Purpose |
+|------|-----------|----------|---------|
+| Structured data | SQLite (Drift) | App documents | Experiences, users, sync queue |
+| Media files | File system | Pictures/Travel Connect | Photos/videos offline access |
+| Cloud backup | Firebase Storage | `gs://travelappbd-8e204` | Remote media storage |
+
+
+
+
 ## Kotlin
 
 # Caching Strategies
@@ -157,6 +248,172 @@ CachedNetworkImage(
 
 # Multi-Threading Strategies
 ## Flutter
+Uses Flutter's asynchronous programming model with several concurrency patterns for responsive performance.
+
+## Async/Await Pattern
+
+All database and network operations use Dart's `async`/`await` for non-blocking execution.
+
+### Database Operations
+
+**Drift database operations are async and isolate-safe:** 
+
+```dart
+// All queries return Futures
+Future<List<Experience>> getAllExperiences()
+Future<Experience?> getExperienceById(String id)
+Future<void> upsertExperiences(List<ExperiencesCompanion> experienceList)
+``` 
+
+### Network Operations
+
+**Firebase operations are inherently async:** 
+
+```dart
+final cacheSnapshot = await _firestore
+    .collection('experiences')
+    .get(const GetOptions(source: Source.cache));
+``` 
+
+## Fire-and-Forget Background Operations
+
+The app uses **unawaited background sync** to avoid blocking the UI thread.
+
+### Background Sync Methods
+
+**Cache to Local DB sync (non-blocking):** 
+
+```dart
+void _syncCacheToLocalDB(List<models.Experience> experiences) {
+  // Fire and forget - don't await
+  _database.upsertExperiences(companions);
+}
+```
+
+**Background server refresh:** 
+
+```dart
+void _refreshFromServerInBackground() {
+  // Runs without blocking UI
+  _firestore.collection('experiences').get().then((snapshot) {
+    _syncServerToLocalDB(experiences);
+  });
+}
+```
+
+These methods are called without `await`, allowing the UI to remain responsive while data syncs in the background.
+
+## Stream-Based Reactive Updates
+
+**Real-time data streams for live updates:** 
+
+```dart
+Stream<List<models.Experience>> watchMyExperiences() {
+  return _firestore
+      .collection('experiences')
+      .where('hostId', isEqualTo: _auth.currentUser?.uid)
+      .snapshots()
+      .map((snapshot) => snapshot.docs
+          .map((doc) => models.Experience.fromFirestore(doc))
+          .toList());
+}
+```
+
+Used in UI with `StreamBuilder` for automatic updates: 
+
+```dart
+FutureBuilder<Host?>(
+  future: _hostService.getCurrentUserHost(),
+  builder: (context, snapshot) {
+    if (snapshot.connectionState == ConnectionState.waiting) {
+      return const Center(child: CircularProgressIndicator());
+    }
+    // ...
+  }
+)
+```
+
+## Connectivity Monitoring with Streams
+
+**Continuous network state monitoring:** 
+
+```dart
+_connectivitySubscription = _connectivity.onConnectivityChanged.listen(
+  (List<ConnectivityResult> results) {
+    bool wasOnline = _isOnline;
+    _isOnline = !results.contains(ConnectivityResult.none);
+    
+    if (!wasOnline && _isOnline) {
+      fetchExperiences(forceRefresh: true);
+    }
+  }
+);
+```
+
+The subscription runs on a separate stream, automatically triggering UI updates via `notifyListeners()`. 
+
+## Location Services Background Processing
+
+**GPS location retrieval runs asynchronously:** 
+
+```dart
+Future<void> _initializeLocation() async {
+  try {
+    bool serviceEnabled = await _location.serviceEnabled();
+    if (!serviceEnabled) {
+      serviceEnabled = await _location.requestService();
+    }
+    
+    PermissionStatus permissionGranted = await _location.hasPermission();
+    if (permissionGranted == PermissionStatus.denied) {
+      permissionGranted = await _location.requestPermission();
+    }
+    
+    if (permissionGranted == PermissionStatus.granted) {
+      _currentLocation = await _location.getLocation();
+    }
+  } catch (e) {
+    debugPrint('Error initializing location: $e');
+  }
+}
+```
+
+Location operations don't block the main thread, allowing UI to render while permissions are requested. 
+
+## File I/O Operations
+
+**Photo storage operations are async:** 
+
+```dart
+Future<void> _saveAndUploadMedia(XFile mediaFile, {required bool isVideo}) async {
+  // Platform-specific directory resolution
+  Directory? picturesDir;
+  if (Platform.isAndroid) {
+    final externalDirs = await getExternalStorageDirectories(
+        type: StorageDirectory.pictures);
+    // ...
+  }
+  
+  // Async file copy
+  final File localFile = await File(mediaFile.path).copy(localPath);
+  
+  // Async Firebase upload
+  final uploadTask = await ref.putFile(localFile, SettableMetadata(...));
+}
+```
+
+File operations run asynchronously to prevent UI freezing during large file operations. 
+## Threading Model Summary
+
+| Pattern | Implementation | Purpose |
+|---------|---------------|---------|
+| **Async/Await** | All DB/network calls | Non-blocking I/O operations |
+| **Fire-and-Forget** | Background sync methods | UI-responsive data updates |
+| **Streams** | Firebase snapshots, connectivity | Real-time reactive updates |
+| **Futures** | Single async operations | One-time async tasks |
+| **Isolate-Ready** | Drift database | Can run on background isolates |
+
+
 
 ## Kotlin
 

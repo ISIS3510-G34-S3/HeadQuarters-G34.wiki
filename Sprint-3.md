@@ -503,4 +503,4 @@ File operations run asynchronously to prevent UI freezing during large file oper
 
 # Ethics Video
 
-[Link to the video](https://www.canva.com/design/DAG3aBGo5GY/f1P7Z4eFZo9nHyoiJlQdUQ/edit?utm_content=DAG3aBGo5GY&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton)
+[Link to the video](https://youtu.be/Ks6ZsJTZecc)

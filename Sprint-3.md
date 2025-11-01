@@ -374,6 +374,18 @@ CircleAvatar(
 
 ## Kotlin
 
+### Image caching with Coil
+
+Coil's standard image caching system is used to store the image responses to http requests. The standard flow of Coil is triggered by the following code in the ExperienceAdapter file:
+
+holder.photo.load(item.imageUrl.ifBlank { null }) {
+    crossfade(true)
+    placeholder(R.drawable.ic_image_placeholder)
+    error(R.drawable.ic_image_placeholder)
+}
+
+Aside from the image itself, Coil caches the complete URL, as well as query parametters, transformations, and more. This allows the app to query images to coil and obtain the image file even without internet connection.
+
 # Multi-Threading Strategies
 ## Flutter
 Uses Flutter's asynchronous programming model with several concurrency patterns for responsive performance.

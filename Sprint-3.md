@@ -171,8 +171,6 @@ Background sync operations:
 # Caching Strategies
 ## Flutter
 
-## Flutter
-
 Implemented a **three-tier offline-first caching strategy** across all data services to ensure the app works reliably offline while minimizing battery drain and network usage.
 
 ### Three-Tier Data Retrieval Strategy
@@ -210,11 +208,12 @@ Images use the `cached_network_image` package for automatic disk and memory cach
 #### Usage in ExperienceCard
 
 #### Usage in ExperienceDetailScreen
-**Photo Gallery:**
 
-**App Bar Header:**
+Photo Gallery: `detail_screen.dart:184-199`
 
-**Fullscreen Viewer:**
+App Bar Header: `detail_screen.dart:787-813`
+
+Fullscreen Viewer: `detail_screen.dart:1187-1199`
 
 #### Usage in HostScreen
 Profile photos also use `CachedNetworkImageProvider`:

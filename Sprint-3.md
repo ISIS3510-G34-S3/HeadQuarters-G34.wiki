@@ -819,6 +819,11 @@ Two independent, lifecycle-aware coroutines `collectLatest` the `ViewModel` flow
 * **Deterministic timeouts:** `withTimeoutOrNull` protects the UX from indefinite waits.
 * **Reactive UI:** `StateFlow` + `collectLatest` gives predictable, lifecycle-aware UI updates without manual thread handling.
 
+### Interactive Map
+
+The map feature uses Kotlin coroutines to keep all heavy work off the UI thread while rendering stays smooth. Remote “nearest experiences” are fetched on background threads (`withContext(Dispatchers.IO)`), and after results are shown, persistence to Room + MMKV and DataStore anchor updates run in parallel via a secondary `launch(Dispatchers.IO)` so the UI isn’t blocked. Location updates arrive through a `LocationCallback` on the main looper, but refresh decisions are throttled by simple guards (distance ≥ threshold, min interval elapsed) and any recomputation or I/O runs on `Dispatchers.IO`. UI updates (marker rendering, snackbars, dialogs) remain on the main thread. State flows from the ViewModel are collected with `lifecycleScope.collectLatest`, so if a new result arrives the previous UI update is canceled safely. Overall, structured concurrency (scoped to the fragment lifecycle) plus clear thread boundaries (UI on Main, I/O on IO) prevent jank and race conditions while supporting online/ offline refresh and background persistence.
+
+
 # Ethics Video
 
 [Link to the video](https://youtu.be/Ks6ZsJTZecc)

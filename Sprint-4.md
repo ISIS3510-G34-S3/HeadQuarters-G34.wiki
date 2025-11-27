@@ -10,7 +10,7 @@
 
 | Code | Business Question | Type | Rationale | By Whom? | Implemented in |
 |------|-------------------|------|------------|-----------|----------------|
-| Q |  |  |  | Ignacio Chaparro |  |
+| Q5 | How many travelers have booked this experience in the past week? | Type 2 |  | Ignacio Chaparro | The app as a feature |
 | Q |  |  |  | Juan Diego Osorio |  |
 | Q |  |  |  | Santiago Arenas |  |
 | Q |  |  |  | Tomás Bedoya C. |  |

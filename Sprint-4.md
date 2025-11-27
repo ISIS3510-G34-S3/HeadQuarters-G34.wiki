@@ -8,6 +8,15 @@
 
 # Business Questions
 
+| Code | Business Question | Type | Rationale | By Whom? | Implemented in |
+|------|-------------------|------|------------|-----------|----------------|
+| Q |  |  |  | Ignacio Chaparro |  |
+| Q |  |  |  | Juan Diego Osorio |  |
+| Q |  |  |  | Santiago Arenas |  |
+| Q |  |  |  | Tomás Bedoya C. |  |
+| Q |  |  |  | Andrés Felipe Gómez García |  |
+
+
 # Functionalities
 
 ## Flutter

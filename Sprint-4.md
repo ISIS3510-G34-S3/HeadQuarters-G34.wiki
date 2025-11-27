@@ -10,7 +10,7 @@
 
 | Code | Business Question | Type | Rationale | By Whom? | Implemented in |
 |------|-------------------|------|------------|-----------|----------------|
-| Q5 | How many travelers have booked this experience in the past week? | Type 2 |  | Ignacio Chaparro | The app as a feature |
+| Q5 | How many travelers have booked this experience in the past week? | Type 2 | This informs the user whether an experience is popular. It helps the traveler decide when and what to book. | Ignacio Chaparro | The app as a feature |
 | Q |  |  |  | Juan Diego Osorio |  |
 | Q |  |  |  | Santiago Arenas |  |
 | Q |  |  |  | Tomás Bedoya C. |  |

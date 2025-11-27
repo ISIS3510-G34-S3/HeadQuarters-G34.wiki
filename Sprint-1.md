@@ -113,7 +113,7 @@ Julián Arango - 34 year old artesanal oenologist and agro-entrepreneur from Arm
 
 * **Why Type 2**: Ratings guide user decisions. This information is **presented directly in the app interface** to improve daily use and help travelers choose trusted hosts.
 
-**Q5. How many travelers have booked this experience in the past week, and what is the current availability?**
+**Q5. How many travelers have booked this experience in the past week?**
 
 * **Why Type 2**: This informs the user whether an experience is popular or nearly full. It helps the traveler decide **when and what to book**. Again, this is shown to the user directly.
 

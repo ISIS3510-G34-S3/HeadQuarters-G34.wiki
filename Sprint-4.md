@@ -4,6 +4,14 @@
 
 ## Flutter
 
+### Scenarios
+
+| Scenario Name | Description & Objective | Sequence of Activities (Steps) |
+| :--- | :--- | :--- |
+| **1. Discover Screen Loading & Scrolling** | **Objective:** To evaluate the initial load time of the feed and scrolling performance (FPS) with heavy image content.<br><br>This tests how the app handles fetching data from Firestore/Cache and rendering multiple `ExperienceCard` widgets with images. | 1. Launch the app (or restart it).<br>2. Navigate to the "Discover" tab.<br>3. Wait for the list of experiences to load (observe load time).<br>4. Scroll down rapidly through the list of experiences.<br>5. Pull to refresh the list to trigger a data reload. |
+| **2. Experience Creation & Media Upload** | **Objective:** To analyze memory usage and thread blocking during image selection and form submission.<br><br>This focuses on the `CreateExperienceScreen`, specifically how the app handles image processing and the transition to background uploading. | 1. Navigate to the "Create Experience" screen.<br>2. Fill in the required text fields (Title, Description, Price).<br>3. Tap "Add Photo" and select 3+ high-resolution images from the gallery.<br>4. Tap "Save" to submit the form.<br>5. Observe UI responsiveness during the save operation and navigation back. |
+| **3. Booking Creation Flow** | **Objective:** To assess the responsiveness of the booking confirmation flow and database write latency.<br><br>This tests the delay between tapping "Confirm Booking" and receiving UI feedback, ensuring the main thread isn't blocked by the network request. | 1. Select an experience from the Discover list to open details.<br>2. Tap "Book Experience" to enter the booking screen.<br>3. Select a Date, Time, and Number of Guests.<br>4. Tap "Confirm Booking".<br>5. Verify the "Booking Confirmed" message appears and the app navigates back. |
+
 ## Kotlin
 
 # Business Questions

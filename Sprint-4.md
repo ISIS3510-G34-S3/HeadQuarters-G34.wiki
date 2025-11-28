@@ -57,14 +57,23 @@ TravelConnect delivers a fully offline-capable cultural experience platform for 
 
 # Business Questions
 
-| Code | Business Question | Type | Rationale | By Whom? | Implemented in |
-|------|-------------------|------|------------|-----------|----------------|
-| Q5 | How many travelers have booked this experience in the past week? | Type 2 | This informs the user whether an experience is popular. It helps the traveler decide when and what to book. | Ignacio Chaparro | The app as a feature |
-| Q |  |  |  | Juan Diego Osorio |  |
-| Q |  |  |  | Santiago Arenas |  |
-| Q2 | What is the average time on different devices for loading and displaying 10 experiences when the user opens the interactive map? | Type 1 | It is a question regarding app telemetry directly. | Tomás Bedoya C. | Analytics Pipeline |
-| Q |  |  |  | Andrés Felipe Gómez García |  |
-
+| Code | Business Question | Type | Rationale | By Whom? | Implemented in | Sprint |
+|------|-------------------|------|------------|-----------|--------------|--------|
+| Q5 | How many travelers have booked this experience in the past week? | Type 2 | This informs the user whether an experience is popular. It helps the traveler decide when and what to book. | Ignacio Chaparro | The app as a feature | Sprint 4|
+| Q |  |  |  | Juan Diego Osorio |  | Sprint 4|
+| Q |  |  |  | Santiago Arenas |  | Sprint 4|
+| Q2 | What is the average time on different devices for loading and displaying 10 experiences when the user opens the interactive map? | Type 1 | It is a question regarding app telemetry directly. | Tomás Bedoya C. | Analytics Pipeline | Sprint 4|
+| Q17 | What are the most common “skills to learn” in the experiences of the top 5 departments with the highest number of experiences? | Type 4 | This question analyzes aggregated internal data (skills-to-learn tags and experience counts by department) to produce market-demand insights that can be monetized through third parties. Specifically, identifying which skills dominate in the departments with the largest experience supply can be packaged as anonymized market-intelligence reports for external training/education partners, helping them decide what offerings to promote or develop in those regions. Because the primary purpose is generating business value via third-party partnerships rather than directly improving the end-user experience, it fits Type 4. | Andrés Felipe Gómez García | The analytics pipeline | Sprint 4|
+|Q3|Which local hosts are available in the region a traveler plans to visit during specific dates?|Type 2|The feature is a quality of life improver for the users, allowing them to filter experiences within a specific time frame. This makes the searching of experiences much easier and convenient, which makes the app more appealing to use as a whole.|Tomás Bedoya C.| The app as a feature | Sprint 2|
+|Q7|Which app features (e.g., messaging hosts, filtering by sustainability, calendar booking) are used least often and may need redesign or removal?|Type 3|This question is about evaluating feature usage to help decide if something should be improved or removed, directly relating to feature analysis.|Andrés Felipe Gómez García| The Analytics Pipeline | Sprint 2|
+|Q9|How does the host verification feature affect the number of bookings compared to unverified hosts?|Type 3|It’s Type 3 because it measures how a specific feature (verification) influences user behavior (bookings) to inform product or design decisions for example, whether to improve, promote, or modify that feature.|Juan Diego Osorio| The Analytics Pipeline| Sprint 2|
+|Q11|Which regions in Colombia show the highest concentration of authentic experience bookings and how could this aggregated data be shared with regional tourism boards?|Type 4| This question is about using geospatial data analysis to identify key market trends and exploring strategic partnerships exclusively with national Colombian entities, such as regional tourism boards.  | Ignacio Chaparro | The Analytics Pipeline | Sprint 2|
+|Q12|Which regions in Colombia have the greatest concentrations of experience offers, what are most of these offers typically like, and how could this information be useful to public entities?|Type 4| It’s Type 4 because the value comes from analyzing and sharing aggregated data externally, rather than directly enhancing the app’s internal features, user experience, or technical performance. |Santiago Arenas| The Analytics Pipeline| Sprint 2|
+| Q4 | What is the average traveler rating for a host or activity in the last 3 months? | Type 2 | The business question turns user feedback into measurable insight, helping improve recommendation algorithms and highlight top-rated hosts or activities. | Ignacio Chaparro | The app as a feature | Sprint 3|
+| Q15 | What accessibility features does each experience offer (wheelchair access, elevator, etc.)? | Type 2 | This question enhances inclusivity and usability by allowing travelers to identify suitable experiences, improving satisfaction for users with accessibility needs. | Juan Diego Osorio | The app as a feature | Sprint 3|
+| Q6 | What languages and payment options does each host support for travelers? | Type 2 | Practical detail that matters for smooth interaction. This improves daily user experience because travelers can filter for hosts they can communicate with and pay easily. | Santiago Arenas | The app as a feature | Sprint 3 |
+| Q5 | How many travelers have booked this experience in the past week, and what is the current availability? | Type 2 | The data business question is a direct improvement of the user's experience with the app, and processes data collected by the app into useful information. | Tomás Bedoya C. | The app as a feature | Sprint 3 |
+| Q16 | What is the distribution of devices where our app is installed on? | Type 1 | The business question involves gathering data from internal sources, i.e. app telemetry across the user base devices', that allows the development team to have a better understanding of the average resources the app has to run in an average user's phone. This information can then be used directly by the development team to guide future decision making. | Andrés Felipe Gómez García | The Analytics Pipeline | Sprint 3 |
 
 # Functionalities
 

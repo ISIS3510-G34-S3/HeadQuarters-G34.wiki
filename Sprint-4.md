@@ -42,6 +42,11 @@ a. List all the features that you will deliver in this sprint (including those t
 you already had in Sprint 2, You should differentiate which functionalities
 correspond to Sprint2 , which to sprint 3 and which to sprint 4).
 
+### Features present
+|Feature|Sprint it was implemented in|
+|-------|----------------------------|
+|||
+
 b. Specify what are your BQs for this sprint (You should differentiate which
 BQs correspond to Sprint 2, which to sprint 3 and which to sprint 4).
 

@@ -94,7 +94,8 @@ f. Specify what is your caching strategy(ies)
 |Create new profile|Sprint 4|
 |Home Page (Experience exploration feed)|Sprint 2|
 |Experience map|Sprint 2|
-|Book Experience| Sprint 4|
+|Book Experience|Sprint 4|
+|Update User Info|Sprint 4|
 
 b. Specify what are your BQs for this sprint (You should differentiate which
 BQs correspond to Sprint 2, which to sprint 3 and which to sprint 4).

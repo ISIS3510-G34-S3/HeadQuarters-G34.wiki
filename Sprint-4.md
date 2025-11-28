@@ -13,7 +13,7 @@
 | Q5 | How many travelers have booked this experience in the past week? | Type 2 | This informs the user whether an experience is popular. It helps the traveler decide when and what to book. | Ignacio Chaparro | The app as a feature |
 | Q |  |  |  | Juan Diego Osorio |  |
 | Q |  |  |  | Santiago Arenas |  |
-| Q |  |  |  | Tomás Bedoya C. |  |
+| Q2 | What is the average time on different devices for loading and displaying 10 experiences when the user opens the interactive map? | Type 2 | It is a question regarding app telemetry directly. | Tomás Bedoya C. | Analytics Pipeline |
 | Q |  |  |  | Andrés Felipe Gómez García |  |
 
 

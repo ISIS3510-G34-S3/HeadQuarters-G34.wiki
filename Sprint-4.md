@@ -118,20 +118,24 @@ Three-tier caching strategy: Firebase Cache (in-memory) → Local SQLite → Fir
 ### Features present in the App
 |Feature|Sprint it was implemented on|
 |-------|----------------------------|
-|Login|Sprint 2|
-|Create new profile|Sprint 4|
-|Home Page (Experience exploration feed)|Sprint 2|
-|Experience map|Sprint 2|
+| Login | Sprint 2 and 3 |
+| Create new login |Sprint 4|
+|Home Page (Experience exploration feed)| Sprint 2 and 3 |
+|Experience map|Sprint 2 and 3|
 |Book Experience|Sprint 4|
-|Update User Info|Sprint 4|
+|Update User Profile|Sprint 4|
 
-b. Specify what are your BQs for this sprint (You should differentiate which
-BQs correspond to Sprint 2, which to sprint 3 and which to sprint 4).
+### Technical Implementation Details
 
-c. Specify what is your eventual connectivity strategy(ies).
+#### Eventual Connectivity
 
-d. Specify what is your local storage strategy(ies).
 
-e. Specify what is your multi-threading strategy(ies).
+#### Local Storage
 
-f. Specify what is your caching strategy(ies)
+
+#### Multi-threading
+
+
+#### Caching
+
+# Ethics Video

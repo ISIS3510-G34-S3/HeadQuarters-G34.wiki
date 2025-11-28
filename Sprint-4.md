@@ -86,6 +86,7 @@ TravelConnect delivers a fully offline-capable cultural experience platform for 
 | Local Media Storage | ✅ | ✅ | ✅ (compression) | ✅ | 3|
 | Messaging |  ✅ | ❌ |❌| ✅ | 4|
 | Chatbot | ✅ | ❌ |✅| ❌ | 2|
+| Bookings | ✅ | ❌ |✅| ✅ | 4|
 
 
 ### Technical Implementation Details

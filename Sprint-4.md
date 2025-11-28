@@ -38,14 +38,14 @@ f. Specify what is your caching strategy(ies)
 
 ## Kotlin
 
-a. List all the features that you will deliver in this sprint (including those that
-you already had in Sprint 2, You should differentiate which functionalities
-correspond to Sprint2 , which to sprint 3 and which to sprint 4).
-
-### Features present
-|Feature|Sprint it was implemented in|
+### Features present in the App
+|Feature|Sprint it was implemented on|
 |-------|----------------------------|
-|||
+|Login|Sprint 2|
+|Create new profile|Sprint 4|
+|Home Page (Experience exploration feed)|Sprint 2|
+|Experience map|Sprint 2|
+|Book Experience| Sprint 4|
 
 b. Specify what are your BQs for this sprint (You should differentiate which
 BQs correspond to Sprint 2, which to sprint 3 and which to sprint 4).

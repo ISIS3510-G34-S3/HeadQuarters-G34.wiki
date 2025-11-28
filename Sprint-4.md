@@ -70,20 +70,40 @@
 
 ## Flutter
 
-a. List all the features that you will deliver in this sprint (including those that
-you already had in Sprint 2, You should differentiate which functionalities
-correspond to Sprint2 , which to sprint 3 and which to sprint 4).
+## App Features and Technical Capabilities
 
-b. Specify what are your BQs for this sprint (You should differentiate which
-BQs correspond to Sprint 2, which to sprint 3 and which to sprint 4).
+| Feature | Eventual Connectivity | Local Storage | Multi-threading | Caching | Sprint |
+|---------|----------------------|---------------|-----------------|---------|---------|
+| User Authentication | ✅ | ✅ | ❌ | ✅ | 2 |
+| Experience Discovery | ✅ | ✅ | ❌ | ✅ (3-tier) | 2 |
+| Interactive Map | ✅ | ✅ | ❌ | ✅ | 2 |
+| Create Experiences | ✅ | ✅ | ✅ (image compression) | ✅ |3|
+| Detailed Experience Views | ✅ | ✅ | ❌ | ✅ |3|
+| User Profiles | ✅ | ✅ | ✅ (image compression) | ✅ |3|
+| Profile Picture Upload | ✅ | ✅ | ✅ (isolates) | ✅ |4|
+| Photo Galleries | ✅ | ✅ | ✅ (compression) | ✅ |4|
+| Offline-First Architecture | ✅ | ✅ | ✅ (background sync) | ✅ (3-tier) |3|
+| Smart Data Sync | ✅ | ✅ | ✅ (background) | ✅ |3|
+| Multi-Currency Support | ✅ | ✅ | ❌ | ✅ |3|
+| Local Media Storage | ✅ | ✅ | ✅ (compression) | ✅ | 3|
+| Messaging |  ✅ | ❌ |❌| ✅ | 4|
+| Chatbot | ✅ | ❌ |✅| ❌ | 2|
 
-c. Specify what is your eventual connectivity strategy(ies).
 
-d. Specify what is your local storage strategy(ies).
+### Technical Implementation Details
 
-e. Specify what is your multi-threading strategy(ies).
+#### Eventual Connectivity
+Implemented through a pending operations queue that syncs when connectivity is restored. The app monitors connectivity changes and automatically syncs queued operations.
 
-f. Specify what is your caching strategy(ies)
+#### Local Storage
+Uses SQLite via Drift ORM with two main tables: `Experiences` and `Users`. The database includes sync flags (`isDirty`, `lastSyncedAt`) for offline-first functionality .
+
+#### Multi-threading
+Image processing uses isolates for compression to prevent UI blocking. Profile picture service also uses multi-threaded compression.
+
+#### Caching
+Three-tier caching strategy: Firebase Cache (in-memory) → Local SQLite → Firebase Server. This ensures fast responses and offline functionality.
+
 
 ## Kotlin
 

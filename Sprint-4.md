@@ -70,8 +70,6 @@
 
 ## Flutter
 
-## App Features and Technical Capabilities
-
 | Feature | Eventual Connectivity | Local Storage | Multi-threading | Caching | Sprint |
 |---------|----------------------|---------------|-----------------|---------|---------|
 | User Authentication | ✅ | ✅ | ❌ | ✅ | 2 |

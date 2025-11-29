@@ -823,7 +823,7 @@ if (matches) {
 
 ---
 
-### 1) Persistent offline snapshot for Profile UI (DataStore)
+###### 1) Persistent offline snapshot for Profile UI (DataStore)
 
 The displayed profile fields are persisted in a Preferences **DataStore** (`profile_store`) via `ProfileStore`, so the Profile screen can render even when there is no internet connection.
 
@@ -851,7 +851,7 @@ data class ProfileLocalState(
 ) {
     val hasPendingSync: Boolean = !pendingPatch.isEmpty() || !pendingPhotoPath.isNullOrBlank()
 }
-```
+````
 
 This local snapshot is updated whenever the app refreshes from Firestore:
 
@@ -875,7 +875,7 @@ store.writeCachedProfile(
 
 ---
 
-### 2) Pending edits persist locally (survive app restarts)
+###### 2) Pending edits persist locally (survive app restarts)
 
 When the user saves while offline (or when a remote update fails), edits are stored locally as a **pending patch** in DataStore, so they are not lost if the app is closed.
 
@@ -927,7 +927,7 @@ store.mergePendingPatch(
 
 ---
 
-### 3) Offline profile picture guarantee (file-based local storage)
+###### 3) Offline profile picture guarantee (file-based local storage)
 
 To guarantee the avatar displays offline, the feature stores the profile picture as real files under **internal app storage** (`filesDir`), not cache. Two files are maintained per user:
 
@@ -976,7 +976,7 @@ store.clearPendingPhotoPath()
 
 ---
 
-### 4) UI reads from local storage first (pending → cached → placeholder)
+###### 4) UI reads from local storage first (pending → cached → placeholder)
 
 The Profile UI loads the avatar from local file paths (pending first, then cached) and only falls back to a drawable placeholder if no local file exists:
 
@@ -1001,7 +1001,7 @@ This ensures:
 
 ---
 
-### Quality scenario
+###### Quality scenario
 
 | Scenario Name          | Offline profile data + photo survive app restart                                                                                                                                                                                                                                                                                             |
 | ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

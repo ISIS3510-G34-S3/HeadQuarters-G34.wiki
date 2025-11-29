@@ -1126,7 +1126,6 @@ It also runs in an I/O thread to do the process in parallel. The dispatcher is s
 private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 ```
 
-````md
 ##### Update User Profile
 
 **Update User Profile:** Multithreading is used to keep the UI responsive while the feature performs remote operations (Firestore + Firebase Storage) and local I/O (DataStore + file reads/writes for the offline profile picture). The implementation uses **Kotlin coroutines** and **WorkManager** to ensure these tasks run off the main thread when needed.
@@ -1266,9 +1265,6 @@ private fun enqueueSync() {
 | App status and context | A user edits their profile (text and/or photo) and taps Save, possibly with unstable connectivity.                                                                                                                                                   |
 | Changes in context     | The app must handle DataStore edits, file I/O (offline photo), and Firestore/Storage operations without blocking the UI.                                                                                                                             |
 | Systemic reaction      | The ViewModel triggers coroutines (viewModelScope). Remote calls use await() (suspension), file work runs on Dispatchers.IO, and background sync runs through WorkManager (ProfileSyncWorker) on Dispatchers.IO, keeping the main thread responsive. |
-
-```
-```
 
 #### Caching
 

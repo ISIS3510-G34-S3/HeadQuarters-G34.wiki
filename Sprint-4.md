@@ -645,15 +645,16 @@ The process can be described as the following quality scenario:
 | Changes in context |Internet connection is lost while the user is filling-out the required fields|  
 | Systemic reaction |The app tries to send the booking to Firestore. It either finds that there's no connection, recieves an error from the database, or timeouts after 8 seconds. In any case, it falls back to caching the booking locally and notifying the user that the booking couldn't be sent due to a problem, but will be sent as soon as it can. The app will aim to send the booking every 30 seconds until it manages to.|  
 
+
 ##### Update User Profile
 
 **Update User Profile:** The eventual connectivity (EC) strategy covers two moments: **(1)** reading the profile when offline, and **(2)** editing/saving profile changes while offline (or when the network fails mid-save). The implementation is **local-first**: the Profile screen renders from locally persisted state, and **pending edits** are queued locally and later synchronized automatically when connectivity is restored.
 
 ---
 
-##### 1) Offline-safe reads (local-first rendering)
+###### 1) Offline-safe reads (local-first rendering)
 
-The profile UI reads from a local `DataStore`-backed state (`ProfileDataStore`). The repository exposes a `profileFlow` that maps the locally stored profile into the UI model, including whether there is pending work to sync.
+The profile UI reads from a local **Preferences DataStore** (“`profile_store`”) via `ProfileStore` (implemented in `ProfileDataStore.kt`). The repository exposes a `profileFlow` that maps the locally stored profile into the UI model, including whether there is pending work to sync.
 
 File: `app/src/main/java/com/example/kotlinview/data/profile/FirebaseProfileRepository.kt`
 
@@ -674,7 +675,7 @@ override val profileFlow: Flow<LocalProfile?> =
             hasPendingSync = st.hasPendingSync
         )
     }
-```
+````
 
 A profile is considered "pending sync" if there is either a pending patch (name/about/languages) or a pending photo:
 
@@ -701,12 +702,12 @@ pendingSync = pendingSync
 
 ---
 
-##### 2) Offline edits: optimistic local update + queued sync
+###### 2) Offline edits: optimistic local update + conditional remote write vs queued sync
 
-When a user saves edits (name/about/languages), the repository first applies an **optimistic update** locally so the UI instantly displays the new data (even offline). Then:
+When a user saves edits (name/about/languages), the repository first applies an **optimistic update** locally so the UI instantly displays the new data (even offline). Then it chooses between a direct remote write vs the pending queue:
 
-* If online and there is no pending work, it tries to update Firestore directly.
-* If offline (or if remote update fails / there is already pending work), it merges the new values into a pending patch stored in `DataStore` and enqueues a WorkManager sync that will run as soon as the device has connectivity.
+* **If online and there is no pending work:** it attempts to update Firestore directly.
+* **If offline, or there is already pending work, or the remote update fails:** it persists a **pending patch** in DataStore and enqueues a WorkManager sync that will run as soon as the device has connectivity.
 
 File: `app/src/main/java/com/example/kotlinview/data/profile/FirebaseProfileRepository.kt`
 
@@ -724,30 +725,44 @@ override suspend fun saveEdits(name: String, about: String, languages: List<Stri
 
     val st = store.readState()
     val online = com.example.kotlinview.core.NetworkUtil.isOnline(appContext)
-
-    // If there is already pending work, keep using our queue to remain consistent.
     val alreadyPending = st.hasPendingSync
 
-    // 3) Offline OR already pending OR remote failed -> persist pending patch and enqueue worker
-    store.mergePendingPatch(
-        com.example.kotlinview.data.local.datastore.PendingPatch(
-            name = name,
-            about = about,
-            languages = languages
-        )
-    )
+    // 2) Try direct remote write only when online and there is no pending work
+    val remoteOk = if (online && !alreadyPending) {
+        runCatching {
+            db.collection("users").document(email)
+                .update(mapOf(
+                    "name" to name,
+                    "about" to about,
+                    "languages" to languages
+                ))
+                .await()
+        }.isSuccess
+    } else {
+        false
+    }
 
-    enqueueSync()
+    // 3) Offline OR already pending OR remote failed -> persist pending patch and enqueue worker
+    if (!remoteOk) {
+        store.mergePendingPatch(
+            com.example.kotlinview.data.local.datastore.PendingPatch(
+                name = name,
+                about = about,
+                languages = languages
+            )
+        )
+        enqueueSync()
+    }
 }
 ```
 
-**UI behavior:** since the local cache is updated immediately, the profile shows the **new** data right away. If the device is offline, the UI indicates that changes are pending synchronization.
+**UI behavior:** since the local cache is updated immediately, the profile shows the **new** data right away. If the device is offline (or the remote update failed), the UI indicates that changes are pending synchronization.
 
 ---
 
-##### 3) Automatic retry when connectivity returns (WorkManager + network constraint)
+###### 3) Automatic retry when connectivity returns (WorkManager + network constraint)
 
-Queued work is executed using `WorkManager` with a **network connectivity constraint**, so it runs automatically when the user regains connection (even if the app was closed and reopened).
+Queued work is executed using `WorkManager` with a **network connectivity constraint**, so it runs automatically when the device regains connection (even if the app was closed and reopened).
 
 File: `app/src/main/java/com/example/kotlinview/data/profile/FirebaseProfileRepository.kt`
 
@@ -759,7 +774,6 @@ private fun enqueueSync() {
                 .setRequiredNetworkType(NetworkType.CONNECTED)
                 .build()
         )
-        .addTag("profile_sync")
         .build()
 
     WorkManager.getInstance(appContext)
@@ -793,7 +807,7 @@ This guarantees eventual delivery: pending edits are retried automatically until
 
 ---
 
-##### 4) Refresh while online (keeps pending changes consistent)
+###### 4) Refresh while online (keeps pending changes consistent)
 
 When the user opens the profile while online, the app refreshes from Firestore and updates the local cache. If the server state matches what was pending locally, the app clears the pending marker (so the UI stops showing "Pending sync").
 
@@ -812,14 +826,14 @@ if (matches) {
 
 ---
 
-##### Quality scenario
+###### Quality scenario
 
-| Scenario Name          | Loss of connection while updating profile                                                                                                                                                                                                                                                                                                                                                                                                                   |
-| ---------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Quality attributes     | Eventual connectivity, resilience                                                                                                                                                                                                                                                                                                                                                                                                                           |
-| App status and context | A logged-in user is editing profile fields (name/about/languages and/or profile photo).                                                                                                                                                                                                                                                                                                                                                                     |
-| Changes in context     | Internet connection is lost (or unstable) when the user taps Save.                                                                                                                                                                                                                                                                                                                                                                                          |
-| Systemic reaction      | The app writes the new profile values to local storage immediately (optimistic local update) so the new values are rendered instantly. The app marks the profile state as "Pending sync" and schedules a WorkManager job constrained to NetworkType.CONNECTED. When connectivity is restored, WorkManager runs ProfileSyncWorker, which calls syncPendingNow() to push pending changes to Firestore and clears pending state once synchronization succeeds. |
+| Scenario Name          | Loss of connection while updating profile                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Quality attributes     | Eventual connectivity, resilience                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| App status and context | A logged-in user is editing profile fields (name/about/languages and/or profile photo).                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| Changes in context     | Internet connection is lost (or unstable) when the user taps Save.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| Systemic reaction      | The app writes the new profile values to local storage immediately (optimistic local update) so the new values are rendered instantly. If online and there is no pending work, it attempts a direct Firestore update; otherwise it persists the changes as pending in DataStore and schedules a WorkManager job constrained to `NetworkType.CONNECTED`. When connectivity is restored, WorkManager runs `ProfileSyncWorker`, which calls `syncPendingNow()` to push pending changes to Firestore and clears pending state once synchronization succeeds. |
 
 #### Local Storage
 
@@ -831,7 +845,7 @@ if (matches) {
 
 ###### 1) Persistent offline snapshot for Profile UI (DataStore)
 
-The displayed profile fields are persisted in a Preferences **DataStore** (`profile_store`) via `ProfileStore`, so the Profile screen can render even when there is no internet connection.
+The displayed profile fields are persisted in a Preferences **DataStore** (`profile_store`) via `ProfileStore` (implemented in `ProfileDataStore.kt`), so the Profile screen can render even when there is no internet connection.
 
 File: `app/src/main/java/com/example/kotlinview/data/local/datastore/ProfileDataStore.kt`
 
@@ -859,7 +873,7 @@ data class ProfileLocalState(
 }
 ````
 
-This local snapshot is updated whenever the app refreshes from Firestore:
+This local snapshot is updated whenever the app refreshes from Firestore (it merges remote state with any local pending edits, then writes the result to the cache):
 
 File: `app/src/main/java/com/example/kotlinview/data/profile/FirebaseProfileRepository.kt`
 
@@ -883,7 +897,7 @@ store.writeCachedProfile(
 
 ###### 2) Pending edits persist locally (survive app restarts)
 
-When the user saves while offline (or when a remote update fails), edits are stored locally as a **pending patch** in DataStore, so they are not lost if the app is closed.
+When the user saves while offline (or when a remote update fails / there is already pending work), edits are stored locally as a **pending patch** in DataStore, so they are not lost if the app is closed.
 
 File: `app/src/main/java/com/example/kotlinview/data/local/datastore/ProfileDataStore.kt`
 
@@ -909,11 +923,12 @@ suspend fun mergePendingPatch(newPatch: PendingPatch) {
 }
 ```
 
-The repository also performs an **optimistic local update** (so UI updates immediately), then queues pending sync if needed:
+The repository also performs an **optimistic local update** (so the UI updates immediately), then persists a pending patch if sync must be deferred:
 
 File: `app/src/main/java/com/example/kotlinview/data/profile/FirebaseProfileRepository.kt`
 
 ```kotlin
+// Optimistic local update (always)
 store.updateCachedFields(
     docIdEmail = email,
     name = name,
@@ -956,7 +971,7 @@ private fun pendingPhotoFile(email: String): File {
 }
 ```
 
-When the user picks a new photo, the selected URI is copied into `pending.jpg` and the pending path is persisted in DataStore:
+When the user picks a new photo, the selected URI is copied into `pending.jpg` and the pending path is persisted in DataStore so it survives restarts:
 
 File: `app/src/main/java/com/example/kotlinview/data/profile/FirebaseProfileRepository.kt`
 
@@ -968,7 +983,7 @@ copyUriToFile(appContext, contentUri, pendingFile)
 store.setPendingPhotoPath(pendingFile.absolutePath)
 ```
 
-When sync succeeds, the feature promotes `pending.jpg` to `cached.jpg` and persists the cached path:
+When sync succeeds, the feature promotes `pending.jpg` to `cached.jpg` and persists the cached path. It also clears the pending photo marker.
 
 File: `app/src/main/java/com/example/kotlinview/data/profile/FirebaseProfileRepository.kt`
 
@@ -1009,12 +1024,12 @@ This ensures:
 
 ###### Quality scenario
 
-| Scenario Name          | Offline profile data + photo survive app restart                                                                                                                                                                                                                                                                                             |
-| ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Quality attributes     | Local storage, resilience, offline usability                                                                                                                                                                                                                                                                                                 |
-| App status and context | A user previously opened Profile with connectivity, then later edits Profile while offline (including changing the photo).                                                                                                                                                                                                                   |
-| Changes in context     | The user closes and reopens the app while still offline.                                                                                                                                                                                                                                                                                     |
-| Systemic reaction      | The Profile UI renders from ProfileStore (DataStore) using the cached snapshot. The avatar loads from pendingPhotoPath (if an offline photo was selected) or photoCachePath (last synced picture) stored under filesDir. The “pending sync” state persists because pending patch/photo metadata is stored in DataStore until sync completes. |
+| Scenario Name          | Offline profile data + photo survive app restart                                                                                                                                                                                                                                                                                                                 |
+| ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Quality attributes     | Local storage, resilience, offline usability                                                                                                                                                                                                                                                                                                                     |
+| App status and context | A user previously opened Profile with connectivity, then later edits Profile while offline (including changing the photo).                                                                                                                                                                                                                                       |
+| Changes in context     | The user closes and reopens the app while still offline.                                                                                                                                                                                                                                                                                                         |
+| Systemic reaction      | The Profile UI renders from `ProfileStore` (Preferences DataStore) using the cached snapshot. The avatar loads from `pendingPhotoPath` (if an offline photo was selected) or `photoCachePath` (last synced picture) stored under `filesDir`. The “pending sync” state persists because pending patch/photo metadata is stored in DataStore until sync completes. |
 
 #### Multi-threading
 
@@ -1160,7 +1175,7 @@ viewModelScope.launch {
 }
 ````
 
-When the user saves edits or selects a new photo, the ViewModel launches coroutines and delegates the heavy work to the repository:
+When the user saves edits or selects a new photo, the ViewModel launches coroutines and delegates the work to the repository:
 
 ```kotlin
 viewModelScope.launch {
@@ -1242,7 +1257,7 @@ override suspend fun doWork(): Result = withContext(Dispatchers.IO) {
 }
 ```
 
-The repository enqueues the worker as unique work (so it doesn’t spawn parallel duplicates) and requires connectivity:
+The repository enqueues the worker as **unique work** (so it doesn’t spawn parallel duplicates) and requires connectivity:
 
 File: `app/src/main/java/com/example/kotlinview/data/profile/FirebaseProfileRepository.kt`
 
@@ -1265,12 +1280,13 @@ private fun enqueueSync() {
 
 ###### Quality scenario
 
-| Scenario Name          | Profile updates do not freeze the UI                                                                                                                                                                                                                 |
-| ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Quality attributes     | Responsiveness, multithreading, resilience                                                                                                                                                                                                           |
-| App status and context | A user edits their profile (text and/or photo) and taps Save, possibly with unstable connectivity.                                                                                                                                                   |
-| Changes in context     | The app must handle DataStore edits, file I/O (offline photo), and Firestore/Storage operations without blocking the UI.                                                                                                                             |
-| Systemic reaction      | The ViewModel triggers coroutines (viewModelScope). Remote calls use await() (suspension), file work runs on Dispatchers.IO, and background sync runs through WorkManager (ProfileSyncWorker) on Dispatchers.IO, keeping the main thread responsive. |
+| Scenario Name          | Profile updates do not freeze the UI                                                                                                                                                                                                                           |
+| ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Quality attributes     | Responsiveness, multithreading, resilience                                                                                                                                                                                                                     |
+| App status and context | A user edits their profile (text and/or photo) and taps Save, possibly with unstable connectivity.                                                                                                                                                             |
+| Changes in context     | The app must handle DataStore edits, file I/O (offline photo), and Firestore/Storage operations without blocking the UI.                                                                                                                                       |
+| Systemic reaction      | The ViewModel triggers coroutines (`viewModelScope`). Remote calls use `await()` (suspension), file work runs on `Dispatchers.IO`, and background sync runs through WorkManager (`ProfileSyncWorker`) on `Dispatchers.IO`, keeping the main thread responsive. |
+ 
 
 #### Caching
 

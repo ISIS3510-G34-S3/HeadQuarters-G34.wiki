@@ -514,6 +514,12 @@ Three-tier caching strategy: Firebase Cache (in-memory) → Local SQLite → Fir
 
 ## Kotlin
 
+### Scenarios
+
+| Scenario Name | Description & Objective | Sequence of Activities (Steps) |
+| :--- | :--- | :--- |
+| **1. Go from Home view to another view** | **Objective:** To evaluate how much memory the change of view uses and holds, and see if it can be reduced. | 1. The user is in a loaded Home View 2. The user navigates to the Create Experience view. |
+
 ### Features present in the App
 |Feature|Sprint it was implemented on|
 |-------|----------------------------|

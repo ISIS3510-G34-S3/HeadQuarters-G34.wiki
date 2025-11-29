@@ -215,8 +215,9 @@ Widget _buildImageSection() {
   );
 }
 ```
-<img width="2858" height="1388" alt="image" src="https://github.com/user-attachments/assets/3f44990e-2a71-4a0e-924f-30dbbdcaa6e4" />
+<img width="1307" height="892" alt="image" src="https://github.com/user-attachments/assets/3f44990e-2a71-4a0e-924f-30dbbdcaa6e4" />
 
+<img width="1307" height="892" alt="image" src="https://github.com/user-attachments/assets/836a64ca-e483-411e-ba21-2582b591a24e" />
 
 
 
@@ -528,81 +529,6 @@ Three-tier caching strategy: Firebase Cache (in-memory) → Local SQLite → Fir
 #### Multi-threading
 
 **Book Experience:**
-
-```dart
-viewModelScope.launch(Dispatchers.IO) {
-            _state.value = BookExperienceUiState(
-                saving = true,
-                errorMessage = null,
-                success = false
-            )
-
-            val result = repo.createBooking(
-                experienceId = experienceId,
-                travelerEmail = userEmail,
-                startAtMs = startAtMs,
-                endAtMs = endAtMs,
-                peopleCount = peopleCount,
-                amountCOP = totalAmount
-            )
-
-            _state.value = when (result) {
-                is BookingResult.Success ->
-                    BookExperienceUiState(saving = false, success = true)
-
-                is BookingResult.Failure -> {
-                    when (result.reason) {
-                        BookingError.OVER_GROUP_SIZE ->
-                            BookExperienceUiState(
-                                saving = false,
-                                errorMessage = "The selected number of travelers exceeds the maximum group size for this experience.",
-                                success = false
-                            )
-
-                        BookingError.DATES_NOT_AVAILABLE ->
-                            BookExperienceUiState(
-                                saving = false,
-                                errorMessage = "Those dates are not available. Please choose another date range.",
-                                success = false
-                            )
-
-                        BookingError.NO_TRAVELER_ID ->
-                            BookExperienceUiState(
-                                saving = false,
-                                errorMessage = "You must be logged in to book this experience.",
-                                success = false
-                            )
-
-                        BookingError.NETWORK -> {
-                            // Guardamos la booking en caché local para reintentar luego
-                            val pending = PendingBooking(
-                                experienceId = experienceId,
-                                travelerEmail = userEmail,
-                                startAtMs = startAtMs,
-                                endAtMs = endAtMs,
-                                peopleCount = peopleCount,
-                                amountCOP = totalAmount
-                            )
-                            BookingRetryManager.enqueuePending(pending)
-
-                            BookExperienceUiState(
-                                saving = false,
-                                errorMessage = "We couldn't reach the server. Your booking was saved and will be sent automatically when the connection is restored.",
-                                success = false
-                            )
-                        }
-
-                        BookingError.UNKNOWN ->
-                            BookExperienceUiState(
-                                saving = false,
-                                errorMessage = "We couldn't create the booking. Please try again.",
-                                success = false
-                            )
-                    }
-                }
-            }
-        }
-```
 
 #### Caching
 

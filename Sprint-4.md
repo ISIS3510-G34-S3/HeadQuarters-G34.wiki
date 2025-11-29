@@ -26,7 +26,7 @@ TravelConnect delivers a fully offline-capable cultural experience platform for 
 
 ### **2. Experience Creation & Media Upload**
 
-When creating an expirience with several photos, all the photos are uploades sequentially. In `experience_service.dart`:
+Currently, the application handles multiple image uploads in a strictly sequential manner. As seen in the `_uploadLocalImages` method within `experience_service.dart`, the code iterates through the list of image paths using a standard for loop. Crucially, the await keyword inside the loop forces the application to pause and wait for each individual image to completely finish uploading and retrieving its download URL before it even begins processing the next one. This creates a "waterfall" effect where the total wait time is the sum of all individual upload times. For a user uploading 5 photos, if each takes 2 seconds, they are forced to wait 10 seconds, which degrades the user experience.
 
 ```dart
 Future<List<String>> _uploadLocalImages(List<String> localPaths) async {
@@ -63,6 +63,7 @@ Future<List<String>> _uploadLocalImages(List<String> localPaths) async {
     return downloadUrls;
   }
 ```
+To resolve this bottleneck, we will implement Parallel Execution using `Future.wait`. Instead of awaiting each upload operation sequentially inside a loop, we can transform the list of file paths into a list of "Futures"—independent asynchronous tasks that start executing immediately. We then use the `Future.wait()` method to monitor all these tasks simultaneously.
 
 - **i. GPU rendering analysis**
 

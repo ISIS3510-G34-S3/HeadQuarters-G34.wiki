@@ -132,7 +132,7 @@ To resolve this bottleneck, we will implement Parallel Execution using `Future.w
 | Smart Data Sync | ✅ | ✅ | ✅ (background) | ✅ |3|
 | Multi-Currency Support | ✅ | ✅ | ❌ | ✅ |3|
 | Local Media Storage | ✅ | ✅ | ✅ (compression) | ✅ | 3|
-| Messaging |  ✅ | ❌ | ✅ (Future (async) and Stream) | ✅ | 4|
+| Messaging |  ✅ | ✅ (created table Messages)| ✅ (Future (async) and Stream) | ✅ | 4|
 | Chatbot | ✅ | ❌ |✅| ❌ | 2|
 | Bookings | ✅ | ❌ |✅| ✅ | 4|
 

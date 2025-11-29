@@ -10,7 +10,7 @@ i
 | :--- | :--- | :--- |
 | **1. Discover Screen Loading & Scrolling** | **Objective:** To evaluate the initial load time of the feed and scrolling performance (FPS) with heavy image content.<br><br>This tests how the app handles fetching data from Firestore/Cache and rendering multiple `ExperienceCard` widgets with images. | 1. Launch the app (or restart it).<br>2. Navigate to the "Discover" tab.<br>3. Wait for the list of experiences to load (observe load time).<br>4. Scroll down rapidly through the list of experiences.<br>5. Pull to refresh the list to trigger a data reload. |
 | **2. Experience Creation & Media Upload** | **Objective:** To analyze memory usage and thread blocking during image selection and form submission.<br><br>This focuses on the `CreateExperienceScreen`, specifically how the app handles image processing and the transition to background uploading. | 1. Navigate to the "Create Experience" screen.<br>2. Fill in the required text fields (Title, Description, Price).<br>3. Tap "Add Photo" and select 3+ high-resolution images from the gallery.<br>4. Tap "Save" to submit the form.<br>5. Observe UI responsiveness during the save operation and navigation back. |
-| **3. Booking Creation Flow** | **Objective:** To assess the responsiveness of the booking confirmation flow and database write latency.<br><br>This tests the delay between tapping "Confirm Booking" and receiving UI feedback, ensuring the main thread isn't blocked by the network request. | 1. Select an experience from the Discover list to open details.<br>2. Tap "Book Experience" to enter the booking screen.<br>3. Select a Date, Time, and Number of Guests.<br>4. Tap "Confirm Booking".<br>5. Verify the "Booking Confirmed" message appears and the app navigates back. |
+| **3. Search Input Efficiency** | **Objective:** To significantly reduce the CPU workload and UI thread saturation during user interactions with the search bar. By implementing a debounce mechanism, we aim to decouple the rapid keystroke events from the expensive filtering and rebuilding logic. This will ensure that the application only processes the search query once the user has paused typing, thereby smoothing out animations, reducing battery consumption, and eliminating frame drops (jank) during the input phase." |
 
 ### Perfomance Evaluation
 
@@ -77,16 +77,65 @@ The CPU Flame Chart provides a detailed breakdown of the call stack depth and ex
 
 This timeline visualizes the performance of the UI (Dart) and Raster (GPU) threads for each frame rendered. The vertical bars represent the time taken to build and draw a single frame; bars crossing the horizontal threshold indicate frames that took longer than 16ms to render, resulting in visible "jank" or stuttering. In the context of creating an experience, the significant spikes observed align with the user tapping "Save". These dropped frames are a direct consequence of the main thread being overwhelmed. The primary causes are the sequential photo upload process, which keeps the application busy managing one network request after another, and the overhead associated with compressing high-resolution images. When these heavy operations compete for resources on the main thread, the UI cannot update smoothly, leading to a frozen or unresponsive interface.
 
-### **3. Booking Creation Flow**
+### **3. Search Input Efficiency**
+Code Location: lib/features/explore/discover_screen.dart
+```dart
+Widget _buildSearchSection() {
+    return Container(
+      color: AppColors.white,
+      padding: const EdgeInsets.all(16),
+      child: Column(
+        children: [
+          // Search field
+          TextFormField(
+            controller: _searchController,
+            decoration: InputDecoration(
+              hintText: 'Search experiences...',
+              prefixIcon: const Icon(Icons.search),
+              suffixIcon: _viewModel.searchQuery.isNotEmpty
+                  ? IconButton(
+                      icon: const Icon(Icons.clear),
+                      onPressed: () {
+                        _searchController.clear();
+                        _viewModel.clearSearch();
+                      },
+                    )
+                  : null,
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(12),
+                borderSide: const BorderSide(color: AppColors.divider),
+              ),
+              enabledBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(12),
+                borderSide: const BorderSide(color: AppColors.divider),
+              ),
+              focusedBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(12),
+                borderSide:
+                    const BorderSide(color: AppColors.forestGreen, width: 2),
+              ),
+            ),
+            onChanged: (value) => _viewModel.updateSearchQuery(value),
+          ),
+```
+Currently, our search implementation listens to the onChanged callback of the TextFormField. This triggers the _viewModel.updateSearchQuery(value) method immediately upon every single keystroke. When a user types a word, the application instantly attempts to filter the entire list of experiences and calls notifyListeners(). This forces the DiscoverScreen widget tree to perform a full rebuild for every character entered, regardless of how fast the user is typing.
 
-- **i. GPU rendering analysis**
+To optimize this we will implement a Timer within the _DiscoverScreenState. This timer will act as a delay mechanism (debounce) inside the onChanged callback of the search field. Instead of immediately executing the search logic on every keystroke, we will reset the timer each time a character is typed. The expensive search filter and UI update will only be triggered if the timer completes its countdown (e.g., 500ms) without interruption, effectively grouping multiple keystrokes into a single processing event.
 
-- **ii. Overdrawing**
 
-- **iii. Memory management**
+- **i. CPU Usage & Call Stack**
 
-- **iv. Threading**
+<img width="1364" height="566" alt="image" src="https://github.com/user-attachments/assets/da8bb237-237d-4be6-8617-87d8ebcc4c8a" />
 
+Looking at our first CPU Flame Chart, we can clearly observe the performance impact of this implementation. The graph shows a 'wall of blue'—a dense, unbroken block of CPU activity—spanning the entire 1.2 seconds of the typing session.
+What stands out are the repetitive 'mountain' shapes appearing at intervals (e.g., at 432ms and 576ms). Each of these spikes represents a complete _drawFrame cycle: rebuilding widgets, calculating layout, and painting pixels. Because there is no debounce logic, the main thread is completely saturated. It never gets a chance to idle, as it is forced to process a new search filter and UI rebuild for every single letter we typed. This saturation explains why the typing animation can feel jittery on lower-end devices; the CPU is simply too busy processing unnecessary updates.
+
+- **ii. Frame Rendering & Jank**
+
+<img width="1361" height="592" alt="image" src="https://github.com/user-attachments/assets/e4606241-3ecb-4b55-b5dc-2a61c9d462bd" />
+
+Our second graph, the Timeline Events view, confirms the findings from the flame chart but highlights the impact on frame rendering. In the top 'Flutter frames' bar, we see numerous red bars. These indicate 'Jank' or slow frames that took longer than 16ms to render (dropping below 60 FPS).
+Specifically, looking at the event track for 1.ui (the UI thread), we see a chaotic pattern of Animator::BeginFrame and BUILD events packed tightly together. The LAYOUT (root) and BUILD blocks are being triggered repeatedly in rapid succession. Instead of a smooth, rhythmic heartbeat of frames, we see a frantic attempt by the engine to keep up with the input. This confirms that our current code is doing approximately 6 to 8 times the necessary work for a single search query, wasting battery and processing power.
 ### Micro-Optimization Impementations
 
 ### **1. Discover Screen Loading & Scrolling**
@@ -139,8 +188,63 @@ The optimized version of `_uploadLocalImages` fundamentally changes the executio
 
 The code also introduces a naming convention `(photo_${timestamp}_$index.$extension)` to prevent filename collisions that could occur when multiple files are processed at the exact same millisecond.
 
-### **3. Booking Creation Flow**
+### **3. Search Input Efficiency**
+```dart
+// ... inside _DiscoverScreenState ...
+Timer? _debounce;
+...
+// ... inside _buildSearchSection ...
+TextFormField(
+            controller: _searchController,
+            decoration: InputDecoration(
+              hintText: 'Search experiences...',
+              prefixIcon: const Icon(Icons.search),
+              suffixIcon: _viewModel.searchQuery.isNotEmpty
+                  ? IconButton(
+                      icon: const Icon(Icons.clear),
+                      onPressed: () {
+                        _searchController.clear();
+                        _viewModel.clearSearch();
+                      },
+                    )
+                  : null,
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(12),
+                borderSide: const BorderSide(color: AppColors.divider),
+              ),
+              enabledBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(12),
+                borderSide: const BorderSide(color: AppColors.divider),
+              ),
+              focusedBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(12),
+                borderSide:
+                    const BorderSide(color: AppColors.forestGreen, width: 2),
+              ),
+            ),
+            onChanged: (value) {
+              if (_debounce?.isActive ?? false) _debounce!.cancel();
+              _debounce = Timer(const Duration(milliseconds: 500), () {
+                _viewModel.updateSearchQuery(value);
+              });
+            },
+          ),
+```
+We have introduced a Timer mechanism to the onChanged callback. Now, instead of immediately triggering the search logic, every keystroke cancels any pending timer and starts a new 500ms countdown. The resource-intensive _viewModel.updateSearchQuery(value) method is only executed once the user stops typing for half a second. This effectively batches the entire rapid typing sequence into a single processing event
 
+- **i. CPU Usage & Call Stack**
+
+<img width="1365" height="597" alt="image" src="https://github.com/user-attachments/assets/b5c4bf21-38ed-434f-97a0-0c303fdd19be" />
+
+Comparing this new CPU Flame Chart to our previous baseline, the difference is dramatic. The 'wall of blue'—that solid block of continuous CPU activity—is completely gone.
+Instead, we see large, empty gaps on the timeline. These gaps represent the CPU idling efficiently while the user is typing, waiting for the debounce timer. There is no dense forest of _drawFrame calls during the typing phase. We only see significant activity (the blue blocks) appearing after the typing has ceased, when the timer fires. This proves that we have successfully offloaded the CPU, reducing the workload by approximately 80-90% during the interaction.
+
+- **ii. Frame Rendering & Jank**
+
+<img width="1365" height="605" alt="image" src="https://github.com/user-attachments/assets/0998842d-2234-4f88-a120-5a6fe85361f9" />
+
+The second graph, the Timeline Events view, confirms the smoother frame rendering. In the top 'Flutter frames' bar, the red 'Jank' bars have largely disappeared during the interaction period.
+Looking at the 1.ui track, instead of the chaotic, overlapping BUILD events we saw before, we now see a clean, singular event sequence. The Animator::BeginFrame, BUILD, and PAINT cycle occurs only once at the end of the interaction (around the 12.3-second mark in the timeline). The GPU rasterizer thread (1.raster) also shows a corresponding single workload rather than a frantic series of draws. This clean timeline indicates that the app is maintaining a stable 60 FPS (or higher), providing a much smoother and more responsive user experience.
 
 ## Kotlin
 

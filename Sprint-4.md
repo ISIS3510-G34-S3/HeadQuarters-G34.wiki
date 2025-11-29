@@ -527,7 +527,28 @@ Three-tier caching strategy: Firebase Cache (in-memory) → Local SQLite → Fir
 
 #### Eventual Connectivity
 
-**Book Experience:**
+**Book Experience:** The EC strategy handles cases in which connectivity is unavailable when trying to confirm a filled-out booking. A connection error, a server failure or a timeout are detected in the confirmBooking() function in app/src/main/java/com/example/kotlinview/ui/booking/BookExperienceViewModel.kt; the exceptions are handled by the same coroutine that tries to send the data to Firestore (see Multi-threading for details).
+
+If an exception is found, it is translated to a network error in the fallbacks of the createBooking() function in app/src/main/java/com/example/kotlinview/data/experiences/FirestoreExperiencesRepository.kt
+
+'''dart
+override suspend fun createBooking(
+       
+//contents of the function...
+
+            }
+        } catch (e: FirebaseNetworkException) {
+            BookingResult.Failure(BookingError.NETWORK)
+        } catch (e: IOException) {
+            BookingResult.Failure(BookingError.NETWORK)
+        } catch (e: TimeoutCancellationException) {
+            // 🔌 Si Firestore se queda colgado por no tener red, entramos aquí
+            BookingResult.Failure(BookingError.NETWORK)
+        } catch (e: Exception) {
+            BookingResult.Failure(BookingError.UNKNOWN)
+        }
+    }
+'''
 
 
 #### Local Storage

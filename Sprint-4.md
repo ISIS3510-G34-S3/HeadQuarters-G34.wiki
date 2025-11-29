@@ -15,13 +15,212 @@ TravelConnect delivers a fully offline-capable cultural experience platform for 
 
 ### **1. Discover Screen Loading & Scrolling**
 
-- **i. GPU rendering analysis**
+- **i. CPU rendering analysis**
+![Untitled](https://github.com/user-attachments/assets/2816ccd4-b95e-4046-91bd-674179f5fd79)
 
-- **ii. Overdrawing**
+Key Observations:
+
+Frame Rendering Dominance: The majority of CPU time is spent in the rendering pipeline (drawFrame, PlatformDispatcher_drawFrame, WidgetsBinding.drawFrame)
+
+Deep Call Stacks: The chart shows very deep call hierarchies going through:
+
+BuildOwner.buildScope
+BuildScope._flushDirtyElements
+Element.rebuild
+StatefulElement.performRebuild
+ComponentElement.performRebuild
+Painting Overhead: Significant time spent in RenderObject._paintWithContext, PaintingContext.repaintCompositedChild, and related painting operations
+
+Microtask Loop Activity: The right side shows _startMicrotaskLoop and _beginFrame repeatedly, suggesting continuous rebuilds
 
 - **iii. Memory management**
 
-- **iv. Threading**
+![Untitled](https://github.com/user-attachments/assets/e6efbcce-22b6-4ac2-908e-0a4e6d8891a9)
+The memory profile shows:
+
+High Baseline Memory: ~128 MB total allocation
+Memory Spikes: Three notable pink triangular spikes indicating garbage collection events
+Steady Blue Allocations: Continuous small allocations (blue dots) throughout the timeline
+Top Memory Consumers:
+Experience class: 30 instances, 2.8 KB
+GeneratedColumn: 25 instances, 2.0 KB
+GeoPoint: 31 instances, 1.0 KB
+CachedNetworkImage: 6 instances, 0.8 KB
+The console shows: "Building experience list with 15 items"
+
+Based on the memory classes and typical Flutter patterns, here are likely culprits:
+```dart
+// PROBLEMATIC CODE - in discover_screen.dart
+class DiscoverScreen extends StatefulWidget {
+  @override
+  _DiscoverScreenState createState() => _DiscoverScreenState();
+}
+
+class _DiscoverScreenState extends State<DiscoverScreen> {
+  @override
+  Widget build(BuildContext context) {
+    return StreamBuilder<List<Experience>>(
+      stream: experienceStream, // Rebuilds on every emission
+      builder: (context, snapshot) {
+        if (!snapshot.hasData) return CircularProgressIndicator();
+        
+        // This rebuilds ALL 15 Experience widgets every time
+        return ListView.builder(
+          itemCount: snapshot.data!.length,
+          itemBuilder: (context, index) {
+            return ExperienceCard(
+              experience: snapshot.data![index],
+              // No key! Flutter can't track which widgets changed
+            );
+          },
+        );
+      },
+    );
+  }
+}
+```
+
+```dart
+// PROBLEMATIC CODE - in experience_card.dart
+class ExperienceCard extends StatelessWidget {
+  final Experience experience;
+  
+  @override
+  Widget build(BuildContext context) {
+    return Card(
+      child: Column(
+        children: [
+          // Loading images repeatedly without proper caching
+          CachedNetworkImage(
+            imageUrl: experience.imageUrl,
+            // Missing: cacheKey, memCacheWidth, memCacheHeight
+            // Each rebuild fetches/decodes the image again
+            fit: BoxFit.cover,
+          ),
+          // More widgets...
+        ],
+      ),
+    );
+  }
+}
+```
+
+After Optimization:
+The Discover screen was suffering from excessive CPU usage and memory consumption due to continuous widget rebuilds, unoptimized image loading, and multiple active Firestore streams. Key optimizations include: **(1)** wrapping each `ExperienceCard` in a `RepaintBoundary` to isolate repaints and prevent cascade rendering, **(2)** adding memory constraints to `CachedNetworkImage` with `memCacheWidth: 600, memCacheHeight: 400` to reduce the 128MB memory baseline, **(3)** replacing `StreamBuilder` with a `StatefulWidget` that fetches booking counts once using `.first` instead of maintaining 15+ continuous Firestore subscriptions (eliminating the microtask loop activity), **(4)** optimizing `ListView.builder` with `addAutomaticKeepAlives: true, cacheExtent: 500.0` to keep rendered items alive and reduce rebuild frequency, **(5)** pre-calculating distances once per experience instead of redundantly during sort comparisons (O(n²) → O(n)), **(6)** debouncing connectivity changes with a 500ms timer to prevent rapid rebuilds, **(7)** adding `==` operator and `hashCode` to the `Experience` model to enable proper change detection, and **(8)** caching the lowercase search query to avoid repeated string operations. These changes target the deep `Element.rebuild` cycles and `RenderObject._paintWithContext` spans visible in the flame chart, expected to reduce CPU usage by 40-60%, memory by 20-30%, and achieve smooth 60fps scrolling.
+
+```dart
+class ExperienceCard extends StatelessWidget {
+  const ExperienceCard({
+    super.key,
+    required this.experience,
+    required this.onTap,
+  });
+
+  final Experience experience;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return RepaintBoundary(
+      child: Card(
+        elevation: 2,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(12),
+        ),
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: BorderRadius.circular(12),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              _buildImageSection(),
+              Padding(
+                padding: const EdgeInsets.all(16),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    _buildTitleSection(),
+                    const SizedBox(height: 8),
+                    _buildLocationSection(),
+                    const SizedBox(height: 12),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      crossAxisAlignment: CrossAxisAlignment.end,
+                      children: [
+                        CurrencyPrice(
+                          priceInCOP: experience.priceCOP,
+                          style: AppTypography.titleMedium.copyWith(
+                            color: AppColors.forestGreen,
+                          ),
+                          compact: true,
+                        ),
+                        _BookingCountBadge(experienceId: experience.id),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+```
+
+```dart
+Widget _buildImageSection() {
+  return Container(
+    height: 180,
+    width: double.infinity,
+    decoration: const BoxDecoration(
+      borderRadius: BorderRadius.vertical(top: Radius.circular(12)),
+    ),
+    child: experience.images.isNotEmpty
+        ? ClipRRect(
+            borderRadius: const BorderRadius.vertical(top: Radius.circular(12)),
+            child: CachedNetworkImage(
+              imageUrl: experience.images.first,
+              fit: BoxFit.cover,
+              height: 180,
+              width: double.infinity,
+              memCacheWidth: 600,
+              memCacheHeight: 400,
+              maxWidthDiskCache: 600,
+              maxHeightDiskCache: 400,
+              placeholder: (context, url) => Container(
+                color: AppColors.peach.withOpacity(0.3),
+                child: const Center(
+                  child: CircularProgressIndicator(),
+                ),
+              ),
+              errorWidget: (context, url, error) => Container(
+                color: AppColors.peach.withOpacity(0.3),
+                child: const Center(
+                  child: Icon(Icons.error),
+                ),
+              ),
+            ),
+          )
+        : Container(
+            decoration: BoxDecoration(
+              color: AppColors.peach.withOpacity(0.3),
+              borderRadius: const BorderRadius.vertical(top: Radius.circular(12)),
+            ),
+            child: const Center(
+              child: Icon(Icons.photo_camera_outlined, size: 32),
+            ),
+          ),
+  );
+}
+```
+<img width="2858" height="1388" alt="image" src="https://github.com/user-attachments/assets/3f44990e-2a71-4a0e-924f-30dbbdcaa6e4" />
+
+
+
+
+
 
 ### **2. Experience Creation & Media Upload**
 
@@ -320,97 +519,13 @@ Three-tier caching strategy: Firebase Cache (in-memory) → Local SQLite → Fir
 
 #### Eventual Connectivity
 
-**Book Experience:** It prevents failure in the case connection is lost or unavailable at the time a user tries to confirm a booking for an experience. For this purpose 
-
-| Scenario Name | Loss of connection while booking an experience|  
-|---------------|---------------------------------|  
-| Quality attributes |Eventual connectivity, resilience|  
-| App status and context | A user, while the app is running correctly, is booking an experience.|  
-| Changes in context |Internet connection is lost|  
-| Systemic reaction | | 
+**Book Experience:**
 
 
 #### Local Storage
 
 
 #### Multi-threading
-
-**Book Experience:** All Firestore affairs are handled with a coroutine that uses an IO dispatcher. This uses threads designed to handle tasks that involve waiting for external resources, and can therefore handle related tasks concurrently without blocking the main thread.
-
-The following corroutine, located in app/src/main/java/com/example/kotlinview/ui/booking/BookExperienceViewModel.kt, handles the sending of a booking to the firestore database and waits for the reported result of the opperation:
-
-viewModelScope.launch(Dispatchers.IO) {
-            _state.value = BookExperienceUiState(
-                saving = true,
-                errorMessage = null,
-                success = false
-            )
-
-            val result = repo.createBooking(
-                experienceId = experienceId,
-                travelerEmail = userEmail,
-                startAtMs = startAtMs,
-                endAtMs = endAtMs,
-                peopleCount = peopleCount,
-                amountCOP = totalAmount
-            )
-
-            _state.value = when (result) {
-                is BookingResult.Success ->
-                    BookExperienceUiState(saving = false, success = true)
-
-                is BookingResult.Failure -> {
-                    when (result.reason) {
-                        BookingError.OVER_GROUP_SIZE ->
-                            BookExperienceUiState(
-                                saving = false,
-                                errorMessage = "The selected number of travelers exceeds the maximum group size for this experience.",
-                                success = false
-                            )
-
-                        BookingError.DATES_NOT_AVAILABLE ->
-                            BookExperienceUiState(
-                                saving = false,
-                                errorMessage = "Those dates are not available. Please choose another date range.",
-                                success = false
-                            )
-
-                        BookingError.NO_TRAVELER_ID ->
-                            BookExperienceUiState(
-                                saving = false,
-                                errorMessage = "You must be logged in to book this experience.",
-                                success = false
-                            )
-
-                        BookingError.NETWORK -> {
-                            // Guardamos la booking en caché local para reintentar luego
-                            val pending = PendingBooking(
-                                experienceId = experienceId,
-                                travelerEmail = userEmail,
-                                startAtMs = startAtMs,
-                                endAtMs = endAtMs,
-                                peopleCount = peopleCount,
-                                amountCOP = totalAmount
-                            )
-                            BookingRetryManager.enqueuePending(pending)
-
-                            BookExperienceUiState(
-                                saving = false,
-                                errorMessage = "We couldn't reach the server. Your booking was saved and will be sent automatically when the connection is restored.",
-                                success = false
-                            )
-                        }
-
-                        BookingError.UNKNOWN ->
-                            BookExperienceUiState(
-                                saving = false,
-                                errorMessage = "We couldn't create the booking. Please try again.",
-                                success = false
-                            )
-                    }
-                }
-            }
-        }
 
 **Book Experience:**
 

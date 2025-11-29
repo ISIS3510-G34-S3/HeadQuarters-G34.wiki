@@ -26,6 +26,44 @@ TravelConnect delivers a fully offline-capable cultural experience platform for 
 
 ### **2. Experience Creation & Media Upload**
 
+When creating an expirience with several photos, all the photos are uploades sequentially. In `experience_service.dart`:
+
+```dart
+Future<List<String>> _uploadLocalImages(List<String> localPaths) async {
+    // ...rest of the code
+
+    for (final localPath in localPaths) {
+      try {
+        final file = File(localPath);
+        if (!await file.exists()) {
+          print('⚠️ Local image not found: $localPath');
+          continue;
+        }
+
+        final String uid = user.uid;
+        final String timestamp = DateTime.now().millisecondsSinceEpoch.toString();
+        final String extension = localPath.split('.').last;
+        final String fileName = 'photo_$timestamp.$extension';
+
+        final bytes = await file.readAsBytes();
+        final ref = storage.ref().child('experiences/$uid/$fileName');
+        final uploadTask = await ref.putData(
+          bytes,
+          SettableMetadata(contentType: 'image/jpeg'),
+        );
+        final String downloadUrl = await uploadTask.ref.getDownloadURL();
+        downloadUrls.add(downloadUrl);
+        print('✓ Uploaded: $fileName');
+      } catch (e) {
+        print('❌ Failed to upload image $localPath: $e');
+        // Continue with next image
+      }
+    }
+
+    return downloadUrls;
+  }
+```
+
 - **i. GPU rendering analysis**
 
 - **ii. Overdrawing**

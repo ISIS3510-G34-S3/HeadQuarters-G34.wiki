@@ -1,7 +1,6 @@
 # Value Proposition
 TravelConnect delivers a fully offline-capable cultural experience platform for Colombia that combines enterprise-grade reliability with AI-powered discovery, enabling users to seamlessly discover, share, and book local cultural experiences regardless of connectivity constraints. 
 # Micro Optimization Strategies
-i
 ## Flutter
 
 ### Scenarios

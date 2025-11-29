@@ -65,14 +65,17 @@ Future<List<String>> _uploadLocalImages(List<String> localPaths) async {
 ```
 To resolve this bottleneck, we will implement Parallel Execution using `Future.wait`. Instead of awaiting each upload operation sequentially inside a loop, we can transform the list of file paths into a list of "Futures"—independent asynchronous tasks that start executing immediately. We then use the `Future.wait()` method to monitor all these tasks simultaneously.
 
-- **i. GPU rendering analysis**
+- **i. CPU Usage & Call Stack**
 
 <img width="1307" height="892" alt="image" src="https://github.com/user-attachments/assets/01dbd666-592f-4e3b-818b-667ddbdf0045" />
 
-- **ii. Overdrawing**
+The CPU Flame Chart provides a detailed breakdown of the call stack depth and execution duration on the main thread. The width of each bar corresponds to the time a specific function takes to execute. This chart is critical for diagnosing why the frames are being dropped. The wide, dominant bars in the chart likely correspond to the image compression algorithms and the logic handling the sequential uploads. Even if network requests are asynchronous, the orchestration of a sequential loop (waiting for one to finish before starting the next) and the processing of large image data can introduce significant CPU overhead. This confirms that the bottleneck is not just network latency, but the inefficient, serial execution of resource-intensive tasks which prevents the CPU from yielding back to the UI loop frequently enough.
+
+- **ii. Frame Rendering & Jank**
 
 <img width="1919" height="918" alt="image" src="https://github.com/user-attachments/assets/03eafb4e-eb73-4b83-b96b-9fe6f10a2dcf" />
 
+This timeline visualizes the performance of the UI (Dart) and Raster (GPU) threads for each frame rendered. The vertical bars represent the time taken to build and draw a single frame; bars crossing the horizontal threshold indicate frames that took longer than 16ms to render, resulting in visible "jank" or stuttering. In the context of creating an experience, the significant spikes observed align with the user tapping "Save". These dropped frames are a direct consequence of the main thread being overwhelmed. The primary causes are the sequential photo upload process, which keeps the application busy managing one network request after another, and the overhead associated with compressing high-resolution images. When these heavy operations compete for resources on the main thread, the UI cannot update smoothly, leading to a frozen or unresponsive interface.
 
 - **iii. Memory management**
 

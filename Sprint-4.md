@@ -67,7 +67,12 @@ To resolve this bottleneck, we will implement Parallel Execution using `Future.w
 
 - **i. GPU rendering analysis**
 
+<img width="1307" height="892" alt="image" src="https://github.com/user-attachments/assets/01dbd666-592f-4e3b-818b-667ddbdf0045" />
+
 - **ii. Overdrawing**
+
+<img width="1919" height="918" alt="image" src="https://github.com/user-attachments/assets/03eafb4e-eb73-4b83-b96b-9fe6f10a2dcf" />
+
 
 - **iii. Memory management**
 

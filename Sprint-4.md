@@ -93,7 +93,7 @@ TravelConnect delivers a fully offline-capable cultural experience platform for 
 | Smart Data Sync | ✅ | ✅ | ✅ (background) | ✅ |3|
 | Multi-Currency Support | ✅ | ✅ | ❌ | ✅ |3|
 | Local Media Storage | ✅ | ✅ | ✅ (compression) | ✅ | 3|
-| Messaging |  ✅ | ❌ |❌| ✅ | 4|
+| Messaging |  ✅ | ❌ | ✅ (Future (async) and Stream) | ✅ | 4|
 | Chatbot | ✅ | ❌ |✅| ❌ | 2|
 | Bookings | ✅ | ❌ |✅| ✅ | 4|
 

@@ -1126,13 +1126,14 @@ It also runs in an I/O thread to do the process in parallel. The dispatcher is s
 private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 ```
 
+````md
 ##### Update User Profile
 
 **Update User Profile:** Multithreading is used to keep the UI responsive while the feature performs remote operations (Firestore + Firebase Storage) and local I/O (DataStore + file reads/writes for the offline profile picture). The implementation uses **Kotlin coroutines** and **WorkManager** to ensure these tasks run off the main thread when needed.
 
 ---
 
-##### 1) ViewModel uses coroutines to avoid blocking the UI thread
+###### 1) ViewModel uses coroutines to avoid blocking the UI thread
 
 The Profile screen uses coroutines launched from `viewModelScope` to (a) continuously collect the locally cached profile and (b) trigger refresh/save operations without blocking UI rendering.
 
@@ -1152,7 +1153,7 @@ viewModelScope.launch {
         )
     }
 }
-```
+````
 
 When the user saves edits or selects a new photo, the ViewModel launches coroutines and delegates the heavy work to the repository:
 
@@ -1168,7 +1169,7 @@ viewModelScope.launch {
 
 ---
 
-##### 2) Firestore/Storage calls are non-blocking via `await()` (suspension, not UI blocking)
+###### 2) Firestore/Storage calls are non-blocking via `await()` (suspension, not UI blocking)
 
 Remote operations use Firebase Tasks bridged into coroutines with `await()`. This suspends the coroutine while Firebase executes the network work on its own threads, preventing UI freezes.
 
@@ -1189,7 +1190,7 @@ val downloadUrl = ref.downloadUrl.await().toString()
 
 ---
 
-##### 3) Explicit I/O dispatcher is used for file operations (download + file copy)
+###### 3) Explicit I/O dispatcher is used for file operations (download + file copy)
 
 The feature performs local file I/O to guarantee the profile picture works offline. These operations are explicitly executed on `Dispatchers.IO` using `withContext`.
 
@@ -1217,7 +1218,7 @@ This prevents potentially slow reads/writes from blocking the main thread.
 
 ---
 
-##### 4) Background synchronization is executed via WorkManager + `CoroutineWorker` (off the UI lifecycle)
+###### 4) Background synchronization is executed via WorkManager + `CoroutineWorker` (off the UI lifecycle)
 
 When changes are pending (offline edits or pending photo), the app schedules a WorkManager job. The worker runs in the background, independent of the Profile screen lifecycle, and explicitly switches to `Dispatchers.IO`.
 
@@ -1257,7 +1258,7 @@ private fun enqueueSync() {
 
 ---
 
-##### Quality scenario
+###### Quality scenario
 
 | Scenario Name          | Profile updates do not freeze the UI                                                                                                                                                                                                                 |
 | ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -1265,6 +1266,9 @@ private fun enqueueSync() {
 | App status and context | A user edits their profile (text and/or photo) and taps Save, possibly with unstable connectivity.                                                                                                                                                   |
 | Changes in context     | The app must handle DataStore edits, file I/O (offline photo), and Firestore/Storage operations without blocking the UI.                                                                                                                             |
 | Systemic reaction      | The ViewModel triggers coroutines (viewModelScope). Remote calls use await() (suspension), file work runs on Dispatchers.IO, and background sync runs through WorkManager (ProfileSyncWorker) on Dispatchers.IO, keeping the main thread responsive. |
+
+```
+```
 
 #### Caching
 

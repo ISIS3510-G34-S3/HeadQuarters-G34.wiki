@@ -535,7 +535,7 @@ Three-tier caching strategy: Firebase Cache (in-memory) → Local SQLite → Fir
 
 #### Multi-threading
 
-**Book Experience:**Multithreading is used to handle dialogue with the remote firestore database. It is used with a coroutine executed with an IO dispatcher, to use I/O threads designed to do tasks that involve waiting for external resources concurrently, without blocking the main thread. 
+**Book Experience:** Multithreading is used to handle dialogue with the remote firestore database. It is used with a coroutine executed with an IO dispatcher, to use I/O threads designed to do tasks that involve waiting for external resources concurrently, without blocking the main thread. 
 The following coroutine, launched in app/src/main/java/com/example/kotlinview/ui/booking/BookExperienceViewModel.kt, sends a new booking to the firestore database and waits for validation or an error report:
 
 ```dart

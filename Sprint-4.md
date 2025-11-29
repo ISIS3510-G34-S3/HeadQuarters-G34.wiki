@@ -518,11 +518,17 @@ Three-tier caching strategy: Firebase Cache (in-memory) → Local SQLite → Fir
 |Feature|Sprint it was implemented on|
 |-------|----------------------------|
 | Login | Sprint 2 and 3 |
-| Create new login |Sprint 4|
+| Create new account |Sprint 4|
 |Home Page (Experience exploration feed)| Sprint 2 and 3 |
 |Interactive Map that Shows Nearest Experiences|Sprint 2 and 3|
 |Book Experience|Sprint 4|
 |Update User Profile Information|Sprint 4|
+
+### Implementation of New Views
+|View|Implemendet by|
+|-------|----------------------------|
+| Book Experience | Tomás Bedoya C. |
+| Create new account |Sprint 4|
 
 ### Technical Implementation Details
 

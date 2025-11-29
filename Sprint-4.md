@@ -531,7 +531,7 @@ Three-tier caching strategy: Firebase Cache (in-memory) → Local SQLite → Fir
 
 If an exception is found, it is translated to a network error in the fallbacks of the createBooking() function in app/src/main/java/com/example/kotlinview/data/experiences/FirestoreExperiencesRepository.kt
 
-'''dart
+```dart
 override suspend fun createBooking(
        
 //contents of the function...
@@ -548,7 +548,7 @@ override suspend fun createBooking(
             BookingResult.Failure(BookingError.UNKNOWN)
         }
     }
-'''
+```
 
 
 #### Local Storage

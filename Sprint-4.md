@@ -762,3 +762,5 @@ val prefs = appContext.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
 When the booking is succesfully sent, it is erased from the cache.
 
 # Ethics Video
+
+[Link to the video](https://youtu.be/WB37RzIXH3c)

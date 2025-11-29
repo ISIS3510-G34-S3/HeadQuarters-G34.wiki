@@ -624,6 +624,13 @@ This repeats until it succeeds in sending the booking to the server.
 
 The process can be described as the following quality scenario:
 
+| Scenario Name | Loss of connection while booking an experience |  
+|---------------|---------------------------------|  
+| Quality attributes |Eventual connectivity, resilience|  
+| App status and context | A user, while the app is running correctly, is trying to book an experience.|  
+| Changes in context |Internet connection is lost while the user is filling-out the required fields|  
+| Systemic reaction |The app tries to send the booking to Firestore. It either finds that there's no connection, recieves an error from the database, or timeouts after 8 seconds. In any case, it falls back to caching the booking locally and notifying the user that the booking couldn't be sent due to a problem, but will be sent as soon as it can. The app will aim to send the booking every 30 seconds until it manages to.|  
+
 
 
 #### Local Storage
@@ -745,5 +752,13 @@ private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
 
 #### Caching
+
+**Book Experience:** Experiences that couldn't be sent due to a connection error with the database are cached in UserPreferences as a JSON stack. This is handled by the enqueuePending() function seen above, which uses the prefs variable
+
+```dart 
+val prefs = appContext.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+```
+
+When the booking is succesfully sent, it is erased from the cache.
 
 # Ethics Video

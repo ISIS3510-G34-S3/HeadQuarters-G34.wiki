@@ -93,6 +93,8 @@ This timeline visualizes the performance of the UI (Dart) and Raster (GPU) threa
 
 ### **2. Experience Creation & Media Upload**
 
+After analyzing the profiling data and identifying the sequential upload loop as a primary bottleneck, we decided to implement a parallel image uploading strategy. This is the result of the micro-optimization:
+
 ```dart
 Future<List<String>> _uploadLocalImages(List<String> localPaths) async {
     //...rest of the code
@@ -133,6 +135,9 @@ Future<List<String>> _uploadLocalImages(List<String> localPaths) async {
     return results.whereType<String>().toList();
   }
 ```
+The optimized version of `_uploadLocalImages` fundamentally changes the execution model from sequential to parallel. By leveraging Dart's `Future.wait`, the application now initiates all image upload tasks simultaneously. This is achieved by mapping the list of file paths to a list of asynchronous Future objects, each representing an independent upload operation.
+
+The code also introduces a naming convention `(photo_${timestamp}_$index.$extension)` to prevent filename collisions that could occur when multiple files are processed at the exact same millisecond.
 
 ### **3. Booking Creation Flow**
 

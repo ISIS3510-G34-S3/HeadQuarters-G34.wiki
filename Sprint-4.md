@@ -106,7 +106,14 @@ class ExperienceCard extends StatelessWidget {
 ```
 
 After Optimization:
-The Discover screen was suffering from excessive CPU usage and memory consumption due to continuous widget rebuilds, unoptimized image loading, and multiple active Firestore streams. Key optimizations include: **(1)** wrapping each `ExperienceCard` in a `RepaintBoundary` to isolate repaints and prevent cascade rendering, **(2)** adding memory constraints to `CachedNetworkImage` with `memCacheWidth: 600, memCacheHeight: 400` to reduce the 128MB memory baseline, **(3)** replacing `StreamBuilder` with a `StatefulWidget` that fetches booking counts once using `.first` instead of maintaining 15+ continuous Firestore subscriptions (eliminating the microtask loop activity), **(4)** optimizing `ListView.builder` with `addAutomaticKeepAlives: true, cacheExtent: 500.0` to keep rendered items alive and reduce rebuild frequency, **(5)** pre-calculating distances once per experience instead of redundantly during sort comparisons (O(n²) → O(n)), **(6)** debouncing connectivity changes with a 500ms timer to prevent rapid rebuilds, **(7)** adding `==` operator and `hashCode` to the `Experience` model to enable proper change detection, and **(8)** caching the lowercase search query to avoid repeated string operations. These changes target the deep `Element.rebuild` cycles and `RenderObject._paintWithContext` spans visible in the flame chart, expected to reduce CPU usage by 40-60%, memory by 20-30%, and achieve smooth 60fps scrolling.
+The Discover screen was suffering from excessive CPU usage and memory consumption due to continuous widget rebuilds, unoptimized image loading, and multiple active Firestore streams. Key optimizations include: 
+1. Wrapping each `ExperienceCard` in a `RepaintBoundary` to isolate repaints and prevent cascade rendering, 
+2. Adding memory constraints to `CachedNetworkImage` with `memCacheWidth: 600, memCacheHeight: 400` to reduce the 128MB memory baseline, 
+3. Replacing `StreamBuilder` with a `StatefulWidget` that fetches booking counts once using `.first` instead of maintaining 15+ continuous Firestore subscriptions (eliminating the microtask loop activity), 
+4. Optimizing `ListView.builder` with `addAutomaticKeepAlives: true, cacheExtent: 500.0` to keep rendered items alive and reduce rebuild frequency, 5. Pre-calculating distances once per experience instead of redundantly during sort comparisons (O(n²) → O(n)), 
+6. Debouncing connectivity changes with a 500ms timer to prevent rapid rebuilds, 
+7. Adding `==` operator and `hashCode` to the `Experience` model to enable proper change detection, and 
+8. Caching the lowercase search query to avoid repeated string operations. These changes target the deep `Element.rebuild` cycles and `RenderObject._paintWithContext` spans visible in the flame chart, expected to reduce CPU usage by 40-60%, memory by 20-30%, and achieve smooth 60fps scrolling.
 
 ```dart
 class ExperienceCard extends StatelessWidget {

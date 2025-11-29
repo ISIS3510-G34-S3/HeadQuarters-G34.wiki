@@ -518,7 +518,69 @@ Three-tier caching strategy: Firebase Cache (in-memory) → Local SQLite → Fir
 
 | Scenario Name | Description & Objective | Sequence of Activities (Steps) |
 | :--- | :--- | :--- |
-| **1. Go from Home view to another view** | **Objective:** To evaluate how much memory the change of view uses and holds, and see if it can be reduced. | 1. The user is in a loaded Home View 2. The user navigates to the Create Experience view. |
+| **1. Go from Home View to another view** | **Objective:** To evaluate how much memory the change of view uses and holds, and see if it can be reduced. | 1. The user is in a loaded Home View 2. The user navigates to the Create Experience view. |
+
+### 1. Go from Home View to another View
+
+This micro-optimiozation involved the removal of useless code. A button to navigate from the homeview to the mapview was removed, as it was deemed redundant with the navigation bar.
+
+Two pieces of code were removed:
+
+```dart
+// app/src/main/res/layout/fragment_home.xml
+
+<Space
+                android:layout_width="12dp"
+                android:layout_height="1dp"/>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_map_view"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="0dp"
+                android:layout_height="44dp"
+                android:layout_weight="1"
+                android:text="Map View"
+                android:textAllCaps="false"
+                android:textColor="@color/foreground"
+                app:icon="@drawable/ic_map_24"
+                app:iconPadding="8dp"
+                app:iconTint="@color/muted_foreground"
+                app:strokeColor="@color/ash_gray"
+                app:strokeWidth="1dp"
+                app:backgroundTint="@android:color/white"/>
+
+```
+```dart
+// app/src/main/java/com/example/kotlinview/ui/home/HomeFragment.kt
+
+binding.btnMapView.setOnClickListener {
+            Toast.makeText(requireContext(), "Map View (TODO)", Toast.LENGTH_SHORT).show()
+        }
+
+```
+
+This resulted in a reduced increase of memory usage when changing views.
+
+* Before change:
+<img width="921" height="518" alt="image" src="https://github.com/user-attachments/assets/ff47d520-9363-4bfb-83c8-67a73b60aca6" />
+<img width="921" height="518" alt="image" src="https://github.com/user-attachments/assets/6ad9e8c7-bdf4-48f0-b981-e2ed6d6f4ddd" />
+
+
+* After change:
+<img width="921" height="518" alt="image" src="https://github.com/user-attachments/assets/36c1f430-88a5-4736-b1aa-c9b05902e47e" />
+<img width="921" height="518" alt="image" src="https://github.com/user-attachments/assets/859e73ab-7b80-460e-b10f-5288650e26f8" />
+
+It can be seen that, before the code removal, there was an increase of 5MB in memory usage that persisted even after the change process was over. After the removal of code, the permanent inrease after the change was of 1.4MB
+
+Additionally, the function was added to the HomeFragment.kt to break references and allow the GC collector to clean it up when it sees fit.
+
+```dart
+override fun onDestroyView() {
+        super.onDestroyView()
+        binding.rvExperiences.adapter = null
+        _binding = null
+    }
+```
 
 ### Features present in the App
 |Feature|Sprint it was implemented on|

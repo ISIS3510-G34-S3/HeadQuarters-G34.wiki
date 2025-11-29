@@ -77,10 +77,6 @@ The CPU Flame Chart provides a detailed breakdown of the call stack depth and ex
 
 This timeline visualizes the performance of the UI (Dart) and Raster (GPU) threads for each frame rendered. The vertical bars represent the time taken to build and draw a single frame; bars crossing the horizontal threshold indicate frames that took longer than 16ms to render, resulting in visible "jank" or stuttering. In the context of creating an experience, the significant spikes observed align with the user tapping "Save". These dropped frames are a direct consequence of the main thread being overwhelmed. The primary causes are the sequential photo upload process, which keeps the application busy managing one network request after another, and the overhead associated with compressing high-resolution images. When these heavy operations compete for resources on the main thread, the UI cannot update smoothly, leading to a frozen or unresponsive interface.
 
-- **iii. Memory management**
-
-- **iv. Threading**
-
 ### **3. Booking Creation Flow**
 
 - **i. GPU rendering analysis**

@@ -95,7 +95,7 @@ This timeline visualizes the performance of the UI (Dart) and Raster (GPU) threa
 
 ```dart
 Future<List<String>> _uploadLocalImages(List<String> localPaths) async {
-    //...rest of code
+    //...rest of the code
 
     final uploadFutures = localPaths.asMap().entries.map((entry) async {
       final index = entry.key;

@@ -322,12 +322,15 @@ Three-tier caching strategy: Firebase Cache (in-memory) → Local SQLite → Fir
 
 #### Eventual Connectivity
 
+**Book Experience:**
+
 
 #### Local Storage
 
 
 #### Multi-threading
 
+**Book Experience:**
 
 #### Caching
 

@@ -550,6 +550,81 @@ override suspend fun createBooking(
     }
 ```
 
+Then, in app/src/main/java/com/example/kotlinview/data/experiences/BookingRetryManager.kt, the enqueuePending() function writes the pending booking as a JSON and stores it in a simple cache implemented as a queue of JSONs in shared preferences. This is done by a coroutine, which can be viewed in detail ahead.
+
+A message is then shown to the user communicating them that their booking couldn't be sent due to a connection error, but that it will be sent as soon as connection is reestablished. To do this, it retries sending the cached booking every 30 seconds (app/src/main/java/com/example/kotlinview/data/experiences/BookingRetryManager.kt):
+
+```dart
+ private fun startRetryLoop() {
+        scope.launch {
+            while (true) {
+                try {
+                    trySendPendingBookings()
+                } catch (e: Exception) {
+                    Log.e("BookingRetryManager", "Error in retry loop", e)
+                }
+                delay(30_000L) // 30 segundos
+            }
+        }
+    }
+
+    private suspend fun trySendPendingBookings() {
+        val prefs = appContext.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+        val current = prefs.getString(KEY_PENDING, "[]") ?: "[]"
+        val array = JSONArray(current)
+
+        if (array.length() == 0) return
+
+        val remaining = JSONArray()
+        Log.d("BookingRetryManager", "Found ${array.length()} pending bookings")
+
+        for (i in 0 until array.length()) {
+            val obj = array.getJSONObject(i)
+            val pending = PendingBooking(
+                experienceId = obj.getString("experienceId"),
+                travelerEmail = obj.getString("travelerEmail"),
+                startAtMs = obj.getLong("startAtMs"),
+                endAtMs = obj.getLong("endAtMs"),
+                peopleCount = obj.getInt("peopleCount"),
+                amountCOP = obj.getLong("amountCOP")
+            )
+
+            val result = repo.createBooking(
+                experienceId = pending.experienceId,
+                travelerEmail = pending.travelerEmail,
+                startAtMs = pending.startAtMs,
+                endAtMs = pending.endAtMs,
+                peopleCount = pending.peopleCount,
+                amountCOP = pending.amountCOP
+            )
+
+            when (result) {
+                is BookingResult.Success -> {
+                    // Se envió correctamente: no lo agregamos a 'remaining'
+                    Log.d("BookingRetryManager", "Pending booking sent successfully: $pending")
+                }
+                is BookingResult.Failure -> {
+                    Log.d("BookingRetryManager", "Failed to send pending booking: reason=${result.reason}")
+                    if (result.reason == BookingError.NETWORK) {
+                        // Sigue fallando por red → lo dejamos pendiente
+                        remaining.put(obj)
+                    } else {
+                        // Error lógico → se descarta silenciosamente
+                    }
+                }
+            }
+        }
+
+        prefs.edit().putString(KEY_PENDING, remaining.toString()).apply()
+        Log.d("BookingRetryManager", "Remaining pending bookings: ${remaining.length()}")
+    }
+```
+
+This repeats until it succeeds in sending the booking to the server.
+
+The process can be described as the following quality scenario:
+
+
 
 #### Local Storage
 

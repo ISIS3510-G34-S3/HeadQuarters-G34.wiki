@@ -612,6 +612,41 @@ viewModelScope.launch(Dispatchers.IO) {
             }
         }
 ```
+This coroutine, located in app/src/main/java/com/example/kotlinview/data/experiences/BookingRetryManager.kt, sends a booking that couldn't be sent to the database due to connection errors to a local cache implemented as a queue in Shared Preferences:
+
+```dart
+fun enqueuePending(booking: PendingBooking) {
+            scope.launch {
+                try {
+                    val prefs = appContext.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+                    val current = prefs.getString(KEY_PENDING, "[]") ?: "[]"
+                    val array = JSONArray(current)
+
+                    val obj = JSONObject().apply {
+                        put("experienceId", booking.experienceId)
+                        put("travelerEmail", booking.travelerEmail)
+                        put("startAtMs", booking.startAtMs)
+                        put("endAtMs", booking.endAtMs)
+                        put("peopleCount", booking.peopleCount)
+                        put("amountCOP", booking.amountCOP)
+                    }
+
+                    array.put(obj)
+                    prefs.edit().putString(KEY_PENDING, array.toString()).apply()
+
+                    Log.d("BookingRetryManager", "Enqueued pending booking: $obj")
+                } catch (e: Exception) {
+                    Log.e("BookingRetryManager", "Error enqueuing pending booking", e)
+                }
+            }
+        }
+```
+It also runs in an I/O thread to do the process in parallel. The dispatcher is stablished in the scope of the object:
+
+```dart
+private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+```
+
 
 #### Caching
 

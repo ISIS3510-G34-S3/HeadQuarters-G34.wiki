@@ -93,6 +93,47 @@ This timeline visualizes the performance of the UI (Dart) and Raster (GPU) threa
 
 ### **2. Experience Creation & Media Upload**
 
+```dart
+Future<List<String>> _uploadLocalImages(List<String> localPaths) async {
+    //...rest of code
+
+    final uploadFutures = localPaths.asMap().entries.map((entry) async {
+      final index = entry.key;
+      final localPath = entry.value;
+      try {
+        final file = File(localPath);
+        if (!await file.exists()) {
+          print('⚠️ Local image not found: $localPath');
+          return null;
+        }
+
+        final String uid = user.uid;
+        final String timestamp =
+            DateTime.now().millisecondsSinceEpoch.toString();
+        final String extension = localPath.split('.').last;
+        // Add index to ensure uniqueness even if timestamp is identical
+        final String fileName = 'photo_${timestamp}_$index.$extension';
+
+        final bytes = await file.readAsBytes();
+        final ref = storage.ref().child('experiences/$uid/$fileName');
+        final uploadTask = await ref.putData(
+          bytes,
+          SettableMetadata(contentType: 'image/jpeg'),
+        );
+        final String downloadUrl = await uploadTask.ref.getDownloadURL();
+        print('✓ Uploaded: $fileName');
+        return downloadUrl;
+      } catch (e) {
+        print('❌ Failed to upload image $localPath: $e');
+        return null;
+      }
+    });
+
+    final results = await Future.wait(uploadFutures);
+    return results.whereType<String>().toList();
+  }
+```
+
 ### **3. Booking Creation Flow**
 
 

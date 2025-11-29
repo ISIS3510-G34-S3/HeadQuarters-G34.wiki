@@ -320,13 +320,97 @@ Three-tier caching strategy: Firebase Cache (in-memory) → Local SQLite → Fir
 
 #### Eventual Connectivity
 
-**Book Experience:**
+**Book Experience:** It prevents failure in the case connection is lost or unavailable at the time a user tries to confirm a booking for an experience. For this purpose 
+
+| Scenario Name | Loss of connection while booking an experience|  
+|---------------|---------------------------------|  
+| Quality attributes |Eventual connectivity, resilience|  
+| App status and context | A user, while the app is running correctly, is booking an experience.|  
+| Changes in context |Internet connection is lost|  
+| Systemic reaction | | 
 
 
 #### Local Storage
 
 
 #### Multi-threading
+
+**Book Experience:** All Firestore affairs are handled with a coroutine that uses an IO dispatcher. This uses threads designed to handle tasks that involve waiting for external resources, and can therefore handle related tasks concurrently without blocking the main thread.
+
+The following corroutine, located in app/src/main/java/com/example/kotlinview/ui/booking/BookExperienceViewModel.kt, handles the sending of a booking to the firestore database and waits for the reported result of the opperation:
+
+viewModelScope.launch(Dispatchers.IO) {
+            _state.value = BookExperienceUiState(
+                saving = true,
+                errorMessage = null,
+                success = false
+            )
+
+            val result = repo.createBooking(
+                experienceId = experienceId,
+                travelerEmail = userEmail,
+                startAtMs = startAtMs,
+                endAtMs = endAtMs,
+                peopleCount = peopleCount,
+                amountCOP = totalAmount
+            )
+
+            _state.value = when (result) {
+                is BookingResult.Success ->
+                    BookExperienceUiState(saving = false, success = true)
+
+                is BookingResult.Failure -> {
+                    when (result.reason) {
+                        BookingError.OVER_GROUP_SIZE ->
+                            BookExperienceUiState(
+                                saving = false,
+                                errorMessage = "The selected number of travelers exceeds the maximum group size for this experience.",
+                                success = false
+                            )
+
+                        BookingError.DATES_NOT_AVAILABLE ->
+                            BookExperienceUiState(
+                                saving = false,
+                                errorMessage = "Those dates are not available. Please choose another date range.",
+                                success = false
+                            )
+
+                        BookingError.NO_TRAVELER_ID ->
+                            BookExperienceUiState(
+                                saving = false,
+                                errorMessage = "You must be logged in to book this experience.",
+                                success = false
+                            )
+
+                        BookingError.NETWORK -> {
+                            // Guardamos la booking en caché local para reintentar luego
+                            val pending = PendingBooking(
+                                experienceId = experienceId,
+                                travelerEmail = userEmail,
+                                startAtMs = startAtMs,
+                                endAtMs = endAtMs,
+                                peopleCount = peopleCount,
+                                amountCOP = totalAmount
+                            )
+                            BookingRetryManager.enqueuePending(pending)
+
+                            BookExperienceUiState(
+                                saving = false,
+                                errorMessage = "We couldn't reach the server. Your booking was saved and will be sent automatically when the connection is restored.",
+                                success = false
+                            )
+                        }
+
+                        BookingError.UNKNOWN ->
+                            BookExperienceUiState(
+                                saving = false,
+                                errorMessage = "We couldn't create the booking. Please try again.",
+                                success = false
+                            )
+                    }
+                }
+            }
+        }
 
 **Book Experience:**
 

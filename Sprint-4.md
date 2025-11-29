@@ -1,7 +1,7 @@
 # Value Proposition
 TravelConnect delivers a fully offline-capable cultural experience platform for Colombia that combines enterprise-grade reliability with AI-powered discovery, enabling users to seamlessly discover, share, and book local cultural experiences regardless of connectivity constraints. 
 # Micro Optimization Strategies
-
+i
 ## Flutter
 
 ### Scenarios
@@ -162,7 +162,7 @@ Three-tier caching strategy: Firebase Cache (in-memory) → Local SQLite → Fir
 |Home Page (Experience exploration feed)| Sprint 2 and 3 |
 |Interactive Map that Shows Nearest Experiences|Sprint 2 and 3|
 |Book Experience|Sprint 4|
-|Update User Profile|Sprint 4|
+|Update User Profile Information|Sprint 4|
 
 ### Technical Implementation Details
 

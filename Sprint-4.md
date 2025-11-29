@@ -184,7 +184,7 @@ The code also introduces a naming convention `(photo_${timestamp}_$index.$extens
 | Local Media Storage | ✅ | ✅ | ✅ (compression) | ✅ | 3|
 | Messaging |  ✅ | ✅ (created table Messages)| ✅ (Future (async) and Stream) | ✅ | 4|
 | Chatbot | ✅ | ❌ |✅| ❌ | 2|
-| Bookings | ✅ | ❌ |✅ ✅ (Future (async) and Stream) | ✅ | 4|
+| Bookings | ✅ | ❌ |✅ (Future (async) and Stream) | ✅ | 4|
 
 
 ### Technical Implementation Details
